@@ -62,6 +62,18 @@ describe('amiibo catalog', () => {
     expect(rewards?.items.map(item => rewardName(item, 'zh-Hans'))).toContain('阴影之镜的布料')
   })
 
+  it('finds Echoes of Wisdom outfits and keeps Dreaming Island Link’s bonus separate', () => {
+    const echoes = catalog.games.findIndex(game => game.name === 'The Legend of Zelda: Echoes of Wisdom')
+    const awakening = 'The Legend of Zelda: Link\'s Awakening'
+    const link = '0100000003990902'
+    const guardian = '0140000003550902'
+    const blackCat = searchFigures(catalog, '黑猫服', echoes).figures.map(figure => figure.id)
+    expect(blackCat).toContain(guardian)
+    expect(blackCat).not.toContain(link)
+    expect(figureRewards(link, awakening)?.items[0]?.name).toBe('Shadow Link Plus Effect')
+    expect(figureRewards(guardian, awakening)?.items[0]?.name).toBe('Great Fairy\'s Chamber')
+  })
+
   it('finds Epona by either language in the grid and suggestions', () => {
     const links = ['0100000000040002', '01000000034d0902']
     for (const query of ['Epona', '伊波娜']) {

@@ -1,0 +1,167 @@
+{
+  "The Legend of Zelda: Echoes of Wisdom": {
+    "url": "https://zeldawiki.wiki/wiki/Amiibo_in_Echoes_of_Wisdom",
+    "entries": {
+      "0100000000040002": ["Red Tunic"],
+      "0100000003530902": ["Red Tunic"],
+      "01000000034f0902": ["Red Tunic"],
+      "0100000003540902": ["Red Tunic"],
+      "0100010003500902": ["Red Tunic"],
+      "01000000037c0002": ["Red Tunic"],
+      "01030000024f0902": ["Red Tunic"],
+      "01000000034d0902": ["Red Tunic"],
+      "01000000034b0902": ["Red Tunic"],
+      "01000000034c0902": ["Red Tunic"],
+      "0100000003990902": ["Red Tunic"],
+      "0100000004180902": ["Red Tunic"],
+      "0100010000160002": ["Red Tunic"],
+      "01000000034e0902": ["Red Tunic"],
+      "0101030004140902": ["Blue Attire"],
+      "0101000003560902": ["Blue Attire"],
+      "0101000003520902": ["Blue Attire"],
+      "0101000004190902": ["Blue Attire"],
+      "0101010000170002": ["Blue Attire"],
+      "01010000000e0002": ["Blue Attire"],
+      "0140000003550902": ["Black Cat Clothes"],
+      "0105000003580902": ["Black Cat Clothes"],
+      "010b000004a50902": ["Black Cat Clothes"],
+      "010c000004a60902": ["Black Cat Clothes"],
+      "010a000004a40902": ["Black Cat Clothes"],
+      "0109000004a30902": ["Black Cat Clothes"],
+      "01070000035a0902": ["Black Cat Clothes"],
+      "01080000035b0902": ["Black Cat Clothes"],
+      "01020100041a0902": ["Black Cat Clothes"],
+      "01410000035c0902": ["Black Cat Clothes"],
+      "0106000003590902": ["Black Cat Clothes"],
+      "01020100001b0002": ["Black Cat Clothes"],
+      "010d000004a70902": []
+    },
+    "rewards": {
+      "Red Tunic": {
+        "name": "Red Tunic",
+        "note": "echoesCastle",
+        "names": {
+          "zh-Hans": "红色衣服",
+          "zh-Hant": "紅色衣服",
+          "ja": "赤の服",
+          "ko": "빨간 옷"
+        }
+      },
+      "Blue Attire": {
+        "name": "Blue Attire",
+        "note": "echoesCastle",
+        "names": {
+          "zh-Hans": "蓝色洋装",
+          "zh-Hant": "藍色洋裝",
+          "ja": "青いドレス",
+          "ko": "파란 드레스"
+        }
+      },
+      "Black Cat Clothes": {
+        "name": "Black Cat Clothes",
+        "note": "echoesCatClothes",
+        "names": {
+          "zh-Hans": "黑猫服",
+          "zh-Hant": "黑貓服",
+          "ja": "黒ネコの服",
+          "ko": "검은 고양이 옷"
+        }
+      },
+      "Smoothie ingredients": {
+        "name": "Smoothie ingredients",
+        "note": "echoesIngredients",
+        "names": {
+          "zh-Hans": "冰沙材料",
+          "zh-Hant": "冰沙材料",
+          "ja": "スムージーの材料",
+          "ko": "스무디 재료"
+        }
+      }
+    },
+    "shared": ["Smoothie ingredients"]
+  },
+  "The Legend of Zelda: Link's Awakening": {
+    "url": "https://zelda.nintendo.com/links-awakening/ca/gameplay/#chamber-dungeon",
+    "entries": {
+      "0101030004140902": [],
+      "0140000003550902": [],
+      "0100000000040002": [],
+      "0100000003530902": [],
+      "01000000034f0902": [],
+      "0100000003540902": [],
+      "0100010003500902": [],
+      "0101000003560902": [],
+      "01000000037c0002": [],
+      "01030000024f0902": [],
+      "0105000003580902": [],
+      "010b000004a50902": [],
+      "010c000004a60902": [],
+      "010a000004a40902": [],
+      "0109000004a30902": [],
+      "010d000004a70902": [],
+      "01070000035a0902": [],
+      "01080000035b0902": [],
+      "0101000003520902": [],
+      "01000000034d0902": [],
+      "01020100041a0902": [],
+      "01000000034b0902": [],
+      "01000000034c0902": [],
+      "01410000035c0902": [],
+      "0106000003590902": [],
+      "0100000003990902": ["Shadow Link Plus Effect"],
+      "0101000004190902": [],
+      "0100000004180902": [],
+      "0100010000160002": [],
+      "01000000034e0902": [],
+      "0101010000170002": [],
+      "01020100001b0002": [],
+      "01010000000e0002": []
+    },
+    "rewards": {
+      "Great Fairy's Chamber": {
+        "name": "Great Fairy's Chamber",
+        "note": "awakeningRoom",
+        "names": {
+          "ja": "大妖精の間"
+        }
+      },
+      "Moblin Chief’s Chamber": {
+        "name": "Moblin Chief’s Chamber",
+        "note": "awakeningRoom"
+      },
+      "Ball and Chain Trooper’s Chamber": {
+        "name": "Ball and Chain Trooper’s Chamber",
+        "note": "awakeningRoom"
+      },
+      "Cracked Floor Chamber": {
+        "name": "Cracked Floor Chamber",
+        "note": "awakeningRoom"
+      },
+      "Armos Knight’s Chamber": {
+        "name": "Armos Knight’s Chamber",
+        "note": "awakeningRoom"
+      },
+      "Chamber Dungeon sharing": {
+        "name": "Chamber Dungeon sharing",
+        "note": "awakeningShare",
+        "names": {
+          "zh-Hans": "分享嵌板迷宫",
+          "zh-Hant": "分享嵌板迷宮",
+          "ja": "パネルダンジョンの交換",
+          "ko": "패널 던전 공유"
+        }
+      },
+      "Shadow Link Plus Effect": {
+        "name": "Shadow Link Plus Effect",
+        "note": "awakeningShadowLink",
+        "names": {
+          "zh-Hans": "暗影林克附加效果",
+          "zh-Hant": "暗影林克附加效果",
+          "ja": "シャドウリンクの＋チップ",
+          "ko": "섀도 링크 추가 효과"
+        }
+      }
+    },
+    "shared": ["Great Fairy's Chamber", "Moblin Chief’s Chamber", "Ball and Chain Trooper’s Chamber", "Cracked Floor Chamber", "Armos Knight’s Chamber", "Chamber Dungeon sharing"]
+  }
+}
