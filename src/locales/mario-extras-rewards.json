@@ -1,4 +1,154 @@
 {
+  "Mini Mario & Friends amiibo Challenge": {
+    "url": "https://www.mariowiki.com/Mini_Mario_%26_Friends:_amiibo_Challenge#Characters",
+    "entries": {
+      "0004000002620102": ["Lunar Launch"],
+      "0004010004ea0102": ["Lunar Launch"],
+      "0004010000130002": ["Lunar Launch"],
+      "00090000000d0002": ["Ledge Grab"],
+      "0003000000020002": ["Eat Enemies"],
+      "0001000000350102": ["High Jump"],
+      "0005ff00023a0702": ["Bowser Bomb"],
+      "00030102023e0302": ["Eat Enemies"],
+      "00010000000c0002": ["High Jump"],
+      "0001000404401c02": ["High Jump"],
+      "0003000000370102": ["Eat Enemies"],
+      "0003000404421c02": ["Eat Enemies"],
+      "0005000003730102": ["Bowser Bomb"],
+      "0000000000340102": ["Wall Jump"],
+      "00000004043f1c02": ["Wall Jump"],
+      "0002000003720102": ["Floating Jump"],
+      "0008ff00023b0702": ["Quick Climb"],
+      "0000000002390602": ["Wall Jump"],
+      "0000010000190002": ["Wall Jump"],
+      "0005000000140002": ["Bowser Bomb"],
+      "0000030003a60102": ["Wall Jump"],
+      "0000000003710102": ["Wall Jump"],
+      "0003010200430302": ["Eat Enemies"],
+      "0002010003a70102": ["Floating Jump"],
+      "0006000000150002": ["Spike Guard"],
+      "0008000000030002": ["Quick Climb"],
+      "0000040004c10102": ["Wall Jump"],
+      "000a010004c20102": ["Small Crawl"],
+      "0000000000000002": ["Wall Jump"],
+      "0002000000360102": ["Floating Jump"],
+      "0002000000010002": ["Floating Jump"],
+      "0002000404411c02": ["Floating Jump"],
+      "00000000003c0102": ["Wall Jump"],
+      "0003010200420302": ["Eat Enemies"],
+      "0009000002650102": ["Ledge Grab"],
+      "0003010200410302": ["Eat Enemies"],
+      "0005000000390102": ["Bowser Bomb"],
+      "00000000003d0102": ["Wall Jump"],
+      "0000000002380602": ["Wall Jump"],
+      "0000050004e90102": ["Wall Jump"],
+      "0008000002640102": ["Quick Climb"],
+      "00080100042f1a02": ["Quick Climb"],
+      "000a000000380102": ["Small Crawl"]
+    },
+    "rewards": {
+      "Lunar Launch": {
+        "name": "Lunar Launch",
+        "note": "miniDoor",
+        "names": {
+          "zh-Hans": "贴墙超级跳",
+          "zh-Hant": "貼牆超級跳",
+          "ja": "壁際でスーパージャンプ",
+          "ko": "벽 옆에서 슈퍼 점프"
+        }
+      },
+      "Ledge Grab": {
+        "name": "Ledge Grab",
+        "note": "miniDoor",
+        "names": {
+          "zh-Hans": "抓住平台边缘",
+          "zh-Hant": "抓住平台邊緣",
+          "ja": "足場につかまる",
+          "ko": "난간 붙잡기"
+        }
+      },
+      "Eat Enemies": {
+        "name": "Eat Enemies",
+        "note": "miniDoor",
+        "names": {
+          "zh-Hans": "吞下小型敌人",
+          "zh-Hant": "吞下小型敵人",
+          "ja": "小さな敵を食べる",
+          "ko": "작은 적 삼키기"
+        }
+      },
+      "High Jump": {
+        "name": "High Jump",
+        "note": "miniDoor",
+        "names": {
+          "zh-Hans": "高跳",
+          "zh-Hant": "高跳",
+          "ja": "ハイジャンプ",
+          "ko": "높이뛰기"
+        }
+      },
+      "Bowser Bomb": {
+        "name": "Bowser Bomb",
+        "note": "miniDoor",
+        "names": {
+          "zh-Hans": "下落撞碎岩石",
+          "zh-Hant": "下落撞碎岩石",
+          "ja": "踏みつけて岩を壊す",
+          "ko": "내려찍기로 바위 부수기"
+        }
+      },
+      "Wall Jump": {
+        "name": "Wall Jump",
+        "note": "miniDoor",
+        "names": {
+          "zh-Hans": "蹬墙跳",
+          "zh-Hant": "蹬牆跳",
+          "ja": "壁ジャンプ",
+          "ko": "벽 점프"
+        }
+      },
+      "Floating Jump": {
+        "name": "Floating Jump",
+        "note": "miniDoor",
+        "names": {
+          "zh-Hans": "浮空跳",
+          "zh-Hant": "浮空跳",
+          "ja": "ふわふわジャンプ",
+          "ko": "공중 부양 점프"
+        }
+      },
+      "Quick Climb": {
+        "name": "Quick Climb",
+        "note": "miniDoor",
+        "names": {
+          "zh-Hans": "攀上陡坡",
+          "zh-Hant": "攀上陡坡",
+          "ja": "急な坂を登る",
+          "ko": "가파른 경사 오르기"
+        }
+      },
+      "Spike Guard": {
+        "name": "Spike Guard",
+        "note": "miniDoor",
+        "names": {
+          "zh-Hans": "踩尖刺通行",
+          "zh-Hant": "踩尖刺通行",
+          "ja": "トゲの上を歩く",
+          "ko": "가시 위 걷기"
+        }
+      },
+      "Small Crawl": {
+        "name": "Small Crawl",
+        "note": "miniDoor",
+        "names": {
+          "zh-Hans": "俯身钻过狭缝",
+          "zh-Hant": "俯身鑽過窄縫",
+          "ja": "小さなすき間をくぐる",
+          "ko": "좁은 틈 기어가기"
+        }
+      }
+    }
+  },
   "Super Mario Odyssey": {
     "url": "https://www.mariowiki.com/List_of_outfits_in_Super_Mario_Odyssey",
     "entries": {

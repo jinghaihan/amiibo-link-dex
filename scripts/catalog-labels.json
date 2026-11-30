@@ -80,6 +80,9 @@
     }
   },
   "games": {
+    "Mini Mario & Friends amiibo Challenge": {
+      "aliases": ["迷你马力欧", "迷你马里奥", "迷你瑪利歐", "迷你玛利欧"]
+    },
     "The Legend of Zelda: Tears of the Kingdom": {
       "names": {
         "zh-Hans": "塞尔达传说 王国之泪",
