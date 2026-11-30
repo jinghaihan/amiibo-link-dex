@@ -5,8 +5,9 @@ import { acknowledgment, encodePacket } from './protocol'
 const SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e'
 const WRITE = '6e400002-b5a3-f393-e0a9-e50e24dcca9e'
 const NOTIFY = '6e400003-b5a3-f393-e0a9-e50e24dcca9e'
-const names = ['amiibolink', 'omllbolink', 'amiibobox', 'nfcbox']
+const namePrefixes = ['amiibolink', 'omllbolink', 'amiibobox', 'nfcbox']
 const failures = new Set([0xCBBC, 0xCBA1, 0xDDBC])
+let lastDevice: BluetoothDevice | undefined
 
 export interface Keychain {
   id: string
@@ -17,10 +18,25 @@ export interface Keychain {
 }
 
 export async function connectKeychain(onDisconnect: () => void): Promise<Keychain> {
+  if (lastDevice) {
+    try {
+      return await openKeychain(lastDevice, onDisconnect)
+    }
+    catch {
+      lastDevice = undefined
+    }
+  }
+
   const device = await navigator.bluetooth.requestDevice({
-    filters: [{ services: [SERVICE] }, ...names.map(name => ({ name }))],
+    filters: [{ services: [SERVICE] }, ...namePrefixes.map(namePrefix => ({ namePrefix }))],
     optionalServices: [SERVICE],
   })
+  const connected = await openKeychain(device, onDisconnect)
+  lastDevice = device
+  return connected
+}
+
+async function openKeychain(device: BluetoothDevice, onDisconnect: () => void): Promise<Keychain> {
   const gatt = device.gatt
   if (!gatt)
     throw new Error('GATT is unavailable')
@@ -67,7 +83,11 @@ export async function connectKeychain(onDisconnect: () => void): Promise<Keychai
     return {
       id: device.id,
       name: device.name || 'AmiiboLink',
-      disconnect: () => gatt.disconnect(),
+      disconnect: () => {
+        if (lastDevice === device)
+          lastDevice = undefined
+        gatt.disconnect()
+      },
       send: protocol => async (data, expected) => {
         await exchange(encodePacket(data, protocol), (bytes) => {
           const code = acknowledgment(bytes, protocol)
