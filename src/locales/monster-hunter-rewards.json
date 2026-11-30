@@ -1,0 +1,233 @@
+{
+  "Monster Hunter Rise": {
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/game/monsterhunterrise_sunbreak/index.html",
+    "entries": {
+      "35050000040c0f02": ["Monster Hunter Stories 2 Sticker Set"],
+      "35060000040d0f02": ["Monster Hunter Stories 2 Sticker Set"],
+      "3509000004101802": ["Felyne Sinister", "amiibo Lottery"],
+      "35090100042b1802": ["F Formal Dragon", "amiibo Lottery"],
+      "350b0000042d1802": ["Formal Dragon", "amiibo Lottery"],
+      "350c000004fa0f02": ["amiibo Lottery"],
+      "350d000004fb0f02": ["amiibo Lottery"],
+      "350e000004fc0f02": ["amiibo Lottery"],
+      "3502010002e40f02": ["amiibo Lottery"],
+      "35080000040f1802": ["Sinister Seal", "amiibo Lottery"],
+      "350a0100042c1802": ["C Formal Dragon", "amiibo Lottery"],
+      "3500020002e20f02": ["amiibo Lottery"],
+      "35070000040e0f02": ["Monster Hunter Stories 2 Sticker Set"],
+      "3504010002e60f02": ["amiibo Lottery"],
+      "3500010002e10f02": ["amiibo Lottery"],
+      "3501000002e30f02": ["amiibo Lottery"],
+      "350a000004111802": ["Canyne Sinister", "amiibo Lottery"],
+      "3503010002e50f02": ["amiibo Lottery"]
+    },
+    "rewards": {
+      "Monster Hunter Stories 2 Sticker Set": {
+        "name": "Monster Hunter Stories 2 Sticker Set",
+        "note": "mhSharedStickers",
+        "names": {
+          "zh-Hans": "怪物猎人物语 2 贴纸套装",
+          "zh-Hant": "魔物獵人物語 2 貼圖組合",
+          "ja": "モンスターハンターストーリーズ2のスタンプ",
+          "ko": "몬스터헌터 스토리즈 2 스탬프 세트"
+        }
+      },
+      "Felyne Sinister": {
+        "name": "Felyne Sinister",
+        "note": "mhPalicoArmor"
+      },
+      "amiibo Lottery": {
+        "name": "amiibo Lottery",
+        "note": "mhRiseLottery",
+        "names": {
+          "zh-Hans": "amiibo 抽奖",
+          "zh-Hant": "amiibo 抽獎",
+          "ja": "amiibo福引き",
+          "ko": "amiibo 제비뽑기"
+        }
+      },
+      "F Formal Dragon": {
+        "name": "F Formal Dragon",
+        "note": "mhSunbreakPalico"
+      },
+      "Formal Dragon": {
+        "name": "Formal Dragon",
+        "note": "mhSunbreakHunter"
+      },
+      "Sinister Seal": {
+        "name": "Sinister Seal",
+        "note": "mhHunterArmor"
+      },
+      "C Formal Dragon": {
+        "name": "C Formal Dragon",
+        "note": "mhSunbreakPalamute"
+      },
+      "Canyne Sinister": {
+        "name": "Canyne Sinister",
+        "note": "mhPalamuteArmor"
+      }
+    }
+  },
+  "Monster Hunter Stories": {
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/game/mh-stories_sw/index.html",
+    "entries": {
+      "3500010002e10f02": ["Boy's Ratha"],
+      "3500020002e20f02": ["Girl's Ratha"],
+      "3501000002e30f02": ["Navtonoth"],
+      "3502010002e40f02": ["Rathi"],
+      "3503010002e50f02": ["Frostfang"],
+      "3504010002e60f02": ["Dan's Qurupeco"],
+      "35050000040c0f02": ["Razewing Ratha costume for Navirou"],
+      "35060000040d0f02": ["Ena costume for Navirou"],
+      "35070000040e0f02": ["Tsukino costume for Navirou"]
+    },
+    "rewards": {
+      "Boy's Ratha": {
+        "name": "Boy's Ratha",
+        "note": "mhMonstieEgg"
+      },
+      "Girl's Ratha": {
+        "name": "Girl's Ratha",
+        "note": "mhMonstieEgg"
+      },
+      "Navtonoth": {
+        "name": "Navtonoth",
+        "note": "mhMonstieEgg"
+      },
+      "Rathi": {
+        "name": "Rathi",
+        "note": "mhMonstieEgg"
+      },
+      "Frostfang": {
+        "name": "Frostfang",
+        "note": "mhMonstieEgg"
+      },
+      "Dan's Qurupeco": {
+        "name": "Dan's Qurupeco",
+        "note": "mhMonstieEgg"
+      },
+      "Razewing Ratha costume for Navirou": {
+        "name": "Razewing Ratha costume for Navirou",
+        "note": "mhNavirouCostume"
+      },
+      "Ena costume for Navirou": {
+        "name": "Ena costume for Navirou",
+        "note": "mhNavirouCostume"
+      },
+      "Tsukino costume for Navirou": {
+        "name": "Tsukino costume for Navirou",
+        "note": "mhNavirouCostume"
+      }
+    }
+  },
+  "Monster Hunter Stories 2: Wings of Ruin": {
+    "url": "https://game.capcom.com/manual/MHST2/en/switch/page/8/6",
+    "entries": {
+      "35050000040c0f02": ["Red's Outfit"],
+      "35060000040d0f02": ["Kyle's Outfit", "Ena's Outfit"],
+      "3509000004101802": ["Hunter Sticker Set"],
+      "35090100042b1802": [],
+      "3502010002e40f02": ["Hakum Rider Outfit"],
+      "35080000040f1802": ["Hunter Sticker Set"],
+      "350a0100042c1802": [],
+      "3500020002e20f02": ["Hakum Rider Outfit"],
+      "35070000040e0f02": ["Tsukino Onesie"],
+      "3504010002e60f02": ["Hakum Rider Outfit"],
+      "3500010002e10f02": ["Hakum Rider Outfit"],
+      "3501000002e30f02": ["Hakum Rider Outfit"],
+      "350a000004111802": ["Hunter Sticker Set"],
+      "3503010002e50f02": ["Hakum Rider Outfit"]
+    },
+    "rewards": {
+      "Red's Outfit": {
+        "name": "Red's Outfit",
+        "note": "mhRiderArmor"
+      },
+      "Kyle's Outfit": {
+        "name": "Kyle's Outfit",
+        "note": "mhMaleRider"
+      },
+      "Ena's Outfit": {
+        "name": "Ena's Outfit",
+        "note": "mhFemaleRider"
+      },
+      "Hunter Sticker Set": {
+        "name": "Hunter Sticker Set",
+        "note": "mhSameHunterStickers",
+        "names": {
+          "zh-Hans": "猎人贴纸套装",
+          "zh-Hant": "獵人貼圖組合",
+          "ja": "ハンタースタンプセット",
+          "ko": "헌터 스탬프 세트"
+        }
+      },
+      "Hakum Rider Outfit": {
+        "name": "Hakum Rider Outfit",
+        "note": "mhRiderArmor"
+      },
+      "Tsukino Onesie": {
+        "name": "Tsukino Onesie",
+        "note": "mhRiderArmor"
+      },
+      "Tsukino's Lunar Luck": {
+        "name": "Tsukino's Lunar Luck",
+        "note": "mhLunarLuck",
+        "names": {
+          "zh-Hans": "月露占卜",
+          "zh-Hant": "月露占卜",
+          "ja": "ツキノの月占い",
+          "ko": "츠키노의 달점"
+        }
+      }
+    },
+    "shared": ["Tsukino's Lunar Luck"]
+  },
+  "Monster Hunter Stories 3: Twisted Reflection": {
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/game/mh-stories3/index.html",
+    "entries": {
+      "350c000004fa0f02": ["Ratha layered armor"],
+      "350d000004fb0f02": ["Ratha V layered armor"],
+      "350e000004fc0f02": ["Rudy outfit"]
+    },
+    "rewards": {
+      "Ratha layered armor": {
+        "name": "Ratha layered armor",
+        "note": "mhMainCharacterArmor",
+        "names": {
+          "zh-Hans": "火龙主题外观装备",
+          "zh-Hant": "火龍主題外觀裝備",
+          "ja": "レウスの重ね着",
+          "ko": "레우스 덧입는 장비"
+        }
+      },
+      "Ratha V layered armor": {
+        "name": "Ratha V layered armor",
+        "note": "mhMainCharacterArmor",
+        "names": {
+          "zh-Hans": "火龙 V 主题外观装备",
+          "zh-Hant": "火龍 V 主題外觀裝備",
+          "ja": "レウスVの重ね着",
+          "ko": "레우스 V 덧입는 장비"
+        }
+      },
+      "Rudy outfit": {
+        "name": "Rudy outfit",
+        "note": "mhRudyCostume",
+        "names": {
+          "ja": "ルディコーデ"
+        }
+      },
+      "Daily items": {
+        "name": "Daily items",
+        "note": "mhDailyItems",
+        "names": {
+          "zh-Hans": "每日道具",
+          "zh-Hant": "每日道具",
+          "ja": "毎日のゲーム内アイテム",
+          "ko": "일일 아이템"
+        }
+      }
+    },
+    "shared": ["Daily items"]
+  }
+}

@@ -122,6 +122,20 @@ describe('amiibo catalog', () => {
     expect(figureRewards('1f02010004c81e03', 'Kirby Air Riders')?.items[0]?.name).toBe('Hydra')
   })
 
+  it('shows the right Monster Hunter reward per figure and game', () => {
+    const ena = '35060000040d0f02'
+    const rise = 'Monster Hunter Rise'
+    expect(figureRewards('350b0000042d1802', rise)?.items[0]).toMatchObject({
+      name: 'Formal Dragon',
+      note: 'mhSunbreakHunter',
+    })
+    expect(figureRewards('350e000004fc0f02', rise)?.items.map(item => item.name)).toEqual(['amiibo Lottery'])
+    expect(figureRewards(ena, rise)?.items[0]?.name).toBe('Monster Hunter Stories 2 Sticker Set')
+    expect(figureRewards(ena, 'Monster Hunter Stories 2: Wings of Ruin')?.items.map(item => item.name))
+      .toEqual(['Kyle\'s Outfit', 'Ena\'s Outfit', 'Tsukino\'s Lunar Luck'])
+    expect(figureRewards('3501000002e30f02', 'Monster Hunter Stories')?.items[0]?.name).toBe('Navtonoth')
+  })
+
   it('finds Fire Emblem characters by Chinese series aliases across amiibo lines', () => {
     for (const query of ['火焰纹章', '火焰之纹章', '火纹', '火紋']) {
       const { figures } = searchFigures(catalog, query, null)
