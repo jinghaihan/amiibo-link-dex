@@ -95,7 +95,7 @@
     },
     "The Legend of Zelda: Breath of the Wild": {
       "names": {
-        "zh-Hans": "旷野之息",
+        "zh-Hans": "塞尔达传说 旷野之息",
         "zh-Hant": "薩爾達傳說 曠野之息",
         "ja": "ゼルダの伝説 ブレス オブ ザ ワイルド",
         "ko": "젤다의 전설 브레스 오브 더 와일드"
@@ -142,9 +142,7 @@
         "ko": "모여봐요 동물의 숲"
       },
       "aliases": [
-        "acnh",
-        "动森",
-        "動森"
+        "acnh"
       ]
     },
     "Mario Kart 8 Deluxe": {
@@ -156,7 +154,8 @@
       },
       "aliases": [
         "mk8",
-        "马车"
+        "马车",
+        "马里奥卡丁车"
       ]
     },
     "Super Mario Odyssey": {
@@ -230,6 +229,29 @@
         "ko": "파이어 엠블렘 Engage"
       }
     },
+    "Fire Emblem: Three Houses": {
+      "names": {
+        "zh-Hans": "Fire Emblem 风花雪月",
+        "zh-Hant": "Fire Emblem 風花雪月",
+        "ja": "ファイアーエムブレム 風花雪月"
+      },
+      "aliases": ["fe3h"]
+    },
+    "Fire Emblem Warriors: Three Hopes": {
+      "names": {
+        "zh-Hans": "FIRE EMBLEM 无双 风花雪月",
+        "zh-Hant": "FIRE EMBLEM 無雙 風花雪月",
+        "ja": "ファイアーエムブレム無双 風花雪月"
+      },
+      "aliases": ["few3h"]
+    },
+    "Fire Emblem Warriors": {
+      "names": {
+        "zh-Hans": "Fire Emblem 无双",
+        "zh-Hant": "Fire Emblem 無雙",
+        "ja": "ファイアーエムブレム無双"
+      }
+    },
     "Metroid Dread": {
       "names": {
         "zh-Hant": "密特羅德 生存恐懼",
@@ -238,18 +260,72 @@
       }
     }
   },
-  "gameSeriesAliases": {
-    "Fire Emblem": [
-      "Fire Emblem",
-      "火焰纹章",
-      "火焰之纹章",
-      "火焰紋章",
-      "火焰之紋章",
-      "火纹",
-      "火紋",
-      "ファイアーエムブレム",
-      "파이어 엠블렘"
-    ]
+  "gameSeries": {
+    "The Legend of Zelda": {
+      "aliases": ["Zelda", "塞尔达传说", "薩爾達傳說", "塞尔达", "薩爾達", "ゼルダの伝説", "ゼルダ", "젤다의 전설", "젤다"],
+      "games": [
+        "The Legend of Zelda: Tears of the Kingdom",
+        "The Legend of Zelda: Breath of the Wild",
+        "The Legend of Zelda: Echoes of Wisdom",
+        "The Legend of Zelda: Link's Awakening",
+        "The Legend of Zelda: Skyward Sword HD",
+        "The Legend of Zelda: Twilight Princess HD",
+        "Hyrule Warriors: Age of Imprisonment",
+        "Hyrule Warriors: Age of Calamity",
+        "Hyrule Warriors: Definitive Edition",
+        "Hyrule Warriors",
+        "Hyrule Warriors Legends"
+      ]
+    },
+    "Fire Emblem": {
+      "aliases": ["火焰纹章", "火焰之纹章", "火焰紋章", "火焰之紋章", "火纹", "火紋", "ファイアーエムブレム", "파이어 엠블렘"],
+      "games": [
+        "Fire Emblem: Three Houses",
+        "Fire Emblem Engage",
+        "Fire Emblem Warriors: Three Hopes",
+        "Fire Emblem Warriors",
+        "Fire Emblem Echoes: Shadows of Valentia",
+        "Fire Emblem Fates"
+      ]
+    },
+    "Animal Crossing": {
+      "aliases": ["动物森友会", "動物森友會", "动森", "動森", "どうぶつの森", "동물의 숲"],
+      "games": [
+        "Animal Crossing: New Horizons",
+        "Animal Crossing: New Leaf",
+        "Animal Crossing: Happy Home Designer",
+        "Animal Crossing: amiibo Festival"
+      ]
+    },
+    "Super Mario": {
+      "aliases": ["Mario", "超级马力欧", "超級瑪利歐", "超级马里奥", "超級瑪里奧", "马力欧", "马里奥", "馬力歐", "瑪利歐", "瑪里奧", "スーパーマリオ", "マリオ", "슈퍼 마리오", "마리오"],
+      "games": [
+        "Super Mario Odyssey",
+        "Super Mario Bros. Wonder",
+        "Super Mario Bros. Wonder – Nintendo Switch 2 Edition + Meetup in Bellabel Park",
+        "Mario Kart 8 Deluxe",
+        "Super Mario 3D World + Bowser's Fury",
+        "Super Mario Galaxy",
+        "Super Mario Galaxy 2",
+        "Super Mario Maker",
+        "Mario Kart 8",
+        "Super Mario Party",
+        "Mario Party 10",
+        "Mario Party: Star Rush",
+        "Mario Party: The Top 100",
+        "Mario Tennis Fever",
+        "Mario Tennis: Ultra Smash",
+        "Mario Sports Superstars",
+        "Mario + Rabbids: Kingdom Battle",
+        "Mario & Luigi: Bowser's Inside Story + Bowser Jr.'s Journey",
+        "Mario & Luigi: Superstar Saga + Bowser's Minions",
+        "Mario & Luigi: Paper Jam",
+        "Mini Mario & Friends amiibo Challenge",
+        "Hello, Mario!",
+        "Captain Toad: Treasure Tracker",
+        "Luigi's Mansion"
+      ]
+    }
   },
   "series": {
     "Super Smash Bros.": {

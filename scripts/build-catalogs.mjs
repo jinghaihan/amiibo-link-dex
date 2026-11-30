@@ -26,6 +26,9 @@ const inputs = Object.fromEntries(await Promise.all(
   Object.entries(sources).map(async ([name, url]) => [name, await download(name, url)]),
 ))
 const curated = JSON.parse(await readFile(new URL('./catalog-labels.json', import.meta.url), 'utf8'))
+const seriesByGame = new Map(Object.entries(curated.gameSeries).flatMap(([series, data]) =>
+  data.games.map(game => [game, series]),
+))
 const labels = Object.fromEntries(inputs.labels.split(/\r?\n/).flatMap((line) => {
   const fields = Array.from(line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g), match => (match[1] ?? match[2]).replaceAll('""', '"'))
   const [id, , zh] = fields
@@ -71,11 +74,7 @@ const figures = amiibo.map((entry) => {
     ...fighterNames,
     ...curatedLabels?.names,
   }
-  const aliases = [...new Set([
-    ...(curatedLabels?.aliases ?? []),
-    labels[id],
-    ...(curated.gameSeriesAliases[entry.gameSeries] ?? []),
-  ])]
+  const aliases = [...new Set([...(curatedLabels?.aliases ?? []), labels[id]])]
     .filter(alias => alias && !Object.values(names).includes(alias))
   const relations = []
   for (const [field, platform] of Object.entries(platforms)) {
@@ -84,8 +83,15 @@ const figures = amiibo.map((entry) => {
         continue
       const key = `${platform}:${game.gameName}`
       if (!games.has(key)) {
-        const base = game.gameName.replace(/\s*[–—-]\s*Nintendo Switch 2 Edition$/i, '').replace(/'/g, '’')
-        games.set(key, { index: games.size, name: game.gameName, platform, ...curated.games[base] })
+        const base = game.gameName.replace(/\s*[–—-]\s*Nintendo Switch 2 Edition$/i, '')
+        const gameSeries = seriesByGame.get(base)
+        games.set(key, {
+          index: games.size,
+          name: game.gameName,
+          platform,
+          ...(gameSeries && { gameSeries }),
+          ...curated.games[base.replace(/'/g, '’')],
+        })
       }
       const effects = game.amiiboUsage.flatMap(({ Usage, write }) => {
         const text = Usage?.trim()
@@ -105,6 +111,7 @@ const figures = amiibo.map((entry) => {
     name: entry.name,
     character: entry.character,
     series: entry.amiiboSeries,
+    ...(curated.gameSeries[entry.gameSeries] && { gameSeries: entry.gameSeries }),
     type: entry.type,
     image: entry.imgwebp || entry.image,
     ...(Object.keys(names).length ? { names } : {}),
@@ -120,6 +127,7 @@ await writeFile(new URL('catalog.json', folder), `${JSON.stringify({
   games: Array.from(games.values(), ({ index, ...game }) => game),
   descriptions: Array.from(descriptions.keys()),
   seriesNames: curated.series,
+  gameSeries: curated.gameSeries,
 })}\n`)
 await writeFile(new URL('sources.json', folder), `${JSON.stringify(Object.fromEntries(
   Object.entries(sources).map(([name, url]) => [name, { url, sha256: createHash('sha256').update(inputs[name]).digest('hex') }]),

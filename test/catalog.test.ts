@@ -106,6 +106,31 @@ describe('amiibo catalog', () => {
     expect(searchFigures(catalog, '火纹 艾克', null).figures.map(figure => figure.id)).toEqual(['2101000000180002'])
   })
 
+  it('suggests the individual games for a series name while filtering the franchise figures', () => {
+    const zelda = gameSuggestions(catalog, '塞尔达', 'zh-Hans')
+    expect(zelda.slice(0, 2).map(option => option.label)).toEqual([
+      '塞尔达传说 王国之泪',
+      '塞尔达传说 旷野之息',
+    ])
+
+    const fireEmblem = gameSuggestions(catalog, '火纹', 'zh-Hans')
+    expect(fireEmblem).toHaveLength(6)
+    expect(fireEmblem[0]?.label).toBe('Fire Emblem 风花雪月')
+    expect(searchFigures(catalog, '火纹', fireEmblem[0]!.game!).figures).toHaveLength(12)
+
+    expect(gameSuggestions(catalog, '动森', 'zh-Hans')[0]?.label).toBe('集合啦！动物森友会')
+    expect(searchFigures(catalog, '动森', null).figures.every(figure => figure.gameSeries === 'Animal Crossing')).toBe(true)
+  })
+
+  it('treats alternate Mario spellings as the same series and supports a game subtitle', () => {
+    const official = searchFigures(catalog, '马力欧', null)
+    const common = searchFigures(catalog, '马里奥', null)
+    expect(common.figures).toEqual(official.figures)
+    expect(common.figures.some(figure => figure.name === 'Mario')).toBe(true)
+    expect(gameSuggestions(catalog, '马里奥', 'zh-Hans')).toEqual(gameSuggestions(catalog, '马力欧', 'zh-Hans'))
+    expect(gameSuggestions(catalog, '马里奥 奥德赛', 'zh-Hans').map(option => option.label)).toEqual(['超级马力欧 奥德赛'])
+  })
+
   it('covers the Fire Emblem figures already linked to each game in the catalog', () => {
     for (const figure of catalog.figures) {
       for (const [index] of figure.games ?? []) {

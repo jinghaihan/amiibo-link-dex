@@ -6,13 +6,15 @@ import { figureRewards } from '../locales/rewards'
 export type { Locale } from '../locales/languages'
 type Platform = 'Switch 2' | 'Switch' | 'Wii U' | '3DS'
 type LocalizedNames = Partial<Record<Locale, string>>
-export interface Game { name: string, platform: Platform, names?: LocalizedNames, aliases?: string[] }
+interface GameSeries { aliases: string[], games: string[] }
+export interface Game { name: string, platform: Platform, gameSeries?: string, names?: LocalizedNames, aliases?: string[] }
 export interface Figure {
   id: string
   variant?: string
   name: string
   character: string
   series: string
+  gameSeries?: string
   type: string
   names?: LocalizedNames
   aliases?: string[]
@@ -21,7 +23,13 @@ export interface Figure {
   games?: [number, [number, boolean][]][]
 }
 
-export interface Catalog { figures: Figure[], games: Game[], descriptions: string[], seriesNames?: Record<string, LocalizedNames> }
+export interface Catalog {
+  figures: Figure[]
+  games: Game[]
+  descriptions: string[]
+  seriesNames?: Record<string, LocalizedNames>
+  gameSeries?: Record<string, GameSeries>
+}
 export interface Suggestion { key: string, kind: 'game' | 'figure', label: string, subtitle?: string, game?: number, figure?: Figure }
 
 const catalogLocales = Object.keys(languages) as Locale[]
@@ -50,8 +58,23 @@ function includesWords(text: string, words: string[]) {
   return words.every(word => text.includes(word))
 }
 
-function matchGame(game: Game, words: string[]) {
-  const text = normalize([game.name, ...Object.values(game.names ?? {}), ...(game.aliases ?? [])].join(' '))
+function seriesTerms(catalog: Catalog, name?: string) {
+  return name ? [name, ...(catalog.gameSeries?.[name]?.aliases ?? [])] : []
+}
+
+function findGameSeries(catalog: Catalog, text: string) {
+  return Object.entries(catalog.gameSeries ?? {}).find(([name]) =>
+    seriesTerms(catalog, name).some(term => normalize(term) === text),
+  )
+}
+
+function matchGame(catalog: Catalog, game: Game, words: string[]) {
+  const text = normalize([
+    game.name,
+    ...Object.values(game.names ?? {}),
+    ...(game.aliases ?? []),
+    ...seriesTerms(catalog, game.gameSeries),
+  ].join(' '))
   return includesWords(text, words)
 }
 
@@ -99,6 +122,7 @@ function searchIndex(catalog: Catalog) {
       figure.name,
       figure.character,
       figure.series,
+      ...seriesTerms(catalog, figure.gameSeries),
       ...Object.values(figure.names ?? {}),
       ...Object.values(figure.displayLabels ?? {}),
       ...(figure.aliases ?? []),
@@ -114,12 +138,18 @@ export function searchFigures(catalog: Catalog, query: string, gameIndex: number
   if (gameIndex === null && !text)
     return { figures: catalog.figures, suggestions: [] }
 
+  const series = gameIndex === null ? findGameSeries(catalog, text) : undefined
+  if (series) {
+    const figures = catalog.figures.filter(figure => figure.gameSeries === series[0])
+    return { figures, suggestions: figures.slice(0, 5) }
+  }
+
   const selected = gameIndex === null ? undefined : catalog.games[gameIndex]
   const title = selected && gameBase(selected)
   const words = text.split(/\s+/)
   const games = new Set<number>()
   for (const [index, game] of catalog.games.entries()) {
-    if (gameIndex === null ? matchGame(game, words) : gameBase(game) === title)
+    if (gameIndex === null ? matchGame(catalog, game, words) : gameBase(game) === title)
       games.add(index)
   }
 
@@ -151,18 +181,25 @@ export function searchFigures(catalog: Catalog, query: string, gameIndex: number
 
 export function gameSuggestions(catalog: Catalog, query: string, locale: Locale): Suggestion[] {
   const names = new Set<string>()
-  const words = normalize(query).split(/\s+/)
+  const text = normalize(query)
+  const words = text.split(/\s+/)
+  const series = findGameSeries(catalog, text)
+  const seriesOrder = series?.[1].games
   return catalog.games
     .map((game, index) => ({ game, index }))
-    .sort((left, right) => Number(right.game.platform === 'Switch') - Number(left.game.platform === 'Switch'))
+    .filter(({ game }) => series ? game.gameSeries === series[0] : matchGame(catalog, game, words))
+    .sort((left, right) =>
+      (seriesOrder ? seriesOrder.indexOf(gameBase(left.game)) - seriesOrder.indexOf(gameBase(right.game)) : 0)
+      || Number(right.game.platform === 'Switch') - Number(left.game.platform === 'Switch'),
+    )
     .filter(({ game }) => {
       const title = gameBase(game)
-      if (names.has(title) || !matchGame(game, words))
+      if (names.has(title))
         return false
       names.add(title)
       return true
     })
-    .slice(0, 4)
+    .slice(0, seriesOrder?.length ?? 4)
     .map(({ game, index }) => ({ key: `game:${index}`, kind: 'game', label: gameName(game, locale), subtitle: game.platform, game: index }))
 }
 
