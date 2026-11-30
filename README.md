@@ -5,7 +5,7 @@ A local-first amiibo catalog and companion for Bluetooth keychains.
 Search by game or amiibo, see what each figure unlocks, and write amiibo data to a compatible keychain. You can also import an existing `.bin` file.
 
 <p align='center'>
-<img src='./assets/detail.png' alt="English interface showing the Tears of the Kingdom catalog filter, Link’s rewards, and the keychain write action" />
+<img src='./assets/detail.png' alt="Link’s Tears of the Kingdom rewards, including the Mirror of Twilight Fabric and the three pieces of the Twilight armor set" />
 </p>
 
 ## Features

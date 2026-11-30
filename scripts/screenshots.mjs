@@ -56,6 +56,11 @@ try {
 
   async function captureDetails() {
     await verifySearchLayout(page)
+    await page.waitForFunction(() => [...document.querySelectorAll('[data-detail] .reward-thumbnail[data-loaded]')].filter((image) => {
+      const bounds = image.getBoundingClientRect()
+      const drawer = image.closest('.detail-main').getBoundingClientRect()
+      return image.naturalWidth > 0 && bounds.top >= drawer.top && bounds.bottom <= drawer.bottom
+    }).length >= 3, null, { timeout: 25_000 })
     const visibleImages = await page.waitForFunction(() => {
       const images = [...document.querySelectorAll('[data-catalog] img, [data-detail] img')]
         .filter((image) => {
