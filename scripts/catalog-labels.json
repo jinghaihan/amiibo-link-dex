@@ -116,7 +116,7 @@
     },
     "The Legend of Zelda: Skyward Sword HD": {
       "names": {
-        "zh-Hans": "御天之剑 HD",
+        "zh-Hans": "塞尔达传说 御天之剑 HD",
         "zh-Hant": "薩爾達傳說 禦天之劍 HD",
         "ja": "ゼルダの伝説 スカイウォードソード HD",
         "ko": "젤다의 전설 스카이워드 소드 HD"
@@ -124,11 +124,12 @@
     },
     "The Legend of Zelda: Link’s Awakening": {
       "names": {
-        "zh-Hans": "织梦岛",
-        "zh-Hant": "薩爾達傳說 夢見島",
+        "zh-Hans": "塞尔达传说 织梦岛",
+        "zh-Hant": "薩爾達傳說 織夢島",
         "ja": "ゼルダの伝説 夢をみる島",
         "ko": "젤다의 전설 꿈꾸는 섬"
-      }
+      },
+      "aliases": ["夢見島", "薩爾達傳說 夢見島"]
     },
     "Super Smash Bros. Ultimate": {
       "names": {
@@ -387,35 +388,43 @@
   },
   "gameSeries": {
     "Xenoblade": {
-      "aliases": ["Xenoblade Chronicles", "异度神剑", "異度神劍", "异度之刃", "異度之刃", "异度", "異度", "ゼノブレイド", "제노블레이드"],
+      "names": { "en": "Xenoblade Chronicles", "zh-Hans": "异度神剑", "zh-Hant": "異度神劍", "ja": "ゼノブレイド", "ko": "제노블레이드" },
+      "aliases": ["异度之刃", "異度之刃", "异度", "異度", "제노블레이드 크로니클스"],
       "games": ["Xenoblade Chronicles 3", "Xenoblade Chronicles: Definitive Edition", "Xenoblade Chronicles 3D"]
     },
     "Metroid": {
-      "aliases": ["密特罗德", "密特羅德", "银河战士", "銀河戰士", "メトロイド", "메트로이드"],
+      "names": { "en": "Metroid", "zh-Hans": "密特罗德", "zh-Hant": "密特羅德", "ja": "メトロイド", "ko": "메트로이드" },
+      "aliases": ["银河战士", "銀河戰士"],
       "games": ["Metroid Dread", "Metroid Prime 4: Beyond", "Metroid: Samus Returns", "Metroid Prime: Federation Force", "Metroid Prime: Blast Ball"]
     },
     "Splatoon": {
-      "aliases": ["斯普拉遁", "喷射战士", "噴射戰士", "喷喷", "噴噴", "スプラトゥーン", "스플래툰"],
+      "names": { "en": "Splatoon", "zh-Hans": "斯普拉遁", "zh-Hant": "斯普拉遁", "ja": "スプラトゥーン", "ko": "스플래툰" },
+      "aliases": ["喷射战士", "噴射戰士", "喷喷", "噴噴"],
       "games": ["Splatoon 3", "Splatoon Raiders", "Splatoon 2", "Splatoon"]
     },
     "Monster Hunter": {
-      "aliases": ["怪物猎人", "魔物獵人", "怪猎", "怪獵", "猛汉", "猛漢", "モンスターハンター", "モンハン", "몬스터헌터", "몬스터 헌터"],
+      "names": { "en": "Monster Hunter", "zh-Hans": "怪物猎人", "zh-Hant": "魔物獵人", "ja": "モンスターハンター", "ko": "몬스터헌터" },
+      "aliases": ["怪猎", "怪獵", "猛汉", "猛漢", "モンハン", "몬스터 헌터"],
       "games": ["Monster Hunter Rise", "Monster Hunter Stories 3: Twisted Reflection", "Monster Hunter Stories 2: Wings of Ruin", "Monster Hunter Stories"]
     },
     "Kirby": {
-      "aliases": ["卡比", "星之卡比", "星のカービィ", "カービィ", "커비", "별의 커비"],
+      "names": { "en": "Kirby", "zh-Hans": "星之卡比", "zh-Hant": "星之卡比", "ja": "星のカービィ", "ko": "별의 커비" },
+      "aliases": ["卡比", "カービィ", "커비"],
       "games": ["Kirby Air Riders", "Kirby and the Forgotten Land", "Kirby and the Forgotten Land – Nintendo Switch 2 Edition + Star-Crossed World", "Kirby Star Allies", "Kirby's Return to Dream Land Deluxe", "Kirby: Planet Robobot", "Kirby and the Rainbow Curse", "Kirby's Blowout Blast", "Kirby Battle Royale", "Kirby's Extra Epic Yarn", "Super Kirby Clash", "Team Kirby Clash Deluxe"]
     },
     "Street Fighter": {
-      "aliases": ["街头霸王", "快打旋風", "街霸", "ストリートファイター", "스트리트 파이터"],
+      "names": { "en": "Street Fighter", "zh-Hans": "街霸", "zh-Hant": "快打旋風", "ja": "ストリートファイター", "ko": "스트리트 파이터" },
+      "aliases": ["街头霸王"],
       "games": ["Street Fighter 6"]
     },
     "Pikmin": {
-      "aliases": ["皮克敏", "皮克明", "ピクミン", "피크민"],
+      "names": { "en": "Pikmin", "zh-Hans": "皮克敏", "zh-Hant": "皮克敏", "ja": "ピクミン", "ko": "피크민" },
+      "aliases": ["皮克明"],
       "games": ["Hey! Pikmin"]
     },
     "The Legend of Zelda": {
-      "aliases": ["Zelda", "塞尔达传说", "薩爾達傳說", "塞尔达", "薩爾達", "ゼルダの伝説", "ゼルダ", "젤다의 전설", "젤다"],
+      "names": { "en": "The Legend of Zelda", "zh-Hans": "塞尔达传说", "zh-Hant": "薩爾達傳說", "ja": "ゼルダの伝説", "ko": "젤다의 전설" },
+      "aliases": ["Zelda", "塞尔达", "薩爾達", "ゼルダ", "젤다"],
       "games": [
         "The Legend of Zelda: Tears of the Kingdom",
         "The Legend of Zelda: Breath of the Wild",
@@ -431,7 +440,8 @@
       ]
     },
     "Fire Emblem": {
-      "aliases": ["火焰纹章", "火焰之纹章", "火焰紋章", "火焰之紋章", "火纹", "火紋", "ファイアーエムブレム", "파이어 엠블렘"],
+      "names": { "en": "Fire Emblem", "zh-Hans": "Fire Emblem", "zh-Hant": "Fire Emblem", "ja": "ファイアーエムブレム", "ko": "파이어 엠블렘" },
+      "aliases": ["火焰纹章", "火焰之纹章", "火焰紋章", "火焰之紋章", "火纹", "火紋", "聖火降魔錄", "圣火降魔录"],
       "games": [
         "Fire Emblem: Three Houses",
         "Fire Emblem Engage",
@@ -442,7 +452,8 @@
       ]
     },
     "Animal Crossing": {
-      "aliases": ["动物森友会", "動物森友會", "动森", "動森", "どうぶつの森", "동물의 숲"],
+      "names": { "en": "Animal Crossing", "zh-Hans": "动物森友会", "zh-Hant": "動物森友會", "ja": "どうぶつの森", "ko": "동물의 숲" },
+      "aliases": ["动森", "動森"],
       "games": [
         "Animal Crossing: New Horizons",
         "Animal Crossing: New Leaf",
@@ -451,7 +462,8 @@
       ]
     },
     "Super Mario": {
-      "aliases": ["Mario", "超级马力欧", "超級瑪利歐", "超级马里奥", "超級瑪里奧", "马力欧", "马里奥", "馬力歐", "瑪利歐", "瑪里奧", "スーパーマリオ", "マリオ", "슈퍼 마리오", "마리오"],
+      "names": { "en": "Super Mario", "zh-Hans": "超级马力欧", "zh-Hant": "超級瑪利歐", "ja": "スーパーマリオ", "ko": "슈퍼 마리오" },
+      "aliases": ["Mario", "超级马里奥", "超級瑪里奧", "马力欧", "马里奥", "馬力歐", "瑪利歐", "瑪里奧", "マリオ", "마리오"],
       "games": [
         "Super Mario Odyssey",
         "Super Mario Bros. Wonder",

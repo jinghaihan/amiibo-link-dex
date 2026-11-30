@@ -182,7 +182,7 @@ describe('amiibo catalog', () => {
   })
 
   it('finds Fire Emblem characters by Chinese series aliases across amiibo lines', () => {
-    for (const query of ['火焰纹章', '火焰之纹章', '火纹', '火紋']) {
+    for (const query of ['Fire Emblem', '火焰纹章', '火焰之纹章', '火纹', '火紋', '聖火降魔錄', '圣火降魔录']) {
       const { figures } = searchFigures(catalog, query, null)
       expect(figures).toHaveLength(13)
       expect(figures).toEqual(expect.arrayContaining([
@@ -194,7 +194,7 @@ describe('amiibo catalog', () => {
   })
 
   it('finds Xenoblade figures and game suggestions under official and common names', () => {
-    for (const query of ['异度神剑', '異度神劍', '异度之刃', '異度之刃']) {
+    for (const query of ['异度神剑', '異度神劍', '异度之刃', '異度之刃', '제노블레이드 크로니클스']) {
       const ids = searchFigures(catalog, query, null).figures.map(figure => figure.id)
       expect(ids).toHaveLength(5)
       expect(ids).toContain('22400000002b0002')
@@ -212,6 +212,10 @@ describe('amiibo catalog', () => {
       '塞尔达传说 王国之泪',
       '塞尔达传说 旷野之息',
     ])
+
+    for (const query of ['夢見島', '織夢島']) {
+      expect(gameSuggestions(catalog, query, 'zh-Hant')[0]?.label).toBe('薩爾達傳說 織夢島')
+    }
 
     const fireEmblem = gameSuggestions(catalog, '火纹', 'zh-Hans')
     expect(fireEmblem).toHaveLength(6)

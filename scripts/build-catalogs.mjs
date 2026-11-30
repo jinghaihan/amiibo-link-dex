@@ -134,7 +134,12 @@ await writeFile(new URL('catalog.json', folder), `${JSON.stringify({
   figures,
   games: Array.from(games.values(), ({ index, ...game }) => game),
   descriptions: Array.from(descriptions.keys()),
-  seriesNames: curated.series,
+  seriesNames: {
+    ...Object.fromEntries([...new Set(figures.map(figure => figure.series))]
+      .filter(series => curated.gameSeries[series])
+      .map(series => [series, curated.gameSeries[series].names])),
+    ...curated.series,
+  },
   gameSeries: curated.gameSeries,
 })}\n`)
 await writeFile(new URL('sources.json', folder), `${JSON.stringify(Object.fromEntries(

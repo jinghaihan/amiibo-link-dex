@@ -6,7 +6,7 @@ import { figureRewards } from '../locales/rewards'
 export type { Locale } from '../locales/languages'
 type Platform = 'Switch 2' | 'Switch' | 'Wii U' | '3DS'
 type LocalizedNames = Partial<Record<Locale, string>>
-interface GameSeries { aliases: string[], games: string[] }
+interface GameSeries { names?: LocalizedNames, aliases: string[], games: string[] }
 export interface Game { name: string, platform: Platform, gameSeries?: string, names?: LocalizedNames, aliases?: string[] }
 export interface Figure {
   id: string
@@ -59,7 +59,10 @@ function includesWords(text: string, words: string[]) {
 }
 
 function seriesTerms(catalog: Catalog, name?: string) {
-  return name ? [name, ...(catalog.gameSeries?.[name]?.aliases ?? [])] : []
+  if (!name)
+    return []
+  const series = catalog.gameSeries?.[name]
+  return [name, ...Object.values(series?.names ?? {}), ...(series?.aliases ?? [])]
 }
 
 function findGameSeries(catalog: Catalog, text: string) {
