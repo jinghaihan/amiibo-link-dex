@@ -124,13 +124,13 @@ async function closeDetail() {
       </FigureDetail>
     </div>
     <div class="footer-tools">
-      <FigureActions />
       <label class="locale-button">
         <span class="i-lucide-languages" aria-hidden="true" />
         <select v-model="locale" :aria-label="t('language')">
           <option v-for="(name, code) in languages" :key="code" :value="code" :lang="code">{{ name }}</option>
         </select>
       </label>
+      <FigureActions />
     </div>
   </main>
 </template>

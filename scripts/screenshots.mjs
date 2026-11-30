@@ -75,6 +75,22 @@ try {
       throw new Error(`Expected ${label} on the right of the details footer`)
   }
 
+  async function verifyDrawerScroll(panel) {
+    await panel.evaluate((element) => {
+      const body = element.querySelector('.detail-main')
+      const header = element.querySelector('.detail-header')
+      const footer = element.querySelector('.detail-actions')
+      const initialBottom = footer.getBoundingClientRect().bottom
+      const initialTop = header.getBoundingClientRect().top
+      if (window.innerHeight - initialBottom > 14 || body.scrollHeight <= body.clientHeight)
+        throw new Error('The detail drawer must reach the bottom of the viewport and scroll internally')
+      body.scrollTop = 64
+      if (body.scrollTop === 0 || initialBottom !== footer.getBoundingClientRect().bottom || initialTop !== header.getBoundingClientRect().top)
+        throw new Error('Scrolling the details must leave the drawer header and footer in place')
+      body.scrollTop = 0
+    })
+  }
+
   await capture('screenshot.png')
   await search.fill('王国之泪')
   await page.getByRole('option', { name: /王国之泪 Switch/ }).first().waitFor()
@@ -84,6 +100,7 @@ try {
   const detail = page.locator('[data-detail]')
   await detail.getByText('阴影之镜的布料', { exact: true }).waitFor()
   await verifyPrimaryAction(detail, '写入钥匙扣')
+  await verifyDrawerScroll(detail)
   await capture('detail.png')
 
   if (await detail.getByRole('button', { name: '导入并写入钥匙扣' }).count())
@@ -100,6 +117,10 @@ try {
 
   const footer = page.locator('.footer-tools')
   await footer.getByRole('button', { name: '导入并写入钥匙扣', exact: true }).waitFor()
+  await footer.evaluate((element) => {
+    if (element.querySelector('.locale-button').getBoundingClientRect().right >= element.querySelector('.global-write').getBoundingClientRect().left)
+      throw new Error('The global import button must be to the right of the language selector')
+  })
   const raw = Buffer.alloc(2048)
   Buffer.from('1f03010004c91e03', 'hex').copy(raw, 0x54)
   await detail.locator('input[type=file]').setInputFiles({ name: 'mismatch.bin', mimeType: 'application/octet-stream', buffer: raw })
@@ -113,6 +134,7 @@ try {
   const mobileDetail = mobile.locator('[data-detail]')
   await mobileDetail.getByText('阴影之镜的布料', { exact: true }).waitFor({ timeout: 12_000 })
   await verifyPrimaryAction(mobileDetail, '写入钥匙扣')
+  await verifyDrawerScroll(mobileDetail)
   if (!(await cards.count()) || errors.length)
     throw new Error(`Browser verification failed: ${errors.join('; ')}`)
   console.log('Verified desktop and mobile layout, game lookup, reward details, and 2K file matching.')
