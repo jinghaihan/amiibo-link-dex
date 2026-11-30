@@ -2,6 +2,8 @@
 import type { Catalog, Figure, Locale } from '../domain/catalog'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import switch2Logo from '../assets/nintendo-switch-2.svg'
+import switchLogo from '../assets/nintendo-switch.svg'
 import { figureName, gameBase, gameName } from '../domain/catalog'
 import { rewardName, rewardNote, rewards } from '../locales/rewards'
 
@@ -9,6 +11,7 @@ const props = defineProps<{ figure: Figure, catalog: Catalog, gameIndex: number 
 defineEmits<{ close: [] }>()
 const { locale, t } = useI18n()
 const language = computed(() => locale.value as Locale)
+const platformLogos = { 'Switch': switchLogo, 'Switch 2': switch2Logo, 'Wii U': undefined, '3DS': undefined }
 const records = computed(() => {
   const selected = props.gameIndex === null ? undefined : props.catalog.games[props.gameIndex]
   const selectedBase = selected && gameBase(selected)
@@ -19,7 +22,7 @@ const records = computed(() => {
     const verified = rewards[props.figure.id]?.[base]
     const effects = ids.map(([description, write]) => ({ text: props.catalog.descriptions[description], write }))
     const informative = effects.filter(effect => effect.text && !/^(?:Receive materials|Unlock an amiibo-exclusive character-specific paraglider fabric)/i.test(effect.text))
-    return { index, game, base, verified, informative }
+    return { index, game, base, verified, informative, platformLogo: platformLogos[game.platform] }
   })
   games.sort((left, right) =>
     Number(right.base === selectedBase) - Number(left.base === selectedBase)
@@ -56,7 +59,10 @@ const records = computed(() => {
       <details v-for="(record, index) in records" :key="record.index" class="game-detail" :open="record.verified || index === 0 ? true : undefined">
         <summary>
           <span>{{ gameName(record.game, language) }}</span>
-          <span class="game-platform">{{ record.game.platform }}</span>
+          <span v-if="record.platformLogo" class="game-platform game-platform-brand">
+            <img :src="record.platformLogo" :alt="`Nintendo ${record.game.platform}`" :title="`Nintendo ${record.game.platform}`">
+          </span>
+          <span v-else class="game-platform">{{ record.game.platform }}</span>
           <span class="i-lucide-chevron-down game-chevron" aria-hidden="true" />
         </summary>
         <ul v-if="record.verified" class="reward-list">

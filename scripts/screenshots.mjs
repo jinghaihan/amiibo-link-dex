@@ -112,6 +112,16 @@ try {
   const kirbyId = '1f00000004c41e03'
   await page.locator(`[data-figure="${kirbyId}"]`).click()
   await verifyPrimaryAction(detail, '导入并写入钥匙扣')
+  const marks = [
+    detail.getByRole('img', { name: 'Nintendo Switch', exact: true }).first(),
+    detail.getByRole('img', { name: 'Nintendo Switch 2', exact: true }).first(),
+  ]
+  const heights = await Promise.all(marks.map(mark => mark.evaluate(async (image) => {
+    await image.decode()
+    return image.getBoundingClientRect().height
+  })))
+  if (heights[0] !== heights[1] || !heights[0])
+    throw new Error('Nintendo Switch and Switch 2 marks must have the same visible height')
   await search.fill('')
   await capture('detail-2k.png')
 
