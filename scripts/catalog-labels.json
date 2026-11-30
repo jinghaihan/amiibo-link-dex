@@ -238,6 +238,19 @@
       }
     }
   },
+  "gameSeriesAliases": {
+    "Fire Emblem": [
+      "Fire Emblem",
+      "火焰纹章",
+      "火焰之纹章",
+      "火焰紋章",
+      "火焰之紋章",
+      "火纹",
+      "火紋",
+      "ファイアーエムブレム",
+      "파이어 엠블렘"
+    ]
+  },
   "series": {
     "Super Smash Bros.": {
       "zh-Hans": "大乱斗",

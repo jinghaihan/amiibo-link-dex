@@ -71,7 +71,11 @@ const figures = amiibo.map((entry) => {
     ...fighterNames,
     ...curatedLabels?.names,
   }
-  const aliases = [...new Set([...(curatedLabels?.aliases ?? []), labels[id]])]
+  const aliases = [...new Set([
+    ...(curatedLabels?.aliases ?? []),
+    labels[id],
+    ...(curated.gameSeriesAliases[entry.gameSeries] ?? []),
+  ])]
     .filter(alias => alias && !Object.values(names).includes(alias))
   const relations = []
   for (const [field, platform] of Object.entries(platforms)) {

@@ -94,6 +94,18 @@ describe('amiibo catalog', () => {
     expect(female.map(figure => figure.id)).toEqual(['2105010003630002'])
   })
 
+  it('finds Fire Emblem characters by Chinese series aliases across amiibo lines', () => {
+    for (const query of ['火焰纹章', '火焰之纹章', '火纹', '火紋']) {
+      const { figures } = searchFigures(catalog, query, null)
+      expect(figures).toHaveLength(13)
+      expect(figures).toEqual(expect.arrayContaining([
+        expect.objectContaining({ name: 'Ike', series: 'Super Smash Bros.' }),
+        expect.objectContaining({ name: 'Alm', series: 'Fire Emblem' }),
+      ]))
+    }
+    expect(searchFigures(catalog, '火纹 艾克', null).figures.map(figure => figure.id)).toEqual(['2101000000180002'])
+  })
+
   it('covers the Fire Emblem figures already linked to each game in the catalog', () => {
     for (const figure of catalog.figures) {
       for (const [index] of figure.games ?? []) {
