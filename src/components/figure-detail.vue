@@ -5,12 +5,15 @@ import { useI18n } from 'vue-i18n'
 import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
 import { figureName, gameBase, gameName } from '../domain/catalog'
+import { newHorizons, newHorizonsRewards } from '../locales/acnh-rewards'
 import { figureRewards, rewardName } from '../locales/rewards'
 
 const props = defineProps<{ figure: Figure, catalog: Catalog, gameIndex: number | null }>()
 defineEmits<{ close: [] }>()
 const { locale, t } = useI18n()
 const language = computed(() => locale.value as Locale)
+const orList = computed(() => new Intl.ListFormat(language.value, { type: 'disjunction' }))
+const bellFormat = computed(() => new Intl.NumberFormat(language.value))
 const platformLogos = { 'Switch': switchLogo, 'Switch 2': switch2Logo, 'Wii U': undefined, '3DS': undefined }
 const records = computed(() => {
   const selected = props.gameIndex === null ? undefined : props.catalog.games[props.gameIndex]
@@ -19,22 +22,23 @@ const records = computed(() => {
   const games = (props.figure.games ?? []).map(([index, ids]) => {
     const game = props.catalog.games[index]!
     const base = gameBase(game)
+    const animalCrossing = base === newHorizons ? newHorizonsRewards(props.figure.id) : undefined
     const verified = figureRewards(props.figure.id, base)
     const effects = ids.flatMap(([description, write]) => {
       const text = props.catalog.descriptions[description]
       return text ? [{ text, write }] : []
     })
-    return { index, game, base, verified, effects, platformLogo: platformLogos[game.platform] }
+    return { index, game, base, verified, animalCrossing, effects, platformLogo: platformLogos[game.platform] }
   })
   games.sort((left, right) =>
     Number(right.base === selectedBase) - Number(left.base === selectedBase)
-    || Number(Boolean(right.verified)) - Number(Boolean(left.verified))
+    || Number(Boolean(right.verified || right.animalCrossing)) - Number(Boolean(left.verified || left.animalCrossing))
     || Number(right.game.platform === 'Switch') - Number(left.game.platform === 'Switch'),
   )
-  return games.filter(({ base, verified, effects }) => {
-    if (!verified && !effects.length)
+  return games.filter(({ base, verified, animalCrossing, effects }) => {
+    if (!verified && !animalCrossing && !effects.length)
       return false
-    const key = verified ? base : JSON.stringify([base, effects])
+    const key = verified || animalCrossing ? base : JSON.stringify([base, effects])
     if (seen.has(key))
       return false
     seen.add(key)
@@ -60,7 +64,7 @@ const records = computed(() => {
       <p v-if="!records.length" class="muted">
         {{ t('noEffects') }}
       </p>
-      <details v-for="(record, index) in records" :key="record.index" class="game-detail" :open="record.verified || index === 0 ? true : undefined">
+      <details v-for="(record, index) in records" :key="record.index" class="game-detail" :open="record.verified || (record.animalCrossing && gameIndex === null) || index === 0 ? true : undefined">
         <summary>
           <span>{{ gameName(record.game, language) }}</span>
           <span v-if="record.platformLogo" class="game-platform game-platform-brand">
@@ -69,7 +73,49 @@ const records = computed(() => {
           <span v-else class="game-platform">{{ record.game.platform }}</span>
           <span class="i-lucide-chevron-down game-chevron" aria-hidden="true" />
         </summary>
-        <ul v-if="record.verified" class="reward-list">
+        <template v-if="record.animalCrossing">
+          <ul class="reward-list">
+            <li v-if="record.animalCrossing.residents.length">
+              <span class="reward-name">
+                {{ orList.format(record.animalCrossing.residents.map(names => names[language] ?? names.en)) }}
+              </span>
+              <span class="reward-note">{{ t(record.animalCrossing.collaboration ? 'acnh.crossoverCamp' : 'acnh.camp') }}</span>
+            </li>
+            <li v-for="poster in record.animalCrossing.posters" :key="poster.names.en">
+              <span class="reward-name">{{ poster.names[language] ?? poster.names.en }}</span>
+              <span class="reward-note">{{ t('acnh.poster', { price: bellFormat.format(poster.price) }) }}</span>
+            </li>
+            <li v-if="record.animalCrossing.photo">
+              {{ t('acnh.photo') }}
+            </li>
+            <li v-if="record.animalCrossing.coffee">
+              {{ t('acnh.coffee') }}
+            </li>
+            <li v-if="record.animalCrossing.vacationHome">
+              {{ t('acnh.vacationHome') }}
+            </li>
+            <li v-if="record.animalCrossing.hotel">
+              {{ t('acnh.hotel') }}
+            </li>
+          </ul>
+          <details v-if="record.animalCrossing.shop?.length" class="reward-shop">
+            <summary>
+              <span>{{ t('acnh.shop', { count: record.animalCrossing.shop.length }) }}</span>
+              <span class="i-lucide-chevron-down game-chevron" aria-hidden="true" />
+            </summary>
+            <ul class="reward-list">
+              <li v-for="item in record.animalCrossing.shop" :key="item.names.en">
+                <span class="reward-name">{{ item.names[language] ?? item.names.en }}</span>
+                <span class="reward-note">{{ t('acnh.bells', { price: bellFormat.format(item.price) }) }}</span>
+              </li>
+            </ul>
+          </details>
+          <div class="reward-sources">
+            <a class="source-link" :href="record.animalCrossing.source" target="_blank" rel="noopener noreferrer">{{ t('source') }} <span class="i-lucide-arrow-up-right" aria-hidden="true" /></a>
+            <a class="source-link" :href="record.animalCrossing.translations" target="_blank" rel="noopener noreferrer">{{ t('acnh.translations') }} <span class="i-lucide-arrow-up-right" aria-hidden="true" /></a>
+          </div>
+        </template>
+        <ul v-else-if="record.verified" class="reward-list">
           <li v-for="item in record.verified.items" :key="item.name">
             <span class="reward-name">{{ rewardName(item, language) }}</span>
             <span class="reward-note">{{ t(`rewardNotes.${item.note}`) }}</span>

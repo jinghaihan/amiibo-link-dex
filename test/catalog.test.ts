@@ -2,6 +2,7 @@ import type { Catalog } from '../src/domain/catalog'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { disambiguateNames, figureName, filterFigures, gameSuggestions, matchFigure } from '../src/domain/catalog'
+import { newHorizons, newHorizonsRewards } from '../src/locales/acnh-rewards'
 import { figureRewards, rewardName } from '../src/locales/rewards'
 
 const catalog: Catalog = JSON.parse(readFileSync(new URL('../public/catalogs/catalog.json', import.meta.url), 'utf8'))
@@ -64,5 +65,44 @@ describe('amiibo catalog', () => {
       expect.objectContaining({ name: 'Ancient-Sheikah Fabric', note: 'rare' }),
       expect.objectContaining({ name: 'Ancient Blade', note: 'commonDepths' }),
     ]))
+  })
+
+  it('provides New Horizons effects for both catalog editions', () => {
+    const [game] = gameSuggestions(catalog, newHorizons, 'en')
+    const figures = filterFigures(catalog, '', game!.game!)
+    expect(figures.length).toBeGreaterThan(500)
+    expect(figures.filter(figure => !newHorizonsRewards(figure.id))).toEqual([])
+  })
+
+  it('keeps a normal resident separate from Sanrio and special characters', () => {
+    const rio = newHorizonsRewards('0a1c000103d30502')
+    expect(rio?.residents[0]?.en).toBe('Rio')
+    expect(rio?.shop).toBeUndefined()
+    expect(rio?.posters).toHaveLength(1)
+
+    const isabelle = newHorizonsRewards('01810000037d0002')
+    expect(isabelle?.residents).toEqual([])
+    expect(isabelle?.hotel).toBe(false)
+    expect(isabelle?.vacationHome).toBe(true)
+
+    const villager = newHorizonsRewards('0180000000080002')
+    expect(villager?.photo).toBe(false)
+    expect(villager?.posters).toHaveLength(1)
+  })
+
+  it('includes exact in-game translations and handles figures with two possible visitors', () => {
+    const rider = newHorizonsRewards('0100000003540902')
+    expect(rider?.residents[0]?.['zh-Hans']).toBe('米涅鲁')
+    expect(rider?.shop).toContainEqual(expect.objectContaining({
+      names: expect.objectContaining({ 'zh-Hans': '左纳乌认证纹', 'zh-Hant': '左納烏認證紋' }),
+      price: 3000,
+    }))
+
+    const bigMan = newHorizonsRewards('0809000004350402')
+    expect(bigMan?.residents.map(names => names.en)).toEqual(['Cece', 'Viché'])
+    expect(bigMan?.shop).toContainEqual(expect.objectContaining({
+      names: expect.objectContaining({ en: 'Big Man bench' }),
+      price: 3330,
+    }))
   })
 })

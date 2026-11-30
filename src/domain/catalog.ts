@@ -1,4 +1,5 @@
 import type { Locale } from '../locales/languages'
+import { newHorizonsFigureNames } from '../locales/acnh-rewards'
 import { languages } from '../locales/languages'
 
 export type { Locale } from '../locales/languages'
@@ -155,6 +156,15 @@ export async function loadCatalog(): Promise<Catalog> {
   if (!response.ok)
     throw new Error('Catalog unavailable')
   const result: Catalog = await response.json()
+  for (const figure of result.figures) {
+    if (figure.series !== 'Animal Crossing')
+      continue
+    const names = newHorizonsFigureNames(figure.id, figure.name)
+    if (names) {
+      figure.aliases = [...new Set([...(figure.aliases ?? []), ...Object.values(figure.names ?? {})])]
+      figure.names = { ...figure.names, ...names }
+    }
+  }
   disambiguateNames(result.figures, result.seriesNames)
   const order = new Map(featured.map((id, index) => [id, index]))
   result.figures.sort((left, right) =>

@@ -78,13 +78,16 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .detail-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
 .detail-main > p { margin: 16px; }
 .game-detail { padding: 0 14px; border-bottom: 1px solid var(--line); }
-.game-detail summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; align-items: baseline; gap: 8px; padding: 12px 0; font-weight: 550; cursor: pointer; }
-.game-detail summary::-webkit-details-marker { display: none; }
+.game-detail > summary, .reward-shop > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; align-items: baseline; gap: 8px; padding: 12px 0; font-weight: 550; cursor: pointer; }
+.game-detail > summary::-webkit-details-marker, .reward-shop > summary::-webkit-details-marker { display: none; }
 .game-chevron, .game-platform { align-self: center; color: var(--muted); }
 .game-platform { font-family: "Geist Variable", sans-serif; font-size: 11px; font-weight: 400; white-space: nowrap; }
 .game-platform-brand { width: 32px; display: flex; justify-content: center; }
 .game-platform-brand img { display: block; width: auto; height: 16px; }
-.game-detail[open] .game-chevron { transform: rotate(180deg); }
+.game-detail[open] > summary .game-chevron, .reward-shop[open] > summary .game-chevron { transform: rotate(180deg); }
+.reward-shop { border-top: 1px solid var(--line); }
+.reward-shop > summary { grid-template-columns: minmax(0, 1fr) 14px; }
+.reward-sources { display: flex; flex-wrap: wrap; gap: 0 12px; padding-top: 6px; }
 .reward-list { list-style: none; margin: 0; padding: 0; }
 .reward-list li { display: grid; gap: 3px; padding: 9px 0; border-top: 1px solid var(--line); }
 .reward-name { font-weight: 520; }
