@@ -1,0 +1,38 @@
+{
+  "Donkey Kong Bananza": {
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/game/aaaca_2/index.html",
+    "entries": {
+      "00c00000037b0002": ["Explosive gold KONG tiles"],
+      "00090000000d0002": ["Explosive gold KONG tiles"],
+      "0008ff00023b0702": ["Explosive gold KONG tiles"],
+      "0008000000030002": ["Explosive gold KONG tiles"],
+      "0009000002650102": ["Explosive gold KONG tiles"],
+      "000900030432ff02": ["Explosive gold KONG tiles"],
+      "0008000002640102": ["Explosive gold KONG tiles"],
+      "00080100042f1a02": ["Diva Dress", "Explosive gold KONG tiles"],
+      "000800030431ff02": ["Explosive gold KONG tiles"]
+    },
+    "rewards": {
+      "Explosive gold KONG tiles": {
+        "name": "Explosive gold KONG tiles",
+        "note": "kongTiles",
+        "names": {
+          "zh-Hans": "爆炸 KONG 金砖",
+          "zh-Hant": "爆炸 KONG 金塊",
+          "ja": "「KONG」の形をした金塊",
+          "ko": "폭발하는 KONG 금괴"
+        }
+      },
+      "Diva Dress": {
+        "name": "Diva Dress",
+        "note": "kongDress",
+        "names": {
+          "zh-Hans": "歌姬礼服",
+          "zh-Hant": "歌姬禮服",
+          "ja": "ディーヴァドレス",
+          "ko": "디바 드레스"
+        }
+      }
+    }
+  }
+}

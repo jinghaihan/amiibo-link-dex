@@ -9,6 +9,7 @@ import splatoonData from './splatoon-rewards.json'
 import xenobladeData from './xenoblade-rewards.json'
 import yoshiData from './yoshi-rewards.json'
 import zeldaExtrasData from './zelda-extras-rewards.json'
+import donkeyKongData from './donkey-kong-rewards.json'
 import rewardData from './zelda-rewards.json'
 
 type LocalizedNames = Partial<Record<Locale, string>>
@@ -40,6 +41,7 @@ const curatedGames: Record<string, {
   ...splatoonData,
   ...xenobladeData,
   ...yoshiData,
+  ...donkeyKongData,
   ...zeldaExtrasData,
 }
 
