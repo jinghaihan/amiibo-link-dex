@@ -78,7 +78,12 @@ const figures = amiibo.map((entry) => {
     .filter(alias => alias && !Object.values(names).includes(alias))
   const relations = []
   for (const [field, platform] of Object.entries(platforms)) {
-    for (const game of usages[`0x${id}`]?.[field] ?? []) {
+    const upstreamGames = usages[`0x${id}`]?.[field] ?? []
+    const additionalGames = curated.additionalGames.filter(game =>
+      game.platform === platform && game.figures.includes(id)
+      && !upstreamGames.some(upstream => upstream.gameName === game.gameName),
+    )
+    for (const game of [...upstreamGames, ...additionalGames]) {
       if (!game.amiiboUsage?.length || !game.gameName)
         continue
       const key = `${platform}:${game.gameName}`

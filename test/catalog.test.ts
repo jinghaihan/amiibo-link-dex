@@ -114,6 +114,14 @@ describe('amiibo catalog', () => {
     expect(figureRewards('0013000002660102', game)?.items[0]?.note).toBe('kartDaisySuit')
   })
 
+  it('distinguishes Kirby variants in Planet Robobot and includes the newer Air Riders pairs', () => {
+    expect(figureRewards('1f00000002540c02', 'Kirby: Planet Robobot')?.items[0]?.name).toBe('UFO')
+    expect(figureRewards('1f000000000a0002', 'Kirby: Planet Robobot')?.items[0]?.name).toBe('Smash Bros.')
+    const airRiders = catalog.games.findIndex(game => game.name === 'Kirby Air Riders')
+    expect(searchFigures(catalog, 'Dragoon', airRiders).figures.map(figure => figure.id)).toEqual(['1f00010004c51e03'])
+    expect(figureRewards('1f02010004c81e03', 'Kirby Air Riders')?.items[0]?.name).toBe('Hydra')
+  })
+
   it('finds Fire Emblem characters by Chinese series aliases across amiibo lines', () => {
     for (const query of ['火焰纹章', '火焰之纹章', '火纹', '火紋']) {
       const { figures } = searchFigures(catalog, query, null)

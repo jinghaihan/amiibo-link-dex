@@ -1,0 +1,1318 @@
+{
+  "Kirby: Planet Robobot": {
+    "url": "https://wikirby.com/wiki/Amiibo#Kirby:_Planet_Robobot",
+    "entries": {
+      "0438000103000502": ["Leaf", "Cherry"],
+      "0181010100b40502": ["Leaf", "Cherry"],
+      "029e0001013d0502": ["Leaf", "Cherry"],
+      "01b3000100b50502": ["Leaf", "Cherry"],
+      "02f8000101380502": ["Leaf", "Cherry"],
+      "023c000100bd0502": ["Leaf", "Cherry"],
+      "0263000100750502": ["Leaf", "Cherry"],
+      "03700001015d0502": ["Leaf", "Cherry"],
+      "07c0000000210002": ["Fighter, Spark, or Sword", "Cherry"],
+      "026c000100c30502": ["Leaf", "Cherry"],
+      "0101030004140902": ["Mirror", "Cherry"],
+      "04e6000100820502": ["Leaf", "Cherry"],
+      "04e3000101650502": ["Leaf", "Cherry"],
+      "0188000101120502": ["Leaf", "Cherry"],
+      "0800010004150402": ["Poison", "Cherry"],
+      "035d000100c90502": ["Leaf", "Cherry"],
+      "0264000101ac0502": ["Leaf", "Cherry"],
+      "025e000101250502": ["Leaf", "Cherry"],
+      "047a000100600502": ["Leaf", "Cherry"],
+      "04a10001016f0502": ["Leaf", "Cherry"],
+      "01910001004e0502": ["Leaf", "Cherry"],
+      "02f1000101450502": ["Leaf", "Cherry"],
+      "02d7000101300502": ["Leaf", "Cherry"],
+      "02030001019a0502": ["Leaf", "Cherry"],
+      "0189000100ab0502": ["Leaf", "Cherry"],
+      "0800010003820002": ["Poison", "Cherry"],
+      "018d0001010c0502": ["Leaf", "Cherry"],
+      "01a7000101140502": ["Leaf", "Cherry"],
+      "04ba0001005d0502": ["Leaf", "Cherry"],
+      "0489000100ef0502": ["Leaf", "Cherry"],
+      "018e010101780502": ["Leaf", "Cherry"],
+      "026d0001013f0502": ["Leaf", "Cherry"],
+      "03250001010a0502": ["Leaf", "Cherry"],
+      "01b4000101130502": ["Leaf", "Cherry"],
+      "0390000101850502": ["Leaf", "Cherry"],
+      "0437000101050502": ["Leaf", "Cherry"],
+      "0230000101d20502": ["Leaf", "Cherry"],
+      "033b000100fa0502": ["Leaf", "Cherry"],
+      "01c1000002440502": ["Leaf", "Cherry"],
+      "02da000101330502": ["Leaf", "Cherry"],
+      "2102000000290002": ["Sword", "Cherry"],
+      "02b80001019c0502": ["Leaf", "Cherry"],
+      "0347000103020502": ["Leaf", "Cherry"],
+      "01b0000100520502": ["Leaf", "Cherry"],
+      "018c000002430502": ["Leaf", "Cherry"],
+      "033e000101a20502": ["Leaf", "Cherry"],
+      "0238000102f80502": ["Leaf", "Cherry"],
+      "035e0001018e0502": ["Leaf", "Cherry"],
+      "0328000102eb0502": ["Leaf", "Cherry"],
+      "028a000102e90502": ["Leaf", "Cherry"],
+      "0100000000040002": ["Sword", "Cherry"],
+      "02710001019b0502": ["Leaf", "Cherry"],
+      "0384000100860502": ["Leaf", "Cherry"],
+      "028e0001019e0502": ["Leaf", "Cherry"],
+      "0214000100e40502": ["Leaf", "Cherry"],
+      "04510001015e0502": ["Leaf", "Cherry"],
+      "024d000102f60502": ["Leaf", "Cherry"],
+      "03a8000100910502": ["Leaf", "Cherry"],
+      "2101000000180002": ["Sword", "Cherry"],
+      "0381000100d50502": ["Leaf", "Cherry"],
+      "02d9000101c80502": ["Leaf", "Cherry"],
+      "040f000101500502": ["Leaf", "Cherry"],
+      "04fd0001007b0502": ["Leaf", "Cherry"],
+      "0282000101810502": ["Leaf", "Cherry"],
+      "045f000101a80502": ["Leaf", "Cherry"],
+      "046a000101d00502": ["Leaf", "Cherry"],
+      "0252000100fe0502": ["Leaf", "Cherry"],
+      "044c0001008e0502": ["Leaf", "Cherry"],
+      "0313000101210502": ["Leaf", "Cherry"],
+      "01a5000101720502": ["Leaf", "Cherry"],
+      "0307000100640502": ["Leaf", "Cherry"],
+      "022f0001011e0502": ["Leaf", "Cherry"],
+      "0100000003530902": ["Sword", "Cherry"],
+      "0186010100af0502": ["Leaf", "Cherry"],
+      "01000000034f0902": ["Sword", "Cherry"],
+      "0482000102fd0502": ["Leaf", "Cherry"],
+      "032e0101031c0502": ["Leaf", "Cherry"],
+      "01960000024e0502": ["Leaf", "Cherry"],
+      "040d000100780502": ["Leaf", "Cherry"],
+      "0312000103090502": ["Leaf", "Cherry"],
+      "04940001009a0502": ["Leaf", "Cherry"],
+      "01a00001010f0502": ["Leaf", "Cherry"],
+      "033a000101cc0502": ["Leaf", "Cherry"],
+      "04ea000103180502": ["Leaf", "Cherry"],
+      "022e000101d30502": ["Leaf", "Cherry"],
+      "02c3000100dc0502": ["Leaf", "Cherry"],
+      "023e000100d10502": ["Leaf", "Cherry"],
+      "0004000002620102": ["Ice", "Cherry"],
+      "0004010004ea0102": ["Ice", "Cherry"],
+      "018b000002460502": ["Leaf", "Cherry"],
+      "04d0000101960502": ["Leaf", "Cherry"],
+      "046d000100f30502": ["Leaf", "Cherry"],
+      "040e000100880502": ["Leaf", "Cherry"],
+      "02cb000101360502": ["Leaf", "Cherry"],
+      "0199000101160502": ["Leaf", "Cherry"],
+      "04a3000101c90502": ["Leaf", "Cherry"],
+      "0741000000200002": ["Archer", "Cherry"],
+      "0004010000130002": ["Ice", "Cherry"],
+      "01a80001004f0502": ["Leaf", "Cherry"],
+      "0188000002410502": ["Leaf", "Cherry"],
+      "0385000101060502": ["Leaf", "Cherry"],
+      "01ab0001017c0502": ["Leaf", "Cherry"],
+      "02c4000100670502": ["Leaf", "Cherry"],
+      "02ee000101990502": ["Leaf", "Cherry"],
+      "0100000003540902": ["Sword", "Cherry"],
+      "04980001014a0502": ["Leaf", "Cherry"],
+      "03180001006c0502": ["Leaf", "Cherry"],
+      "0700000000070002": ["Doctor", "Cherry"],
+      "00070000001a0002": ["Wheel", "Cherry"],
+      "22c00000003a0202": ["Random Copy Ability", "Cherry"],
+      "00090000000d0002": ["Bomb", "Cherry"],
+      "01ac0001017f0502": ["Leaf", "Cherry"],
+      "044d000101930502": ["Leaf", "Cherry"],
+      "0100010003500902": ["Sword", "Cherry"],
+      "0196000100480502": ["Leaf", "Cherry"],
+      "08000100003e0402": ["Poison", "Cherry"],
+      "050c000101c10502": ["Leaf", "Cherry"],
+      "0101000003560902": ["Mirror", "Cherry"],
+      "018c0001004c0502": ["Leaf", "Cherry"],
+      "01000000037c0002": ["Sword", "Cherry"],
+      "0343000102ef0502": ["Leaf", "Cherry"],
+      "0450000100cf0502": ["Leaf", "Cherry"],
+      "03d3000102f30502": ["Leaf", "Cherry"],
+      "0261000100650502": ["Leaf", "Cherry"],
+      "01810000024b0502": ["Leaf", "Cherry"],
+      "03da000101510502": ["Leaf", "Cherry"],
+      "02190001007e0502": ["Leaf", "Cherry"],
+      "049a0001014e0502": ["Leaf", "Cherry"],
+      "0003000000020002": ["Whip", "Cherry"],
+      "03720001010b0502": ["Leaf", "Cherry"],
+      "03ac000101880502": ["Leaf", "Cherry"],
+      "02a6000101240502": ["Leaf", "Cherry"],
+      "08000200003f0402": ["Poison", "Cherry"],
+      "0001000000350102": ["Fire", "Cherry"],
+      "019a000100b70502": ["Leaf", "Cherry"],
+      "04ff000101620502": ["Leaf", "Cherry"],
+      "041c000101410502": ["Leaf", "Cherry"],
+      "030b000100790502": ["Leaf", "Cherry"],
+      "04df000100e80502": ["Leaf", "Cherry"],
+      "035c000101290502": ["Leaf", "Cherry"],
+      "02210001013c0502": ["Leaf", "Cherry"],
+      "05c0000000060002": ["Bomb", "Cherry"],
+      "05c00000043b1302": ["Bomb", "Cherry"],
+      "05c00000043a1302": ["Bomb", "Cherry"],
+      "03ff000100f40502": ["Leaf", "Cherry"],
+      "04ef0001013b0502": ["Leaf", "Cherry"],
+      "0392000101270502": ["Leaf", "Cherry"],
+      "03a7000101a10502": ["Leaf", "Cherry"],
+      "02c5000103080502": ["Leaf", "Cherry"],
+      "0005ff00023a0702": ["Stone", "Cherry"],
+      "02f4000103050502": ["Leaf", "Cherry"],
+      "036b0001018b0502": ["Leaf", "Cherry"],
+      "07c0010000220002": ["Fighter, Spark, or Sword", "Cherry"],
+      "01ae0001011b0502": ["Leaf", "Cherry"],
+      "0462000100f60502": ["Leaf", "Cherry"],
+      "03af0001012c0502": ["Leaf", "Cherry"],
+      "0440000100ca0502": ["Leaf", "Cherry"],
+      "021c000102f70502": ["Leaf", "Cherry"],
+      "02ca000101ca0502": ["Leaf", "Cherry"],
+      "047c000101a00502": ["Leaf", "Cherry"],
+      "04eb000102f00502": ["Leaf", "Cherry"],
+      "0358000102fa0502": ["Leaf", "Cherry"],
+      "021b000100800502": ["Leaf", "Cherry"],
+      "021d000101cd0502": ["Leaf", "Cherry"],
+      "0181000100440502": ["Leaf", "Cherry"],
+      "04a2000102e80502": ["Leaf", "Cherry"],
+      "0311000100d60502": ["Leaf", "Cherry"],
+      "03bf000101bc0502": ["Leaf", "Cherry"],
+      "04140001030a0502": ["Leaf", "Cherry"],
+      "04d30101031b0502": ["Leaf", "Cherry"],
+      "03290001009d0502": ["Leaf", "Cherry"],
+      "04fb000101c60502": ["Leaf", "Cherry"],
+      "025f000101d70502": ["Leaf", "Cherry"],
+      "01940000024a0502": ["Leaf", "Cherry"],
+      "019d000100ac0502": ["Leaf", "Cherry"],
+      "0233000103060502": ["Leaf", "Cherry"],
+      "043c000101cb0502": ["Leaf", "Cherry"],
+      "037f000101aa0502": ["Leaf", "Cherry"],
+      "018e000002490502": ["Leaf", "Cherry"],
+      "1919000000090002": ["Spark", "Cherry"],
+      "03fd000101580502": ["Leaf", "Cherry"],
+      "0206000103120502": ["Leaf", "Cherry"],
+      "00030102023e0302": ["Whip", "Cherry"],
+      "02a3000102ff0502": ["Leaf", "Cherry"],
+      "049c000101400502": ["Leaf", "Cherry"],
+      "01850001004b0502": ["Leaf", "Cherry"],
+      "0314000102f40502": ["Leaf", "Cherry"],
+      "00010000000c0002": ["Fire", "Cherry"],
+      "0001000404401c02": ["Fire", "Cherry"],
+      "0189010103b10502": ["Leaf", "Cherry"],
+      "01840000024d0502": ["Leaf", "Cherry"],
+      "21000000000b0002": ["Sword", "Cherry"],
+      "0195000100b00502": ["Leaf", "Cherry"],
+      "0003000000370102": ["Whip", "Cherry"],
+      "0003000404421c02": ["Whip", "Cherry"],
+      "030f0001016d0502": ["Leaf", "Cherry"],
+      "07810000002e0002": ["Beam", "Cherry"],
+      "02090001019f0502": ["Leaf", "Cherry"],
+      "04b3000100dd0502": ["Leaf", "Cherry"],
+      "0369000100d30502": ["Leaf", "Cherry"],
+      "0215000101820502": ["Leaf", "Cherry"],
+      "0286000103130502": ["Leaf", "Cherry"],
+      "01830101010e0502": ["Leaf", "Cherry"],
+      "0416000100fb0502": ["Leaf", "Cherry"],
+      "03490001018d0502": ["Leaf", "Cherry"],
+      "0486000100fc0502": ["Leaf", "Cherry"],
+      "0005000003730102": ["Stone", "Cherry"],
+      "0182010100460502": ["Leaf", "Cherry"],
+      "01a6000103b70502": ["Leaf", "Cherry"],
+      "02310001006a0502": ["Leaf", "Cherry"],
+      "0251000100c10502": ["Leaf", "Cherry"],
+      "02df000101910502": ["Leaf", "Cherry"],
+      "03fc000101470502": ["Leaf", "Cherry"],
+      "03480001006b0502": ["Leaf", "Cherry"],
+      "02ed0001015a0502": ["Leaf", "Cherry"],
+      "0187000100470502": ["Leaf", "Cherry"],
+      "0190000101710502": ["Leaf", "Cherry"],
+      "03c50001015c0502": ["Leaf", "Cherry"],
+      "0200000100a10502": ["Leaf", "Cherry"],
+      "0418000100d80502": ["Leaf", "Cherry"],
+      "03a9000100710502": ["Leaf", "Cherry"],
+      "0235000100840502": ["Leaf", "Cherry"],
+      "04e8000101ce0502": ["Leaf", "Cherry"],
+      "0283000100c70502": ["Leaf", "Cherry"],
+      "03ea0001030b0502": ["Leaf", "Cherry"],
+      "030a000101c70502": ["Leaf", "Cherry"],
+      "04a80101031e0502": ["Leaf", "Cherry"],
+      "0496000100d90502": ["Leaf", "Cherry"],
+      "0439000103110502": ["Leaf", "Cherry"],
+      "01ad000100b80502": ["Leaf", "Cherry"],
+      "03d7000101b40502": ["Leaf", "Cherry"],
+      "050e000100d70502": ["Leaf", "Cherry"],
+      "01a80101017e0502": ["Leaf", "Cherry"],
+      "026a000101460502": ["Leaf", "Cherry"],
+      "04a00001016e0502": ["Leaf", "Cherry"],
+      "0460000100a50502": ["Leaf", "Cherry"],
+      "02680001007d0502": ["Leaf", "Cherry"],
+      "04fc000102ee0502": ["Leaf", "Cherry"],
+      "03be000101980502": ["Leaf", "Cherry"],
+      "1f01000000270002": ["Sword (colorful)", "Energy Drink"],
+      "04e1000101be0502": ["Leaf", "Cherry"],
+      "028f0101031a0502": ["Leaf", "Cherry"],
+      "047d0001012e0502": ["Leaf", "Cherry"],
+      "0800030000400402": ["Poison", "Cherry"],
+      "034b0001009f0502": ["Leaf", "Cherry"],
+      "0192000002470502": ["Leaf", "Cherry"],
+      "04cf000100e10502": ["Leaf", "Cherry"],
+      "03aa000100e60502": ["Leaf", "Cherry"],
+      "0187000103b00502": ["Leaf", "Cherry"],
+      "0453000101040502": ["Leaf", "Cherry"],
+      "047b000100f50502": ["Leaf", "Cherry"],
+      "033d0001013a0502": ["Leaf", "Cherry"],
+      "0194000100aa0502": ["Leaf", "Cherry"],
+      "01b1000100b20502": ["Leaf", "Cherry"],
+      "03c6000100930502": ["Leaf", "Cherry"],
+      "04e0000100f70502": ["Leaf", "Cherry"],
+      "1ac0000000110002": ["Fighter", "Cherry"],
+      "023f000101660502": ["Leaf", "Cherry"],
+      "0101000003520902": ["Mirror", "Cherry"],
+      "0181030101700502": ["Leaf", "Cherry"],
+      "0266000100680502": ["Leaf", "Cherry"],
+      "0326000101390502": ["Leaf", "Cherry"],
+      "04850001014c0502": ["Leaf", "Cherry"],
+      "046b000101970502": ["Leaf", "Cherry"],
+      "018a000002450502": ["Leaf", "Cherry"],
+      "0500000100e70502": ["Leaf", "Cherry"],
+      "0000000000340102": ["Fire", "Cherry"],
+      "00000004043f1c02": ["Fire", "Cherry"],
+      "07c0020000230002": ["Fighter, Spark, or Sword", "Cherry"],
+      "0002000003720102": ["Parasol", "Cherry"],
+      "0464000100c00502": ["Leaf", "Cherry"],
+      "0487000101bf0502": ["Leaf", "Cherry"],
+      "04de000100ce0502": ["Leaf", "Cherry"],
+      "050d000101420502": ["Leaf", "Cherry"],
+      "018e000100490502": ["Leaf", "Cherry"],
+      "0483000101b00502": ["Leaf", "Cherry"],
+      "01000000034d0902": ["Sword", "Cherry"],
+      "036e000102fb0502": ["Leaf", "Cherry"],
+      "0499000100df0502": ["Leaf", "Cherry"],
+      "024f000100810502": ["Leaf", "Cherry"],
+      "0580000000050002": ["Jet", "Cherry"],
+      "0800030002610402": ["Poison", "Cherry"],
+      "01020100041a0902": ["Random Copy Ability", "Cherry"],
+      "0481000102f10502": ["Leaf", "Cherry"],
+      "02010001016a0502": ["Leaf", "Cherry"],
+      "0284000102fe0502": ["Leaf", "Cherry"],
+      "0468000102f20502": ["Leaf", "Cherry"],
+      "0282000101d60502": ["Leaf", "Cherry"],
+      "01a40001004d0502": ["Leaf", "Cherry"],
+      "02dc000100be0502": ["Leaf", "Cherry"],
+      "1927000000260002": ["Mike", "Cherry"],
+      "032c000101480502": ["Leaf", "Cherry"],
+      "01000000034b0902": ["Sword", "Cherry"],
+      "03e70001012a0502": ["Leaf", "Cherry"],
+      "01000000034c0902": ["Sword", "Cherry"],
+      "01c10101017a0502": ["Leaf", "Cherry"],
+      "0513000102e70502": ["Leaf", "Cherry"],
+      "041b000100f10502": ["Leaf", "Cherry"],
+      "01aa000100530502": ["Leaf", "Cherry"],
+      "02f0000100a70502": ["Leaf", "Cherry"],
+      "03c1000100bb0502": ["Leaf", "Cherry"],
+      "0008ff00023b0702": ["Fighter", "Cherry"],
+      "0452000100730502": ["Leaf", "Cherry"],
+      "0181000101d40502": ["Leaf", "Cherry"],
+      "049f000103010502": ["Leaf", "Cherry"],
+      "02ea000101d50502": ["Leaf", "Cherry"],
+      "02d6000100560502": ["Leaf", "Cherry"],
+      "0270000100ff0502": ["Leaf", "Cherry"],
+      "01a2000103b90502": ["Leaf", "Cherry"],
+      "0267000101080502": ["Leaf", "Cherry"],
+      "0272000101860502": ["Leaf", "Cherry"],
+      "03e8000102f50502": ["Leaf", "Cherry"],
+      "02dd000100ea0502": ["Leaf", "Cherry"],
+      "19960000023d0002": ["ESP", "Cherry"],
+      "0393000100a00502": ["Leaf", "Cherry"],
+      "04650001006e0502": ["Leaf", "Cherry"],
+      "025f000101c50502": ["Leaf", "Cherry"],
+      "04b40001030c0502": ["Leaf", "Cherry"],
+      "0100000003990902": ["Sword", "Cherry"],
+      "041a000100e00502": ["Leaf", "Cherry"],
+      "0000000002390602": ["Fire", "Cherry"],
+      "04800001008d0502": ["Leaf", "Cherry"],
+      "02ef000100580502": ["Leaf", "Cherry"],
+      "029a000100ee0502": ["Leaf", "Cherry"],
+      "0280000100830502": ["Leaf", "Cherry"],
+      "022d000100f20502": ["Leaf", "Cherry"],
+      "02690001011f0502": ["Leaf", "Cherry"],
+      "0281000101200502": ["Leaf", "Cherry"],
+      "044b0001016c0502": ["Leaf", "Cherry"],
+      "0184050103a90502": ["Leaf", "Cherry"],
+      "027e000101690502": ["Leaf", "Cherry"],
+      "0000010000190002": ["Doctor", "Cherry"],
+      "0208000100960502": ["Leaf", "Cherry"],
+      "032d000100bc0502": ["Leaf", "Cherry"],
+      "03bc0001008a0502": ["Leaf", "Cherry"],
+      "0183000002420502": ["Leaf", "Cherry"],
+      "0309000100c60502": ["Leaf", "Cherry"],
+      "1f000000000a0002": ["Smash Bros.", "Energy Drink"],
+      "04a4000100d40502": ["Leaf", "Cherry"],
+      "019c000101730502": ["Leaf", "Cherry"],
+      "03380001011d0502": ["Leaf", "Cherry"],
+      "025d000100550502": ["Leaf", "Cherry"],
+      "018b000101150502": ["Leaf", "Cherry"],
+      "0181040103aa0502": ["Leaf", "Cherry"],
+      "05810000001c0002": ["Jet", "Cherry"],
+      "03a6000100c80502": ["Leaf", "Cherry"],
+      "2281000002510002": ["ESP", "Cherry"],
+      "043d0001007c0502": ["Leaf", "Cherry"],
+      "019f000101110502": ["Leaf", "Cherry"],
+      "0380000101870502": ["Leaf", "Cherry"],
+      "030e0001012f0502": ["Leaf", "Cherry"],
+      "0005000000140002": ["Stone", "Cherry"],
+      "02fa000100970502": ["Leaf", "Cherry"],
+      "05c0000004121302": ["Bomb", "Cherry"],
+      "02db0001005e0502": ["Leaf", "Cherry"],
+      "04cc000100a40502": ["Leaf", "Cherry"],
+      "03450001005f0502": ["Leaf", "Cherry"],
+      "1906000000240002": ["Fire", "Cherry"],
+      "04a7000101a60502": ["Leaf", "Cherry"],
+      "0000030003a60102": ["Fire", "Cherry"],
+      "01b10101017b0502": ["Leaf", "Cherry"],
+      "0a12000103c90502": ["Leaf", "Cherry"],
+      "0317000100a60502": ["Leaf", "Cherry"],
+      "01a9000101760502": ["Leaf", "Cherry"],
+      "0373000101340502": ["Leaf", "Cherry"],
+      "019b000100b60502": ["Leaf", "Cherry"],
+      "0186030101750502": ["Leaf", "Cherry"],
+      "0185020101170502": ["Leaf", "Cherry"],
+      "0101000004190902": ["Mirror", "Cherry"],
+      "026e000100ba0502": ["Leaf", "Cherry"],
+      "01a20001017d0502": ["Leaf", "Cherry"],
+      "01920001010d0502": ["Leaf", "Cherry"],
+      "1f00000002540c02": ["UFO", "Maxim Tomato", "Sticker"],
+      "024b000101260502": ["Leaf", "Cherry"],
+      "03d1000100c20502": ["Leaf", "Cherry"],
+      "0344000100c50502": ["Leaf", "Cherry"],
+      "0182000101d80502": ["Leaf", "Cherry"],
+      "06400100001e0002": ["Leaf", "Cherry"],
+      "03ae000100870502": ["Leaf", "Cherry"],
+      "049d000100ed0502": ["Leaf", "Cherry"],
+      "021a000100da0502": ["Leaf", "Cherry"],
+      "1f02000000280002": ["Hammer (colorful)", "Energy Drink"],
+      "2104000002520002": ["Sword", "Cherry"],
+      "0000000003710102": ["Fire", "Cherry"],
+      "0003010200430302": ["Whip", "Cherry"],
+      "04c6000101670502": ["Leaf", "Cherry"],
+      "07800000002d0002": ["Circus", "Cherry"],
+      "0600000000120002": ["Wheel", "Cherry"],
+      "04e5000101ad0502": ["Leaf", "Cherry"],
+      "0411000101ab0502": ["Leaf", "Cherry"],
+      "0395000102fc0502": ["Leaf", "Cherry"],
+      "0002010003a70102": ["Parasol", "Cherry"],
+      "044e000103150502": ["Leaf", "Cherry"],
+      "0192000103ad0502": ["Leaf", "Cherry"],
+      "04a5000100740502": ["Leaf", "Cherry"],
+      "04fa000101680502": ["Leaf", "Cherry"],
+      "0436000101940502": ["Leaf", "Cherry"],
+      "02de0001009c0502": ["Leaf", "Cherry"],
+      "03bd000100f90502": ["Leaf", "Cherry"],
+      "0007000002630102": ["Wheel", "Cherry"],
+      "021e000101230502": ["Leaf", "Cherry"],
+      "0232000102ea0502": ["Leaf", "Cherry"],
+      "1f01000002550c02": ["Sword (custom)", "Maxim Tomato", "Sticker"],
+      "0339000101b10502": ["Leaf", "Cherry"],
+      "04b6000102ec0502": ["Leaf", "Cherry"],
+      "0185040101790502": ["Leaf", "Cherry"],
+      "032a000103070502": ["Leaf", "Cherry"],
+      "027d000100630502": ["Leaf", "Cherry"],
+      "0006000000150002": ["Bomb", "Cherry"],
+      "22400000002b0002": ["ESP", "Cherry"],
+      "04e4000101b60502": ["Leaf", "Cherry"],
+      "21030000002a0002": ["Spark", "Cherry"],
+      "02b1000100690502": ["Leaf", "Cherry"],
+      "0316000101c00502": ["Leaf", "Cherry"],
+      "0182000100a80502": ["Leaf", "Cherry"],
+      "03fb000101cf0502": ["Leaf", "Cherry"],
+      "0100000004180902": ["Sword", "Cherry"],
+      "03b0000101a90502": ["Leaf", "Cherry"],
+      "0324000101890502": ["Leaf", "Cherry"],
+      "0217000101b30502": ["Leaf", "Cherry"],
+      "02b2000100c40502": ["Leaf", "Cherry"],
+      "04fe000100590502": ["Leaf", "Cherry"],
+      "0100010000160002": ["Cutter", "Cherry"],
+      "0202000101030502": ["Leaf", "Cherry"],
+      "0781000000330002": ["Beam", "Cherry"],
+      "01c1000100540502": ["Leaf", "Cherry"],
+      "027f000100b90502": ["Leaf", "Cherry"],
+      "03ec000101830502": ["Leaf", "Cherry"],
+      "042b000101af0502": ["Leaf", "Cherry"],
+      "035a000100850502": ["Leaf", "Cherry"],
+      "030c000101b80502": ["Leaf", "Cherry"],
+      "0193000103ae0502": ["Leaf", "Cherry"],
+      "04c90001030d0502": ["Leaf", "Cherry"],
+      "034a000101430502": ["Leaf", "Cherry"],
+      "0479000100920502": ["Leaf", "Cherry"],
+      "042a0001012d0502": ["Leaf", "Cherry"],
+      "03fa000100d00502": ["Leaf", "Cherry"],
+      "0800020002600402": ["Poison", "Cherry"],
+      "04c7000100940502": ["Leaf", "Cherry"],
+      "0008000000030002": ["Fighter", "Cherry"],
+      "0000040004c10102": ["Fire", "Cherry"],
+      "000a010004c20102": ["Leaf", "Cherry"],
+      "03ed000101a30502": ["Leaf", "Cherry"],
+      "029b000100cb0502": ["Leaf", "Cherry"],
+      "0000000000000002": ["Fire", "Cherry"],
+      "01000000034e0902": ["Sword", "Cherry"],
+      "02870001005a0502": ["Leaf", "Cherry"],
+      "0183020103a80502": ["Leaf", "Cherry"],
+      "03d2000100e50502": ["Leaf", "Cherry"],
+      "08000300036b0402": ["Poison", "Cherry"],
+      "04d2000101a70502": ["Leaf", "Cherry"],
+      "0310000100f80502": ["Leaf", "Cherry"],
+      "050f000103140502": ["Leaf", "Cherry"],
+      "0002000000360102": ["Parasol", "Cherry"],
+      "0183000100450502": ["Leaf", "Cherry"],
+      "0357000100eb0502": ["Leaf", "Cherry"],
+      "0002000000010002": ["Parasol", "Cherry"],
+      "0002000404411c02": ["Parasol", "Cherry"],
+      "0182000103b20502": ["Leaf", "Cherry"],
+      "03a50001015b0502": ["Leaf", "Cherry"],
+      "026b000100e90502": ["Leaf", "Cherry"],
+      "0415000101bb0502": ["Leaf", "Cherry"],
+      "04e2000101090502": ["Leaf", "Cherry"],
+      "1b92000000250002": ["Ninja", "Cherry"],
+      "043f000101550502": ["Leaf", "Cherry"],
+      "04a6000100a30502": ["Leaf", "Cherry"],
+      "0429000100700502": ["Leaf", "Cherry"],
+      "0463000101310502": ["Leaf", "Cherry"],
+      "0342000101280502": ["Leaf", "Cherry"],
+      "018f010101190502": ["Leaf", "Cherry"],
+      "02a2000101ba0502": ["Leaf", "Cherry"],
+      "0222000101440502": ["Leaf", "Cherry"],
+      "041e0001015f0502": ["Leaf", "Cherry"],
+      "0800010003690402": ["Poison", "Cherry"],
+      "00000000003c0102": ["Fire", "Cherry"],
+      "05c00100001d0002": ["Whip", "Cherry"],
+      "0740000000100002": ["Archer", "Cherry"],
+      "0495000101920502": ["Leaf", "Cherry"],
+      "01b6000100ae0502": ["Leaf", "Cherry"],
+      "0101010000170002": ["Ninja", "Cherry"],
+      "01af0001011c0502": ["Leaf", "Cherry"],
+      "026f000101900502": ["Leaf", "Cherry"],
+      "08000100025f0402": ["Poison", "Cherry"],
+      "033f0001008f0502": ["Leaf", "Cherry"],
+      "019e000100ad0502": ["Leaf", "Cherry"],
+      "02ec000101c40502": ["Leaf", "Cherry"],
+      "0182000002400502": ["Leaf", "Cherry"],
+      "01b5000100510502": ["Leaf", "Cherry"],
+      "049e000101b70502": ["Leaf", "Cherry"],
+      "0454000101ae0502": ["Leaf", "Cherry"],
+      "0399000101c20502": ["Leaf", "Cherry"],
+      "04ec000100770502": ["Leaf", "Cherry"],
+      "04b2000101b90502": ["Leaf", "Cherry"],
+      "01c1020103bb0502": ["Leaf", "Cherry"],
+      "02f9000101020502": ["Leaf", "Cherry"],
+      "018a000100a90502": ["Leaf", "Cherry"],
+      "03a40001014f0502": ["Leaf", "Cherry"],
+      "04e7000101320502": ["Leaf", "Cherry"],
+      "0461000101610502": ["Leaf", "Cherry"],
+      "03d6000101570502": ["Leaf", "Cherry"],
+      "01810100023f0502": ["Leaf", "Cherry"],
+      "0193000002480502": ["Leaf", "Cherry"],
+      "0003010200420302": ["Whip", "Cherry"],
+      "0469000101640502": ["Leaf", "Cherry"],
+      "0009000002650102": ["Bomb", "Cherry"],
+      "03c40001012b0502": ["Leaf", "Cherry"],
+      "050b000100990502": ["Leaf", "Cherry"],
+      "08000200036a0402": ["Poison", "Cherry"],
+      "0394000100890502": ["Leaf", "Cherry"],
+      "06c00000000f0002": ["Fighter", "Cherry"],
+      "03b1000100f00502": ["Leaf", "Cherry"],
+      "0265000101540502": ["Leaf", "Cherry"],
+      "01a1000101100502": ["Leaf", "Cherry"],
+      "0003010200410302": ["Whip", "Cherry"],
+      "02f3000102f90502": ["Leaf", "Cherry"],
+      "04ce000100db0502": ["Leaf", "Cherry"],
+      "04dd000100a20502": ["Leaf", "Cherry"],
+      "0198000100b10502": ["Leaf", "Cherry"],
+      "0374010103190502": ["Leaf", "Cherry"],
+      "0180000000080002": ["Leaf", "Cherry"],
+      "0188000103af0502": ["Leaf", "Cherry"],
+      "049b000100610502": ["Leaf", "Cherry"],
+      "1f03000002570c02": ["Parasol (custom)", "Maxim Tomato", "Sticker"],
+      "02c7000101220502": ["Leaf", "Cherry"],
+      "02f2000100cc0502": ["Leaf", "Cherry"],
+      "0398000100bf0502": ["Leaf", "Cherry"],
+      "0401000100660502": ["Leaf", "Cherry"],
+      "02e00101031d0502": ["Leaf", "Cherry"],
+      "01020100001b0002": ["Poison", "Cherry"],
+      "03e6000100ec0502": ["Leaf", "Cherry"],
+      "03710001005c0502": ["Leaf", "Cherry"],
+      "03fe000101a40502": ["Leaf", "Cherry"],
+      "03db0001006d0502": ["Leaf", "Cherry"],
+      "0216000100570502": ["Leaf", "Cherry"],
+      "05150001005b0502": ["Leaf", "Cherry"],
+      "024a000101d10502": ["Leaf", "Cherry"],
+      "0478000101630502": ["Leaf", "Cherry"],
+      "01810201011a0502": ["Leaf", "Cherry"],
+      "033c000101000502": ["Leaf", "Cherry"],
+      "0327000101c30502": ["Leaf", "Cherry"],
+      "030d000101840502": ["Leaf", "Cherry"],
+      "1f02000002560c02": ["Hammer (custom)", "Maxim Tomato", "Sticker"],
+      "07820000002f0002": ["Archer", "Cherry"],
+      "03ab000103160502": ["Leaf", "Cherry"],
+      "018c010101180502": ["Leaf", "Cherry"],
+      "0005000000390102": ["Stone", "Cherry"],
+      "03ad000101b20502": ["Leaf", "Cherry"],
+      "00000000003d0102": ["Fire", "Cherry"],
+      "02c9000100cd0502": ["Leaf", "Cherry"],
+      "0299000100950502": ["Leaf", "Cherry"],
+      "03080001014d0502": ["Leaf", "Cherry"],
+      "0262000101370502": ["Leaf", "Cherry"],
+      "0488000100980502": ["Leaf", "Cherry"],
+      "036d000103040502": ["Leaf", "Cherry"],
+      "040c000101590502": ["Leaf", "Cherry"],
+      "02a50001018c0502": ["Leaf", "Cherry"],
+      "043e000101490502": ["Leaf", "Cherry"],
+      "03ee0001008b0502": ["Leaf", "Cherry"],
+      "023d000101b50502": ["Leaf", "Cherry"],
+      "04c5000101010502": ["Leaf", "Cherry"],
+      "0356000101350502": ["Leaf", "Cherry"],
+      "02fc0001018f0502": ["Leaf", "Cherry"],
+      "0511000101950502": ["Leaf", "Cherry"],
+      "0181050103bf0502": ["Leaf", "Cherry"],
+      "04970001007a0502": ["Leaf", "Cherry"],
+      "0a1c000103d30502": ["Leaf", "Cherry"],
+      "028b000100e30502": ["Leaf", "Cherry"],
+      "0193000101740502": ["Leaf", "Cherry"],
+      "02b70001030f0502": ["Leaf", "Cherry"],
+      "02eb000100de0502": ["Leaf", "Cherry"],
+      "04ee0001014b0502": ["Leaf", "Cherry"],
+      "0000000002380602": ["Fire", "Cherry"],
+      "0000050004e90102": ["Fire", "Cherry"],
+      "0260000100d20502": ["Leaf", "Cherry"],
+      "01010000000e0002": ["Mirror", "Cherry"],
+      "05c0000003651302": ["Bomb", "Cherry"],
+      "02d8000100e20502": ["Leaf", "Cherry"],
+      "03830001009b0502": ["Leaf", "Cherry"],
+      "02ea000101800502": ["Leaf", "Cherry"],
+      "22800000002c0002": ["ESP", "Cherry"],
+      "03410001030e0502": ["Leaf", "Cherry"],
+      "041d0001018a0502": ["Leaf", "Cherry"],
+      "07420000001f0002": ["Mirror", "Cherry"],
+      "04cd000101520502": ["Leaf", "Cherry"],
+      "04100001007f0502": ["Leaf", "Cherry"],
+      "01a6000100500502": ["Leaf", "Cherry"],
+      "03d9000101a50502": ["Leaf", "Cherry"],
+      "043b000103030502": ["Leaf", "Cherry"],
+      "037e000101560502": ["Leaf", "Cherry"],
+      "0220000100fd0502": ["Leaf", "Cherry"],
+      "03c0000103100502": ["Leaf", "Cherry"],
+      "0323000100760502": ["Leaf", "Cherry"],
+      "046c0001008c0502": ["Leaf", "Cherry"],
+      "02a4000100720502": ["Leaf", "Cherry"],
+      "0008000002640102": ["Fighter", "Cherry"],
+      "00080100042f1a02": ["Fighter", "Cherry"],
+      "02fb000100900502": ["Leaf", "Cherry"],
+      "018d0000024c0502": ["Leaf", "Cherry"],
+      "03820001016b0502": ["Leaf", "Cherry"],
+      "028d000101bd0502": ["Leaf", "Cherry"],
+      "000a000000380102": ["Leaf", "Cherry"],
+      "04000001006f0502": ["Leaf", "Cherry"],
+      "01a30001004a0502": ["Leaf", "Cherry"],
+      "04ed000100620502": ["Leaf", "Cherry"],
+      "028c0001013e0502": ["Leaf", "Cherry"],
+      "021f000103170502": ["Leaf", "Cherry"],
+      "0197000101770502": ["Leaf", "Cherry"],
+      "0514000101530502": ["Leaf", "Cherry"],
+      "0194000103b60502": ["Leaf", "Cherry"],
+      "04c8000102ed0502": ["Leaf", "Cherry"],
+      "0510000101070502": ["Leaf", "Cherry"],
+      "036a0001019d0502": ["Leaf", "Cherry"],
+      "0183030103be0502": ["Leaf", "Cherry"],
+      "018f000100b30502": ["Leaf", "Cherry"],
+      "04b9000101600502": ["Leaf", "Cherry"],
+      "04d10001009e0502": ["Leaf", "Cherry"]
+    },
+    "rewards": {
+      "Leaf": {
+        "name": "Leaf",
+        "note": "kirbyAbility",
+        "names": {
+          "zh-Hans": "树叶",
+          "zh-Hant": "樹葉",
+          "ja": "リーフ",
+          "ko": "리프"
+        }
+      },
+      "Cherry": {
+        "name": "Cherry",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "樱桃",
+          "zh-Hant": "櫻桃",
+          "ja": "チェリー",
+          "ko": "체리"
+        }
+      },
+      "Fighter, Spark, or Sword": {
+        "name": "Fighter, Spark, or Sword",
+        "note": "kirbyRandomAbility",
+        "names": {
+          "zh-Hans": "格斗、电流或利剑",
+          "zh-Hant": "格鬥、電流或利劍"
+        }
+      },
+      "Mirror": {
+        "name": "Mirror",
+        "note": "kirbyAbility"
+      },
+      "Poison": {
+        "name": "Poison",
+        "note": "kirbyAbility"
+      },
+      "Sword": {
+        "name": "Sword",
+        "note": "kirbyAbility"
+      },
+      "Ice": {
+        "name": "Ice",
+        "note": "kirbyAbility"
+      },
+      "Archer": {
+        "name": "Archer",
+        "note": "kirbyAbility"
+      },
+      "Doctor": {
+        "name": "Doctor",
+        "note": "kirbyAbility"
+      },
+      "Wheel": {
+        "name": "Wheel",
+        "note": "kirbyAbility"
+      },
+      "Random Copy Ability": {
+        "name": "Random Copy Ability",
+        "note": "kirbyAbility",
+        "names": {
+          "zh-Hans": "随机复制能力",
+          "zh-Hant": "隨機複製能力",
+          "ja": "ランダムなコピー能力",
+          "ko": "무작위 카피 능력"
+        }
+      },
+      "Bomb": {
+        "name": "Bomb",
+        "note": "kirbyAbility"
+      },
+      "Whip": {
+        "name": "Whip",
+        "note": "kirbyAbility"
+      },
+      "Fire": {
+        "name": "Fire",
+        "note": "kirbyAbility"
+      },
+      "Stone": {
+        "name": "Stone",
+        "note": "kirbyAbility"
+      },
+      "Spark": {
+        "name": "Spark",
+        "note": "kirbyAbility"
+      },
+      "Beam": {
+        "name": "Beam",
+        "note": "kirbyAbility"
+      },
+      "Sword (colorful)": {
+        "name": "Sword (colorful)",
+        "note": "kirbyAbility"
+      },
+      "Energy Drink": {
+        "name": "Energy Drink",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "能量饮料",
+          "zh-Hant": "能量飲料",
+          "ja": "元気ドリンク",
+          "ko": "에너지 드링크"
+        }
+      },
+      "Fighter": {
+        "name": "Fighter",
+        "note": "kirbyAbility"
+      },
+      "Parasol": {
+        "name": "Parasol",
+        "note": "kirbyAbility"
+      },
+      "Jet": {
+        "name": "Jet",
+        "note": "kirbyAbility"
+      },
+      "Mike": {
+        "name": "Mike",
+        "note": "kirbyAbility"
+      },
+      "ESP": {
+        "name": "ESP",
+        "note": "kirbyAbility"
+      },
+      "Smash Bros.": {
+        "name": "Smash Bros.",
+        "note": "kirbyAbility"
+      },
+      "UFO": {
+        "name": "UFO",
+        "note": "kirbyAbility"
+      },
+      "Maxim Tomato": {
+        "name": "Maxim Tomato",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "元气番茄",
+          "zh-Hant": "元氣番茄",
+          "ja": "マキシムトマト",
+          "ko": "맥시멈 토마토"
+        }
+      },
+      "Sticker": {
+        "name": "Sticker",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "贴纸",
+          "zh-Hant": "貼紙",
+          "ja": "ステッカー",
+          "ko": "스티커"
+        }
+      },
+      "Hammer (colorful)": {
+        "name": "Hammer (colorful)",
+        "note": "kirbyAbility"
+      },
+      "Circus": {
+        "name": "Circus",
+        "note": "kirbyAbility"
+      },
+      "Sword (custom)": {
+        "name": "Sword (custom)",
+        "note": "kirbyAbility"
+      },
+      "Cutter": {
+        "name": "Cutter",
+        "note": "kirbyAbility"
+      },
+      "Ninja": {
+        "name": "Ninja",
+        "note": "kirbyAbility"
+      },
+      "Parasol (custom)": {
+        "name": "Parasol (custom)",
+        "note": "kirbyAbility"
+      },
+      "Hammer (custom)": {
+        "name": "Hammer (custom)",
+        "note": "kirbyAbility"
+      }
+    }
+  },
+  "Kirby Air Riders": {
+    "url": "https://wikirby.com/wiki/Amiibo#Kirby_Air_Riders",
+    "entries": {
+      "1f01000000270002": ["2,500 Miles", "Rider color or rider unlock", "Character License Card theme"],
+      "1f01000004c61e03": ["Shadow Star", "Meta Knight"],
+      "1f000000000a0002": ["2,500 Miles", "Rider color or rider unlock", "Character License Card theme"],
+      "1f00000002540c02": ["2,500 Miles", "Rider color or rider unlock", "Character License Card theme"],
+      "1f02000000280002": ["2,500 Miles", "Rider color or rider unlock", "Character License Card theme"],
+      "1f02000004c71e03": ["Tank Star", "King Dedede"],
+      "1f04000004ca1e03": ["Hop Star", "Chef Kawasaki"],
+      "1f02010004c81e03": ["Hydra", "Noir Dedede"],
+      "1f00010004c51e03": ["Dragoon", "Sword Kirby"],
+      "1f01000002550c02": ["2,500 Miles", "Rider color or rider unlock", "Character License Card theme"],
+      "1f03000002570c02": ["2,500 Miles", "Rider color or rider unlock", "Character License Card theme"],
+      "1f02000002560c02": ["2,500 Miles", "Rider color or rider unlock", "Character License Card theme"],
+      "1f00000004c41e03": ["Warp Star", "Kirby"],
+      "1f03010004c91e03": ["Winged Star", "Bandana Waddle Dee"]
+    },
+    "rewards": {
+      "2,500 Miles": {
+        "name": "2,500 Miles",
+        "note": "kirbyFirst",
+        "names": {
+          "zh-Hans": "2,500 里程",
+          "zh-Hant": "2,500 里程",
+          "ja": "2,500 マイル",
+          "ko": "2,500 마일"
+        }
+      },
+      "Rider color or rider unlock": {
+        "name": "Rider color or rider unlock",
+        "note": "kirbyFirst",
+        "names": {
+          "zh-Hans": "骑手配色或骑手",
+          "zh-Hant": "騎手配色或騎手",
+          "ja": "ライダーの色またはライダー",
+          "ko": "라이더 색상 또는 라이더"
+        }
+      },
+      "Character License Card theme": {
+        "name": "Character License Card theme",
+        "note": "kirbyFirst",
+        "names": {
+          "zh-Hans": "角色驾照主题",
+          "zh-Hant": "角色駕照主題",
+          "ja": "キャラクターのライセンスカードテーマ",
+          "ko": "캐릭터 라이선스 카드 테마"
+        }
+      },
+      "Shadow Star": {
+        "name": "Shadow Star",
+        "note": "kirbyMachine"
+      },
+      "Meta Knight": {
+        "name": "Meta Knight",
+        "note": "kirbyMenuFigure"
+      },
+      "Tank Star": {
+        "name": "Tank Star",
+        "note": "kirbyMachine"
+      },
+      "King Dedede": {
+        "name": "King Dedede",
+        "note": "kirbyMenuFigure"
+      },
+      "Hop Star": {
+        "name": "Hop Star",
+        "note": "kirbyMachine"
+      },
+      "Chef Kawasaki": {
+        "name": "Chef Kawasaki",
+        "note": "kirbyMenuFigure"
+      },
+      "Hydra": {
+        "name": "Hydra",
+        "note": "kirbyMachine"
+      },
+      "Noir Dedede": {
+        "name": "Noir Dedede",
+        "note": "kirbyMenuFigure"
+      },
+      "Dragoon": {
+        "name": "Dragoon",
+        "note": "kirbyMachine"
+      },
+      "Sword Kirby": {
+        "name": "Sword Kirby",
+        "note": "kirbyMenuFigure"
+      },
+      "Warp Star": {
+        "name": "Warp Star",
+        "note": "kirbyMachine"
+      },
+      "Kirby": {
+        "name": "Kirby",
+        "note": "kirbyMenuFigure"
+      },
+      "Winged Star": {
+        "name": "Winged Star",
+        "note": "kirbyMachine"
+      },
+      "Bandana Waddle Dee": {
+        "name": "Bandana Waddle Dee",
+        "note": "kirbyMenuFigure"
+      }
+    }
+  },
+  "Kirby and the Forgotten Land": {
+    "url": "https://wikirby.com/wiki/Amiibo#Kirby_and_the_Forgotten_Land_/_Kirby_and_the_Forgotten_Land_–_Nintendo_Switch_2_Edition_+_Star-Crossed_World",
+    "entries": {
+      "1f01000000270002": ["Speed Boost", "26 Star Coins"],
+      "1f03010004c91e03": ["Energy Drink", "12 Star Coins"],
+      "1f02000004c71e03": ["Attack Boost", "26 Star Coins"],
+      "1f000000000a0002": ["Life Up", "30 Star Coins"],
+      "1f02000000280002": ["Attack Boost", "26 Star Coins"],
+      "1f00000004c41e03": ["Life Up", "30 Star Coins"],
+      "1f02000002560c02": ["Attack Boost", "26 Star Coins"],
+      "1f400000035e1002": ["Car-Mouth Cake", "12 Star Coins"],
+      "1f01000004c61e03": ["Speed Boost", "26 Star Coins"],
+      "1f00000002540c02": ["Life Up", "30 Star Coins"],
+      "1f03000002570c02": ["Energy Drink", "12 Star Coins"],
+      "1f01000002550c02": ["Speed Boost", "26 Star Coins"]
+    },
+    "rewards": {
+      "Speed Boost": {
+        "name": "Speed Boost",
+        "note": "kirbyStock"
+      },
+      "26 Star Coins": {
+        "name": "26 Star Coins",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "26 星星币",
+          "zh-Hant": "26 星星幣",
+          "ja": "コインスター 26",
+          "ko": "스타 코인 26"
+        }
+      },
+      "Energy Drink": {
+        "name": "Energy Drink",
+        "note": "kirbyStock"
+      },
+      "12 Star Coins": {
+        "name": "12 Star Coins",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "12 星星币",
+          "zh-Hant": "12 星星幣",
+          "ja": "コインスター 12",
+          "ko": "스타 코인 12"
+        }
+      },
+      "Attack Boost": {
+        "name": "Attack Boost",
+        "note": "kirbyStock"
+      },
+      "Life Up": {
+        "name": "Life Up",
+        "note": "kirbyStock"
+      },
+      "30 Star Coins": {
+        "name": "30 Star Coins",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "30 星星币",
+          "zh-Hant": "30 星星幣",
+          "ja": "コインスター 30",
+          "ko": "스타 코인 30"
+        }
+      },
+      "Car-Mouth Cake": {
+        "name": "Car-Mouth Cake",
+        "note": "kirbyStock"
+      }
+    }
+  },
+  "Kirby and the Forgotten Land – Nintendo Switch 2 Edition + Star-Crossed World": {
+    "url": "https://wikirby.com/wiki/Amiibo#Kirby_and_the_Forgotten_Land_/_Kirby_and_the_Forgotten_Land_–_Nintendo_Switch_2_Edition_+_Star-Crossed_World",
+    "entries": {
+      "1f01000000270002": ["Speed Boost", "26 Star Coins"],
+      "1f03010004c91e03": ["Energy Drink", "12 Star Coins"],
+      "1f02000004c71e03": ["Attack Boost", "26 Star Coins"],
+      "1f000000000a0002": ["Life Up", "30 Star Coins"],
+      "1f02000000280002": ["Attack Boost", "26 Star Coins"],
+      "1f00000004c41e03": ["Life Up", "30 Star Coins"],
+      "1f02000002560c02": ["Attack Boost", "26 Star Coins"],
+      "1f400000035e1002": ["Car-Mouth Cake", "12 Star Coins"],
+      "1f01000004c61e03": ["Speed Boost", "26 Star Coins"],
+      "1f00000002540c02": ["Life Up", "30 Star Coins"],
+      "1f03000002570c02": ["Energy Drink", "12 Star Coins"],
+      "1f01000002550c02": ["Speed Boost", "26 Star Coins"]
+    },
+    "rewards": {
+      "Speed Boost": {
+        "name": "Speed Boost",
+        "note": "kirbyStock"
+      },
+      "26 Star Coins": {
+        "name": "26 Star Coins",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "26 星星币",
+          "zh-Hant": "26 星星幣",
+          "ja": "コインスター 26",
+          "ko": "스타 코인 26"
+        }
+      },
+      "Energy Drink": {
+        "name": "Energy Drink",
+        "note": "kirbyStock"
+      },
+      "12 Star Coins": {
+        "name": "12 Star Coins",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "12 星星币",
+          "zh-Hant": "12 星星幣",
+          "ja": "コインスター 12",
+          "ko": "스타 코인 12"
+        }
+      },
+      "Attack Boost": {
+        "name": "Attack Boost",
+        "note": "kirbyStock"
+      },
+      "Life Up": {
+        "name": "Life Up",
+        "note": "kirbyStock"
+      },
+      "30 Star Coins": {
+        "name": "30 Star Coins",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "30 星星币",
+          "zh-Hant": "30 星星幣",
+          "ja": "コインスター 30",
+          "ko": "스타 코인 30"
+        }
+      },
+      "Car-Mouth Cake": {
+        "name": "Car-Mouth Cake",
+        "note": "kirbyStock"
+      }
+    }
+  },
+  "Kirby Star Allies": {
+    "url": "https://wikirby.com/wiki/Amiibo#Kirby_Star_Allies",
+    "entries": {
+      "1f400000035e1002": ["Milk", "2 Picture Pieces", "2 Point Stars"],
+      "1f01000000270002": ["Energy Drink", "2 Picture Pieces", "2 Point Stars"],
+      "1f01000004c61e03": ["Energy Drink", "2 Picture Pieces", "2 Point Stars"],
+      "1f000000000a0002": ["Maxim Tomato", "2 Picture Pieces", "2 Point Stars"],
+      "1f00000002540c02": ["Maxim Tomato", "2 Picture Pieces", "2 Point Stars"],
+      "1f02000000280002": ["Milk", "2 Picture Pieces", "2 Point Stars"],
+      "1f02000004c71e03": ["Milk", "2 Picture Pieces", "2 Point Stars"],
+      "1f01000002550c02": ["Energy Drink", "2 Picture Pieces", "2 Point Stars"],
+      "1f03000002570c02": ["Milk", "2 Picture Pieces", "2 Point Stars"],
+      "1f02000002560c02": ["Milk", "2 Picture Pieces", "2 Point Stars"],
+      "1f00000004c41e03": ["Maxim Tomato", "2 Picture Pieces", "2 Point Stars"],
+      "1f03010004c91e03": ["Milk", "2 Picture Pieces", "2 Point Stars"]
+    },
+    "rewards": {
+      "Milk": {
+        "name": "Milk",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "牛奶",
+          "zh-Hant": "牛奶",
+          "ja": "ミルク",
+          "ko": "우유"
+        }
+      },
+      "2 Picture Pieces": {
+        "name": "2 Picture Pieces",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "2 块拼图碎片",
+          "zh-Hant": "2 塊拼圖碎片",
+          "ja": "イラストピース 2個",
+          "ko": "일러스트 조각 2개"
+        }
+      },
+      "2 Point Stars": {
+        "name": "2 Point Stars",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "2 颗点数星",
+          "zh-Hant": "2 顆點數星",
+          "ja": "ポイントスター 2個",
+          "ko": "포인트 스타 2개"
+        }
+      },
+      "Energy Drink": {
+        "name": "Energy Drink",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "能量饮料",
+          "zh-Hant": "能量飲料",
+          "ja": "元気ドリンク",
+          "ko": "에너지 드링크"
+        }
+      },
+      "Maxim Tomato": {
+        "name": "Maxim Tomato",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "元气番茄",
+          "zh-Hant": "元氣番茄",
+          "ja": "マキシムトマト",
+          "ko": "맥시멈 토마토"
+        }
+      }
+    }
+  },
+  "Kirby's Return to Dream Land Deluxe": {
+    "url": "https://wikirby.com/wiki/Amiibo#Kirby's_Return_to_Dream_Land_Deluxe",
+    "entries": {
+      "1f400000035e1002": ["Milk", "Random Copy Essence", "2 Point Stars"],
+      "1f01000000270002": ["Energy Drink", "Random Copy Essence", "2 Point Stars"],
+      "1f01000004c61e03": ["Energy Drink", "Random Copy Essence", "2 Point Stars"],
+      "1f000000000a0002": ["Maxim Tomato", "Random Copy Essence", "2 Point Stars"],
+      "1f00000002540c02": ["Maxim Tomato", "Random Copy Essence", "2 Point Stars"],
+      "1f02000000280002": ["Milk", "Random Copy Essence", "2 Point Stars"],
+      "1f02000004c71e03": ["Milk", "Random Copy Essence", "2 Point Stars"],
+      "1f01000002550c02": ["Energy Drink", "Random Copy Essence", "2 Point Stars"],
+      "1f03000002570c02": ["Milk", "Random Copy Essence", "2 Point Stars"],
+      "1f02000002560c02": ["Milk", "Random Copy Essence", "2 Point Stars"],
+      "1f00000004c41e03": ["Maxim Tomato", "Random Copy Essence", "2 Point Stars"],
+      "1f03010004c91e03": ["Milk", "Random Copy Essence", "2 Point Stars"]
+    },
+    "rewards": {
+      "Milk": {
+        "name": "Milk",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "牛奶",
+          "zh-Hant": "牛奶",
+          "ja": "ミルク",
+          "ko": "우유"
+        }
+      },
+      "Random Copy Essence": {
+        "name": "Random Copy Essence",
+        "note": "kirbyStory",
+        "names": {
+          "zh-Hans": "随机复制能力精华",
+          "zh-Hant": "隨機複製能力精華"
+        }
+      },
+      "2 Point Stars": {
+        "name": "2 Point Stars",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "2 颗点数星",
+          "zh-Hant": "2 顆點數星",
+          "ja": "ポイントスター 2個",
+          "ko": "포인트 스타 2개"
+        }
+      },
+      "Energy Drink": {
+        "name": "Energy Drink",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "能量饮料",
+          "zh-Hant": "能量飲料",
+          "ja": "元気ドリンク",
+          "ko": "에너지 드링크"
+        }
+      },
+      "Maxim Tomato": {
+        "name": "Maxim Tomato",
+        "note": "kirbyItem",
+        "names": {
+          "zh-Hans": "元气番茄",
+          "zh-Hant": "元氣番茄",
+          "ja": "マキシムトマト",
+          "ko": "맥시멈 토마토"
+        }
+      }
+    }
+  },
+  "Kirby and the Rainbow Curse": {
+    "url": "https://wikirby.com/wiki/Amiibo#Kirby_and_the_Rainbow_Curse",
+    "entries": {
+      "1f01000000270002": ["Dash through weaker enemies"],
+      "1f000000000a0002": ["Unlimited Star Dashes"],
+      "1f00000002540c02": ["Unlimited Star Dashes"],
+      "1f02000000280002": ["Two extra HP"],
+      "1f01000002550c02": ["Dash through weaker enemies"],
+      "1f02000002560c02": ["Two extra HP"]
+    },
+    "rewards": {
+      "Dash through weaker enemies": {
+        "name": "Dash through weaker enemies",
+        "note": "kirbyDailyStage"
+      },
+      "Unlimited Star Dashes": {
+        "name": "Unlimited Star Dashes",
+        "note": "kirbyDailyStage"
+      },
+      "Two extra HP": {
+        "name": "Two extra HP",
+        "note": "kirbyDailyStage"
+      }
+    }
+  },
+  "Kirby's Blowout Blast": {
+    "url": "https://wikirby.com/wiki/Amiibo#Kirby's_Blowout_Blast",
+    "entries": {
+      "1f01000000270002": ["Boarding The Halberd"],
+      "1f000000000a0002": ["The Adventure Begins"],
+      "1f00000002540c02": ["The Adventure Begins"],
+      "1f02000000280002": ["King Dedede's Theme"],
+      "1f01000002550c02": ["Boarding The Halberd"],
+      "1f03000002570c02": ["Floral Fields"],
+      "1f02000002560c02": ["King Dedede's Theme"]
+    },
+    "rewards": {
+      "Boarding The Halberd": {
+        "name": "Boarding The Halberd",
+        "note": "kirbyPlazaTrack"
+      },
+      "The Adventure Begins": {
+        "name": "The Adventure Begins",
+        "note": "kirbyPlazaTrack"
+      },
+      "King Dedede's Theme": {
+        "name": "King Dedede's Theme",
+        "note": "kirbyPlazaTrack"
+      },
+      "Floral Fields": {
+        "name": "Floral Fields",
+        "note": "kirbyPlazaTrack"
+      }
+    }
+  },
+  "Kirby Battle Royale": {
+    "url": "https://wikirby.com/wiki/Amiibo#Kirby_Battle_Royale",
+    "entries": {
+      "1f400000035e1002": ["Qbby Cap"],
+      "1f01000000270002": ["Galacta Knight Mask"],
+      "1f000000000a0002": ["Ultra Sword Hat"],
+      "1f00000002540c02": ["Ultra Sword Hat"],
+      "1f02000000280002": ["Masked Dedede Mask"],
+      "1f01000002550c02": ["Galacta Knight Mask"],
+      "1f03000002570c02": ["Café Cap"],
+      "1f02000002560c02": ["Masked Dedede Mask"]
+    },
+    "rewards": {
+      "Qbby Cap": {
+        "name": "Qbby Cap",
+        "note": "kirbyHat"
+      },
+      "Galacta Knight Mask": {
+        "name": "Galacta Knight Mask",
+        "note": "kirbyHat"
+      },
+      "Ultra Sword Hat": {
+        "name": "Ultra Sword Hat",
+        "note": "kirbyHat"
+      },
+      "Masked Dedede Mask": {
+        "name": "Masked Dedede Mask",
+        "note": "kirbyHat"
+      },
+      "Café Cap": {
+        "name": "Café Cap",
+        "note": "kirbyHat"
+      }
+    }
+  },
+  "Kirby's Extra Epic Yarn": {
+    "url": "https://wikirby.com/wiki/Amiibo#Kirby's_Extra_Epic_Yarn",
+    "entries": {
+      "1f01000000270002": ["Meta Knight amiibo hat", "Wire"],
+      "1f000000000a0002": ["Kirby amiibo hat", "Knitting Needles"],
+      "1f00000002540c02": ["Kirby amiibo hat", "Knitting Needles"],
+      "1f02000000280002": ["King Dedede amiibo hat", "Button"],
+      "1f01000002550c02": ["Meta Knight amiibo hat", "Wire"],
+      "1f03000002570c02": ["Waddle Dee amiibo hat", "Knitting Needles"],
+      "1f02000002560c02": ["King Dedede amiibo hat", "Button"]
+    },
+    "rewards": {
+      "Meta Knight amiibo hat": {
+        "name": "Meta Knight amiibo hat",
+        "note": "kirbyHat"
+      },
+      "Wire": {
+        "name": "Wire",
+        "note": "kirbyRavel"
+      },
+      "Kirby amiibo hat": {
+        "name": "Kirby amiibo hat",
+        "note": "kirbyHat"
+      },
+      "Knitting Needles": {
+        "name": "Knitting Needles",
+        "note": "kirbyRavel"
+      },
+      "King Dedede amiibo hat": {
+        "name": "King Dedede amiibo hat",
+        "note": "kirbyHat"
+      },
+      "Button": {
+        "name": "Button",
+        "note": "kirbyRavel"
+      },
+      "Waddle Dee amiibo hat": {
+        "name": "Waddle Dee amiibo hat",
+        "note": "kirbyHat"
+      }
+    }
+  }
+}

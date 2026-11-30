@@ -327,6 +327,17 @@
       ]
     }
   },
+  "additionalGames": [
+    {
+      "figures": ["1f00010004c51e03", "1f02010004c81e03"],
+      "platform": "Switch 2",
+      "gameName": "Kirby Air Riders",
+      "amiiboUsage": [
+        { "Usage": "Race and train up a computer-controlled Figure Player of the rider and machine", "write": true },
+        { "Usage": "Unlock the rider and machine as a main menu figure, plus first-scan License Card rewards", "write": false }
+      ]
+    }
+  ],
   "series": {
     "Super Smash Bros.": {
       "zh-Hans": "大乱斗",
