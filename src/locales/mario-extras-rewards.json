@@ -664,5 +664,458 @@
         }
       }
     }
+  },
+  "Super Mario Galaxy": {
+    "url": "https://www.nintendo.com/jp/topics/article/741064d7-758c-4869-b056-5da832a2d720",
+    "entries": {
+      "00020003039dff02": ["Coin", "5 Star Bits"],
+      "0017000002680102": ["Coin", "5 Star Bits"],
+      "000000030430ff02": ["Life Mushroom", "15 Star Bits"],
+      "0004000002620102": ["1-Up Mushroom", "15 Star Bits"],
+      "0004010004ea0102": ["1-Up Mushroom", "15 Star Bits"],
+      "0004010000130002": ["1-Up Mushroom", "15 Star Bits"],
+      "00070000001a0002": ["Coin", "5 Star Bits"],
+      "00090000000d0002": ["Coin", "5 Star Bits"],
+      "00010003039cff02": ["Coin", "5 Star Bits"],
+      "0003000000020002": ["Coin", "5 Star Bits"],
+      "0001000000350102": ["Coin", "5 Star Bits"],
+      "0005ff00023a0702": ["Coin", "5 Star Bits"],
+      "00130000037a0002": ["Coin", "5 Star Bits"],
+      "00030102023e0302": ["Coin", "5 Star Bits"],
+      "00010000000c0002": ["Coin", "5 Star Bits"],
+      "0001000404401c02": ["Coin", "5 Star Bits"],
+      "0003000000370102": ["Coin", "5 Star Bits"],
+      "0003000404421c02": ["Coin", "5 Star Bits"],
+      "0005000003730102": ["Coin", "5 Star Bits"],
+      "0000000000340102": ["Life Mushroom", "15 Star Bits"],
+      "00000004043f1c02": ["Life Mushroom", "15 Star Bits"],
+      "0002000003720102": ["Coin", "5 Star Bits"],
+      "0008ff00023b0702": ["Coin", "5 Star Bits"],
+      "00240000038d0002": ["Coin", "5 Star Bits"],
+      "0000000002390602": ["Life Mushroom", "15 Star Bits"],
+      "0000010000190002": ["Life Mushroom", "15 Star Bits"],
+      "0005000000140002": ["Coin", "5 Star Bits"],
+      "0000030003a60102": ["Life Mushroom", "15 Star Bits"],
+      "0000000003710102": ["Life Mushroom", "15 Star Bits"],
+      "0003010200430302": ["Coin", "5 Star Bits"],
+      "0002010003a70102": ["Coin", "5 Star Bits"],
+      "0007000002630102": ["Coin", "5 Star Bits"],
+      "0006000000150002": ["Coin", "5 Star Bits"],
+      "0013000002660102": ["Coin", "5 Star Bits"],
+      "00130003039eff02": ["Coin", "5 Star Bits"],
+      "0008000000030002": ["Coin", "5 Star Bits"],
+      "0000040004c10102": ["Life Mushroom", "15 Star Bits"],
+      "000a000303a0ff02": ["Coin", "5 Star Bits"],
+      "000a010004c20102": ["Coin", "5 Star Bits"],
+      "0000000000000002": ["Life Mushroom", "15 Star Bits"],
+      "0002000000360102": ["Coin", "5 Star Bits"],
+      "0002000000010002": ["Coin", "5 Star Bits"],
+      "0002000404411c02": ["Coin", "5 Star Bits"],
+      "0014000002670102": ["Coin", "5 Star Bits"],
+      "0023000003680102": ["Coin", "5 Star Bits"],
+      "0015000003670102": ["Coin", "5 Star Bits"],
+      "00000000003c0102": ["Life Mushroom", "15 Star Bits"],
+      "00000003039bff02": ["Life Mushroom", "15 Star Bits"],
+      "0003010200420302": ["Coin", "5 Star Bits"],
+      "0009000002650102": ["Coin", "5 Star Bits"],
+      "000900030432ff02": ["Coin", "5 Star Bits"],
+      "0003010200410302": ["Coin", "5 Star Bits"],
+      "00030003039fff02": ["Coin", "5 Star Bits"],
+      "0005000000390102": ["Coin", "5 Star Bits"],
+      "00000000003d0102": ["Life Mushroom", "15 Star Bits"],
+      "0000000002380602": ["Life Mushroom", "15 Star Bits"],
+      "0000050004e90102": ["Life Mushroom", "15 Star Bits"],
+      "0008000002640102": ["Coin", "5 Star Bits"],
+      "00080100042f1a02": ["Coin", "5 Star Bits"],
+      "000800030431ff02": ["Coin", "5 Star Bits"],
+      "000a000000380102": ["Coin", "5 Star Bits"]
+    },
+    "rewards": {
+      "Coin": {
+        "name": "Coin",
+        "note": "wonderCourse",
+        "names": {
+          "zh-Hans": "金币",
+          "zh-Hant": "金幣",
+          "ja": "コイン",
+          "ko": "코인"
+        }
+      },
+      "5 Star Bits": {
+        "name": "5 Star Bits",
+        "note": "galaxyHub",
+        "names": {
+          "zh-Hans": "5 枚星星碎片",
+          "zh-Hant": "5 枚星星碎片",
+          "ja": "スターピース5個",
+          "ko": "스타구슬 5개"
+        }
+      },
+      "Life Mushroom": {
+        "name": "Life Mushroom",
+        "note": "galaxyLife",
+        "names": {
+          "zh-Hans": "生命提升蘑菇",
+          "zh-Hant": "生命提升蘑菇",
+          "ja": "ライフUPキノコ",
+          "ko": "라이프업버섯"
+        }
+      },
+      "15 Star Bits": {
+        "name": "15 Star Bits",
+        "note": "galaxyHub",
+        "names": {
+          "zh-Hans": "15 枚星星碎片",
+          "zh-Hant": "15 枚星星碎片",
+          "ja": "スターピース15個",
+          "ko": "스타구슬 15개"
+        }
+      },
+      "1-Up Mushroom": {
+        "name": "1-Up Mushroom",
+        "note": "galaxyOneUp",
+        "names": {
+          "zh-Hans": "1UP蘑菇",
+          "zh-Hant": "1UP蘑菇",
+          "ja": "1UPキノコ",
+          "ko": "1UP버섯"
+        }
+      }
+    }
+  },
+  "Super Mario Galaxy 2": {
+    "url": "https://www.nintendo.com/jp/topics/article/741064d7-758c-4869-b056-5da832a2d720",
+    "entries": {
+      "00020003039dff02": ["Coin", "5 Star Bits"],
+      "0017000002680102": ["Coin", "5 Star Bits"],
+      "000000030430ff02": ["Life Mushroom", "15 Star Bits"],
+      "0004000002620102": ["1-Up Mushroom", "15 Star Bits"],
+      "0004010004ea0102": ["1-Up Mushroom", "15 Star Bits"],
+      "0004010000130002": ["1-Up Mushroom", "15 Star Bits"],
+      "00070000001a0002": ["Coin", "5 Star Bits"],
+      "00090000000d0002": ["Coin", "5 Star Bits"],
+      "00010003039cff02": ["Coin", "5 Star Bits"],
+      "0003000000020002": ["Coin", "5 Star Bits"],
+      "0001000000350102": ["Coin", "5 Star Bits"],
+      "0005ff00023a0702": ["Coin", "5 Star Bits"],
+      "00130000037a0002": ["Coin", "5 Star Bits"],
+      "00030102023e0302": ["Coin", "5 Star Bits"],
+      "00010000000c0002": ["Coin", "5 Star Bits"],
+      "0001000404401c02": ["Coin", "5 Star Bits"],
+      "0003000000370102": ["Coin", "5 Star Bits"],
+      "0003000404421c02": ["Coin", "5 Star Bits"],
+      "0005000003730102": ["Coin", "5 Star Bits"],
+      "0000000000340102": ["Life Mushroom", "15 Star Bits"],
+      "00000004043f1c02": ["Life Mushroom", "15 Star Bits"],
+      "0002000003720102": ["Coin", "5 Star Bits"],
+      "0008ff00023b0702": ["Coin", "5 Star Bits"],
+      "00240000038d0002": ["Coin", "5 Star Bits"],
+      "0000000002390602": ["Life Mushroom", "15 Star Bits"],
+      "0000010000190002": ["Life Mushroom", "15 Star Bits"],
+      "0005000000140002": ["Coin", "5 Star Bits"],
+      "0000030003a60102": ["Life Mushroom", "15 Star Bits"],
+      "0000000003710102": ["Life Mushroom", "15 Star Bits"],
+      "0003010200430302": ["Coin", "5 Star Bits"],
+      "0002010003a70102": ["Coin", "5 Star Bits"],
+      "0007000002630102": ["Coin", "5 Star Bits"],
+      "0006000000150002": ["Coin", "5 Star Bits"],
+      "0013000002660102": ["Coin", "5 Star Bits"],
+      "00130003039eff02": ["Coin", "5 Star Bits"],
+      "0008000000030002": ["Coin", "5 Star Bits"],
+      "0000040004c10102": ["Life Mushroom", "15 Star Bits"],
+      "000a000303a0ff02": ["Coin", "5 Star Bits"],
+      "000a010004c20102": ["Coin", "5 Star Bits"],
+      "0000000000000002": ["Life Mushroom", "15 Star Bits"],
+      "0002000000360102": ["Coin", "5 Star Bits"],
+      "0002000000010002": ["Coin", "5 Star Bits"],
+      "0002000404411c02": ["Coin", "5 Star Bits"],
+      "0014000002670102": ["Coin", "5 Star Bits"],
+      "0023000003680102": ["Coin", "5 Star Bits"],
+      "0015000003670102": ["Coin", "5 Star Bits"],
+      "00000000003c0102": ["Life Mushroom", "15 Star Bits"],
+      "00000003039bff02": ["Life Mushroom", "15 Star Bits"],
+      "0003010200420302": ["Coin", "5 Star Bits"],
+      "0009000002650102": ["Coin", "5 Star Bits"],
+      "000900030432ff02": ["Coin", "5 Star Bits"],
+      "0003010200410302": ["Coin", "5 Star Bits"],
+      "00030003039fff02": ["Coin", "5 Star Bits"],
+      "0005000000390102": ["Coin", "5 Star Bits"],
+      "00000000003d0102": ["Life Mushroom", "15 Star Bits"],
+      "0000000002380602": ["Life Mushroom", "15 Star Bits"],
+      "0000050004e90102": ["Life Mushroom", "15 Star Bits"],
+      "0008000002640102": ["Coin", "5 Star Bits"],
+      "00080100042f1a02": ["Coin", "5 Star Bits"],
+      "000800030431ff02": ["Coin", "5 Star Bits"],
+      "000a000000380102": ["Coin", "5 Star Bits"]
+    },
+    "rewards": {
+      "Coin": {
+        "name": "Coin",
+        "note": "wonderCourse",
+        "names": {
+          "zh-Hans": "金币",
+          "zh-Hant": "金幣",
+          "ja": "コイン",
+          "ko": "코인"
+        }
+      },
+      "5 Star Bits": {
+        "name": "5 Star Bits",
+        "note": "galaxyHub",
+        "names": {
+          "zh-Hans": "5 枚星星碎片",
+          "zh-Hant": "5 枚星星碎片",
+          "ja": "スターピース5個",
+          "ko": "스타구슬 5개"
+        }
+      },
+      "Life Mushroom": {
+        "name": "Life Mushroom",
+        "note": "galaxyLife",
+        "names": {
+          "zh-Hans": "生命提升蘑菇",
+          "zh-Hant": "生命提升蘑菇",
+          "ja": "ライフUPキノコ",
+          "ko": "라이프업버섯"
+        }
+      },
+      "15 Star Bits": {
+        "name": "15 Star Bits",
+        "note": "galaxyHub",
+        "names": {
+          "zh-Hans": "15 枚星星碎片",
+          "zh-Hant": "15 枚星星碎片",
+          "ja": "スターピース15個",
+          "ko": "스타구슬 15개"
+        }
+      },
+      "1-Up Mushroom": {
+        "name": "1-Up Mushroom",
+        "note": "galaxyOneUp",
+        "names": {
+          "zh-Hans": "1UP蘑菇",
+          "zh-Hant": "1UP蘑菇",
+          "ja": "1UPキノコ",
+          "ko": "1UP버섯"
+        }
+      }
+    }
+  },
+  "Mario + Rabbids: Kingdom Battle": {
+    "url": "https://www.ubisoft.com/en-gb/help/mario-rabbids-kingdom-battle/gameplay/article/using-the-amiibo-feature-in-mario-rabbids-kingdom-battle/000062954",
+    "entries": {
+      "00020003039dff02": ["Block Blaster", "Barrel Blaster"],
+      "000000030430ff02": ["Flame Job", "Bone Shaker"],
+      "00010003039cff02": ["Phosphorus", "Burning Question"],
+      "0003000000020002": ["Torpedo", "Mega Bite"],
+      "0001000000350102": ["Phosphorus", "Burning Question"],
+      "00030102023e0302": ["Torpedo", "Mega Bite"],
+      "00010000000c0002": ["Phosphorus", "Burning Question"],
+      "0001000404401c02": ["Phosphorus", "Burning Question"],
+      "0003000000370102": ["Torpedo", "Mega Bite"],
+      "0003000404421c02": ["Torpedo", "Mega Bite"],
+      "0000000000340102": ["Flame Job", "Bone Shaker"],
+      "00000004043f1c02": ["Flame Job", "Bone Shaker"],
+      "0002000003720102": ["Block Blaster", "Barrel Blaster"],
+      "0000000002390602": ["Flame Job", "Bone Shaker"],
+      "0000010000190002": ["Flame Job", "Bone Shaker"],
+      "0000030003a60102": ["Flame Job", "Bone Shaker"],
+      "0000000003710102": ["Flame Job", "Bone Shaker"],
+      "0003010200430302": ["Torpedo", "Mega Bite"],
+      "0002010003a70102": ["Block Blaster", "Barrel Blaster"],
+      "0000040004c10102": ["Flame Job", "Bone Shaker"],
+      "0000000000000002": ["Flame Job", "Bone Shaker"],
+      "0002000000360102": ["Block Blaster", "Barrel Blaster"],
+      "0002000000010002": ["Block Blaster", "Barrel Blaster"],
+      "0002000404411c02": ["Block Blaster", "Barrel Blaster"],
+      "00000000003c0102": ["Flame Job", "Bone Shaker"],
+      "00000003039bff02": ["Flame Job", "Bone Shaker"],
+      "0003010200420302": ["Torpedo", "Mega Bite"],
+      "0003010200410302": ["Torpedo", "Mega Bite"],
+      "00030003039fff02": ["Torpedo", "Mega Bite"],
+      "00000000003d0102": ["Flame Job", "Bone Shaker"],
+      "0000000002380602": ["Flame Job", "Bone Shaker"],
+      "0000050004e90102": ["Flame Job", "Bone Shaker"]
+    },
+    "rewards": {
+      "Block Blaster": {
+        "name": "Block Blaster",
+        "note": "rabbidsPeach"
+      },
+      "Barrel Blaster": {
+        "name": "Barrel Blaster",
+        "note": "rabbidsRabbidPeach"
+      },
+      "Flame Job": {
+        "name": "Flame Job",
+        "note": "rabbidsMario"
+      },
+      "Bone Shaker": {
+        "name": "Bone Shaker",
+        "note": "rabbidsRabbidMario"
+      },
+      "Phosphorus": {
+        "name": "Phosphorus",
+        "note": "rabbidsLuigi"
+      },
+      "Burning Question": {
+        "name": "Burning Question",
+        "note": "rabbidsRabbidLuigi"
+      },
+      "Torpedo": {
+        "name": "Torpedo",
+        "note": "rabbidsYoshi"
+      },
+      "Mega Bite": {
+        "name": "Mega Bite",
+        "note": "rabbidsRabbidYoshi"
+      }
+    }
+  },
+  "Luigi's Mansion": {
+    "url": "https://www.nintendo.com/en-gb/Games/Nintendo-3DS-games/Luigi-s-Mansion-1348382.html#amiibo",
+    "entries": {
+      "0017000002680102": ["Hidden Boo locations"],
+      "0001000000350102": ["One-time revival", "Speedy Spirit locations"],
+      "00010000000c0002": ["One-time revival", "Speedy Spirit locations"],
+      "0001000404401c02": ["One-time revival", "Speedy Spirit locations"],
+      "0000000000340102": ["Super Mushrooms"],
+      "00000004043f1c02": ["Super Mushrooms"],
+      "0000000002390602": ["Super Mushrooms"],
+      "0000010000190002": ["Super Mushrooms"],
+      "0000030003a60102": ["Super Mushrooms"],
+      "0000000003710102": ["Super Mushrooms"],
+      "0000040004c10102": ["Super Mushrooms"],
+      "000a010004c20102": ["Healing from Toad"],
+      "0000000000000002": ["Super Mushrooms"],
+      "00000000003c0102": ["Super Mushrooms"],
+      "00000000003d0102": ["Super Mushrooms"],
+      "0000000002380602": ["Super Mushrooms"],
+      "0000050004e90102": ["Super Mushrooms"],
+      "000a000000380102": ["Healing from Toad"]
+    },
+    "rewards": {
+      "Hidden Boo locations": {
+        "name": "Hidden Boo locations",
+        "note": "mansionBoo",
+        "names": {
+          "zh-Hans": "害羞幽灵位置",
+          "zh-Hant": "害羞幽靈位置",
+          "ja": "テレサの隠れ場所",
+          "ko": "부끄부끄 위치"
+        }
+      },
+      "One-time revival": {
+        "name": "One-time revival",
+        "note": "mansionRevive",
+        "names": {
+          "zh-Hans": "一次复活",
+          "zh-Hant": "一次復活",
+          "ja": "一度だけ復活",
+          "ko": "한 번 부활"
+        }
+      },
+      "Speedy Spirit locations": {
+        "name": "Speedy Spirit locations",
+        "note": "mansionSpirit",
+        "names": {
+          "zh-Hans": "快速幽灵位置",
+          "zh-Hant": "快速幽靈位置",
+          "ja": "リッチヤプーの隠れ場所",
+          "ko": "스피디 스피릿 위치"
+        }
+      },
+      "Super Mushrooms": {
+        "name": "Super Mushrooms",
+        "note": "mansionMushroom",
+        "names": {
+          "zh-Hans": "超级蘑菇",
+          "zh-Hant": "超級蘑菇",
+          "ja": "スーパーキノコ",
+          "ko": "슈퍼버섯"
+        }
+      },
+      "Healing from Toad": {
+        "name": "Healing from Toad",
+        "note": "mansionToad",
+        "names": {
+          "zh-Hans": "奇诺比奥协助回血",
+          "zh-Hant": "奇諾比奧協助回血",
+          "ja": "キノピオの回復",
+          "ko": "키노피오의 회복"
+        }
+      }
+    }
+  },
+  "Mario Tennis Fever": {
+    "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/68673",
+    "entries": {
+      "00020003039dff02": ["Character-themed tennis ball"],
+      "000000030430ff02": ["Character-themed tennis ball"],
+      "0004000002620102": ["Character-themed tennis ball"],
+      "0004010004ea0102": ["Character-themed tennis ball"],
+      "0004010000130002": ["Character-themed tennis ball"],
+      "00070000001a0002": ["Character-themed tennis ball"],
+      "00010003039cff02": ["Character-themed tennis ball"],
+      "0003000000020002": ["Character-themed tennis ball"],
+      "0001000000350102": ["Character-themed tennis ball"],
+      "0005ff00023a0702": ["Character-themed tennis ball"],
+      "00130000037a0002": ["Character-themed tennis ball"],
+      "00030102023e0302": ["Character-themed tennis ball"],
+      "00010000000c0002": ["Character-themed tennis ball"],
+      "0001000404401c02": ["Character-themed tennis ball"],
+      "0003000000370102": ["Character-themed tennis ball"],
+      "0003000404421c02": ["Character-themed tennis ball"],
+      "0005000003730102": ["Character-themed tennis ball"],
+      "0000000000340102": ["Character-themed tennis ball"],
+      "00000004043f1c02": ["Character-themed tennis ball"],
+      "0002000003720102": ["Character-themed tennis ball"],
+      "0008ff00023b0702": ["Character-themed tennis ball"],
+      "0000000002390602": ["Character-themed tennis ball"],
+      "0000010000190002": ["Character-themed tennis ball"],
+      "0005000000140002": ["Character-themed tennis ball"],
+      "0000030003a60102": ["Character-themed tennis ball"],
+      "0000000003710102": ["Character-themed tennis ball"],
+      "0003010200430302": ["Character-themed tennis ball"],
+      "0002010003a70102": ["Character-themed tennis ball"],
+      "0007000002630102": ["Character-themed tennis ball"],
+      "0006000000150002": ["Character-themed tennis ball"],
+      "0013000002660102": ["Character-themed tennis ball"],
+      "00130003039eff02": ["Character-themed tennis ball"],
+      "0008000000030002": ["Character-themed tennis ball"],
+      "0000040004c10102": ["Character-themed tennis ball"],
+      "000a000303a0ff02": ["Character-themed tennis ball"],
+      "000a010004c20102": ["Character-themed tennis ball"],
+      "0000000000000002": ["Character-themed tennis ball"],
+      "0002000000360102": ["Character-themed tennis ball"],
+      "0002000000010002": ["Character-themed tennis ball"],
+      "0002000404411c02": ["Character-themed tennis ball"],
+      "0014000002670102": ["Character-themed tennis ball"],
+      "00000000003c0102": ["Character-themed tennis ball"],
+      "00000003039bff02": ["Character-themed tennis ball"],
+      "0003010200420302": ["Character-themed tennis ball"],
+      "0003010200410302": ["Character-themed tennis ball"],
+      "00030003039fff02": ["Character-themed tennis ball"],
+      "0005000000390102": ["Character-themed tennis ball"],
+      "00000000003d0102": ["Character-themed tennis ball"],
+      "0000000002380602": ["Character-themed tennis ball"],
+      "0000050004e90102": ["Character-themed tennis ball"],
+      "0008000002640102": ["Character-themed tennis ball"],
+      "00080100042f1a02": ["Character-themed tennis ball"],
+      "000800030431ff02": ["Character-themed tennis ball"],
+      "000a000000380102": ["Character-themed tennis ball"]
+    },
+    "rewards": {
+      "Character-themed tennis ball": {
+        "name": "Character-themed tennis ball",
+        "note": "tennisColor",
+        "names": {
+          "zh-Hans": "角色配色网球",
+          "zh-Hant": "角色配色網球",
+          "ja": "キャラクターのカラーボール",
+          "ko": "캐릭터 테마 테니스공"
+        }
+      }
+    }
   }
 }
