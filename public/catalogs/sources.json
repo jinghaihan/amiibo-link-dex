@@ -1,0 +1,14 @@
+{
+  "catalog": {
+    "url": "https://www.amiiboapi.org/api/amiibo/",
+    "sha256": "3d851561ab2c6409eed24856fddc3cf365ed0a60930bb239e5a88d02b440074d"
+  },
+  "games": {
+    "url": "https://raw.githubusercontent.com/8bitDream/AmiiboAPI/master/database/games_info.json",
+    "sha256": "bd100324c3d62a02759f28fa7454af35b5699ec7a87642bdb0e7a92592a228ce"
+  },
+  "labels": {
+    "url": "https://raw.githubusercontent.com/solosky/pixl.js/main/fw/data/amiidb_amiibo.csv",
+    "sha256": "812e714420c5e4a08419490d176bb6892d0262dd5246a473a42fd8c78ed3e407"
+  }
+}

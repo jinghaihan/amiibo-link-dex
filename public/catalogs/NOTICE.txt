@@ -1,0 +1,5 @@
+Catalog metadata, image links and game-effect records come from 8bitDream/AmiiboAPI
+and its contributors (MIT). The Simplified Chinese figure labels are derived
+from solosky/pixl.js (GPL-2.0); see sources.json and the upstream license.
+Character and product imagery belongs to its respective rights holders.
+No tag dumps or Nintendo cryptographic keys are included.

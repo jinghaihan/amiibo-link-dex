@@ -1,0 +1,80 @@
+import { createHash } from 'node:crypto'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+
+const sources = {
+  catalog: 'https://www.amiiboapi.org/api/amiibo/',
+  games: 'https://raw.githubusercontent.com/8bitDream/AmiiboAPI/master/database/games_info.json',
+  labels: 'https://raw.githubusercontent.com/solosky/pixl.js/main/fw/data/amiidb_amiibo.csv',
+}
+const folder = new URL('../public/catalogs/', import.meta.url)
+const platforms = { gamesSwitch2: 'Switch 2', gamesSwitch: 'Switch', gamesWiiU: 'Wii U', games3DS: '3DS' }
+
+async function download(name, url) {
+  const local = process.env.CATALOG_INPUT
+  if (local)
+    return readFile(`${local}/${name}`, 'utf8')
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) })
+  if (!response.ok)
+    throw new Error(`${url}: ${response.status}`)
+  return response.text()
+}
+
+const inputs = Object.fromEntries(await Promise.all(
+  Object.entries(sources).map(async ([name, url]) => [name, await download(name, url)]),
+))
+const labels = Object.fromEntries(inputs.labels.split(/\r?\n/).flatMap((line) => {
+  const fields = Array.from(line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g), match => (match[1] ?? match[2]).replaceAll('""', '"'))
+  const [id, , zh] = fields
+  return /^[a-f\d]{16}$/i.test(id ?? '') && zh ? [[id.toLowerCase(), zh.trim()]] : []
+}))
+const { amiibo } = JSON.parse(inputs.catalog)
+const { amiibos: usages } = JSON.parse(inputs.games)
+const games = new Map()
+const descriptions = new Map()
+
+const figures = amiibo.map((entry) => {
+  const id = (entry.head + entry.tail).toLowerCase()
+  const variant = entry.variant?.toLowerCase()
+  const relations = []
+  for (const [field, platform] of Object.entries(platforms)) {
+    for (const game of usages[`0x${id}`]?.[field] ?? []) {
+      if (!game.amiiboUsage?.length || !game.gameName)
+        continue
+      const key = `${platform}:${game.gameName}`
+      if (!games.has(key))
+        games.set(key, { index: games.size, name: game.gameName, platform })
+      const effects = game.amiiboUsage.flatMap(({ Usage, write }) => {
+        const text = Usage?.trim()
+        if (!text)
+          return []
+        if (!descriptions.has(text))
+          descriptions.set(text, descriptions.size)
+        return [[descriptions.get(text), Boolean(write)]]
+      })
+      if (effects.length)
+        relations.push([games.get(key).index, effects])
+    }
+  }
+  return {
+    id,
+    ...(variant ? { variant } : {}),
+    name: entry.name,
+    character: entry.character,
+    series: entry.amiiboSeries,
+    type: entry.type,
+    image: entry.imgwebp || entry.image,
+    ...(labels[id] ? { zh: labels[id] } : {}),
+    ...(relations.length ? { games: relations } : {}),
+  }
+})
+if (!figures.length || !games.size || figures.some(figure => !figure.image))
+  throw new Error('The upstream catalog is incomplete.')
+await mkdir(folder, { recursive: true })
+await writeFile(new URL('catalog.json', folder), JSON.stringify({
+  figures, games: Array.from(games.values(), ({ index, ...game }) => game), descriptions: Array.from(descriptions.keys()),
+}))
+await writeFile(new URL('sources.json', folder), JSON.stringify(Object.fromEntries(
+  Object.entries(sources).map(([name, url]) => [name, { url, sha256: createHash('sha256').update(inputs[name]).digest('hex') }]),
+), null, 2) + '\n')
+console.log(`${figures.length} figures, ${games.size} games: ${fileURLToPath(folder)}`)
