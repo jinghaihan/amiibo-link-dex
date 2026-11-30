@@ -107,20 +107,18 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .locale-button select { padding: 0; border: 0; background: transparent; cursor: pointer; }
 @media (max-width: 780px) {
   :root { --gutter: 12px; }
+  .app { padding-bottom: calc(max(12px, env(safe-area-inset-bottom)) + 52px); }
   .with-detail { grid-template-columns: minmax(0, 1fr); }
-  .detail { inset: auto var(--gutter) max(10px, env(safe-area-inset-bottom)) var(--gutter); width: auto; height: min(74dvh, 700px); box-shadow: 0 10px 40px #000c; }
+  .detail { inset-inline-start: var(--gutter); width: auto; box-shadow: 0 10px 40px #000c; }
   .catalog-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr)); gap: 7px; }
   .figure-card { min-height: 92px; padding: 8px; }
   .figure-card img { height: 68px; }
   .figure-name { font-size: 12px; }
-}
-@media (max-width: 420px) {
-  .footer-tools { max-width: calc(100vw - 2 * var(--gutter)); gap: 5px; }
-  .footer-tools .locale-button { position: relative; justify-content: center; width: 33px; flex: none; }
+  .footer-tools :is(.locale-button, .device-manager-trigger, .global-write .button) { width: 44px; height: 44px; justify-content: center; padding: 0; font-size: 16px; }
+  .footer-tools .footer-tool-label { display: none; }
+  .footer-tools .locale-button { position: relative; }
   .footer-tools .locale-button select { position: absolute; inset: 0; width: 100%; opacity: 0; }
   .footer-tools .locale-button:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .global-write { min-width: 0; }
-  .global-write .button { white-space: normal; line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

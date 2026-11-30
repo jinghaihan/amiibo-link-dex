@@ -119,9 +119,12 @@ async function importFile(event: Event) {
       </span>
       <button
         class="button" :class="{ primary: figure }" type="button"
+        :aria-label="!figure ? t(label) : undefined" :title="!figure ? t(label) : undefined"
         :disabled="reading || state.busy" @click="transmit"
       >
-        <span v-if="label === 'importFile'" class="i-lucide-upload" aria-hidden="true" /> {{ t(label) }}
+        <span v-if="label === 'importFile'" class="i-lucide-upload" aria-hidden="true" />
+        <span v-else-if="!figure" class="i-lucide-send" aria-hidden="true" />
+        <span :class="{ 'footer-tool-label': !figure }">{{ t(label) }}</span>
       </button>
     </div>
   </div>

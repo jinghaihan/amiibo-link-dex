@@ -72,8 +72,9 @@ function cancelReset(event: Event) {
 </script>
 
 <template>
-  <button class="button device-manager-trigger" type="button" popovertarget="device-manager">
-    <span class="i-lucide-bluetooth" aria-hidden="true" /> {{ t('manageDevices') }}
+  <button class="button device-manager-trigger" type="button" popovertarget="device-manager" :aria-label="t('manageDevices')" :title="t('manageDevices')">
+    <span class="i-lucide-bluetooth" aria-hidden="true" />
+    <span class="footer-tool-label">{{ t('manageDevices') }}</span>
   </button>
   <section id="device-manager" class="device-manager" popover aria-labelledby="device-manager-title" @toggle="onOpen" @keydown.esc.stop>
     <header class="device-manager-header">
