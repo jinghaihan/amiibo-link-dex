@@ -138,7 +138,7 @@ function cancelReset(event: Event) {
             <div class="device-mode-controls">
               <FieldSelect
                 id="device-work-mode" :model-value="currentMode ?? pendingMode ?? ''"
-                :disabled="state.busy || !deviceProtocol" :loading="changingMode" @update:model-value="selectMode"
+                :disabled="state.busy || !deviceProtocol" :loading="changingMode && Boolean(currentMode)" @update:model-value="selectMode"
               >
                 <option value="" disabled>
                   {{ t('deviceModeUnknown') }}
@@ -148,10 +148,14 @@ function cancelReset(event: Event) {
                 </option>
               </FieldSelect>
               <button
-                v-if="deviceProtocol && !currentMode" class="button" type="button"
-                :disabled="state.busy || !pendingMode" @click="applyMode"
+                v-if="deviceProtocol && !currentMode" class="button device-mode-apply" type="button"
+                :disabled="state.busy || !pendingMode" :aria-busy="changingMode || undefined"
+                :aria-label="t('applyMode')" :title="t('applyMode')" @click="applyMode"
               >
-                {{ t('applyMode') }}
+                <span
+                  :class="changingMode ? 'i-lucide-loader-circle field-select-spinner' : 'i-lucide-check'"
+                  aria-hidden="true"
+                />
               </button>
             </div>
             <span v-if="changingMode" class="sr-only" role="status">{{ t('changingMode') }}</span>
