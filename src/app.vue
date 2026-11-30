@@ -91,7 +91,7 @@ async function closeDetail() {
   <main class="app" @keydown.esc="selected && closeDetail()">
     <CatalogSearch
       v-model="query" :options="suggestions" :active-game="currentGame && gameName(currentGame, language)"
-      @select="select" @clear-game="game = null"
+      @select="select" @submit="selected = undefined" @clear-game="game = null"
     />
     <p v-if="failed" class="empty-state">
       {{ t('unavailable') }} <button class="button" type="button" @click="load">

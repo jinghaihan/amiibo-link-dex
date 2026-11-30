@@ -57,6 +57,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .suggestions { position: absolute; top: calc(var(--gutter) + 46px); inset-inline: 0; list-style: none; margin: 0; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px #0009; overflow: auto; max-height: min(410px, 58vh); }
 .suggestion { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto 16px; align-items: center; gap: 10px; min-height: 35px; padding: 6px 9px; border-radius: 4px; cursor: pointer; }
 .suggestion-selected { background: var(--hover); }
+@media (hover: hover) {
+  .suggestion:hover { background: var(--hover); }
+}
 .suggestion-label { min-width: 0; overflow-wrap: anywhere; }
 .workspace { display: grid; gap: 12px; }
 .with-detail { --detail-width: 390px; grid-template-columns: minmax(0, 1fr) var(--detail-width); align-items: start; }

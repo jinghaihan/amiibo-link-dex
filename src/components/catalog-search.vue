@@ -1,45 +1,71 @@
 <script setup lang="ts">
 import type { Suggestion } from '../domain/catalog'
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import amiiboLogo from '../assets/amiibo-logo.svg'
 
 const props = defineProps<{ options: Suggestion[], activeGame?: string }>()
-const emit = defineEmits<{ select: [option: Suggestion], clearGame: [] }>()
+const emit = defineEmits<{ select: [option: Suggestion], submit: [], clearGame: [] }>()
 const query = defineModel<string>({ required: true })
 const { t } = useI18n()
-const focused = ref(false)
-const active = ref(0)
-const expanded = computed(() => focused.value && props.options.length > 0 && query.value.trim().length > 0)
+const showSuggestions = ref(false)
+const activeKey = ref<string>()
+const activeIndex = computed(() => props.options.findIndex(option => option.key === activeKey.value))
+const expanded = computed(() => showSuggestions.value && props.options.length > 0 && query.value.trim().length > 0)
 const input = ref<HTMLInputElement>()
 watch(query, () => {
-  active.value = 0
+  activeKey.value = undefined
 })
 
+function dismissSuggestions() {
+  showSuggestions.value = false
+  activeKey.value = undefined
+}
+
 function select(option: Suggestion) {
-  focused.value = false
+  dismissSuggestions()
+  input.value?.blur()
   emit('select', option)
 }
-function keydown(event: KeyboardEvent) {
+
+async function keydown(event: KeyboardEvent) {
+  // Safari can report the IME confirmation keydown with isComposing set to false.
+  if (event.isComposing || event.keyCode === 229)
+    return
+
   if (event.key === 'Escape' && expanded.value) {
-    focused.value = false
+    dismissSuggestions()
     event.stopPropagation()
+    return
   }
+
   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-    if (!props.options.length)
+    const count = props.options.length
+    if (!count || !query.value.trim())
       return
+
     event.preventDefault()
-    if (!expanded.value) {
-      active.value = 0
-      focused.value = true
-      return
-    }
-    active.value = (active.value + (event.key === 'ArrowDown' ? 1 : -1) + props.options.length) % props.options.length
-    document.getElementById(`suggestion-${active.value}`)?.scrollIntoView({ block: 'nearest' })
+    const forward = event.key === 'ArrowDown'
+    const current = activeIndex.value
+    const next = current < 0 ? (forward ? 0 : count - 1) : (current + (forward ? 1 : -1) + count) % count
+    showSuggestions.value = true
+    activeKey.value = props.options[next]?.key
+    await nextTick()
+    document.getElementById(`suggestion-${next}`)?.scrollIntoView({ block: 'nearest' })
+    return
   }
-  if (event.key === 'Enter' && expanded.value && props.options[active.value]) {
+
+  if (event.key === 'Enter') {
     event.preventDefault()
-    select(props.options[active.value]!)
+    const option = expanded.value ? props.options[activeIndex.value] : undefined
+    if (option) {
+      select(option)
+    }
+    else {
+      dismissSuggestions()
+      input.value?.blur()
+      emit('submit')
+    }
   }
 }
 </script>
@@ -57,22 +83,23 @@ function keydown(event: KeyboardEvent) {
       </button>
       <input
         ref="input" v-model="query" :placeholder="t('search')" :aria-label="t('search')" role="combobox"
-        autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-controls="suggestions" :aria-expanded="expanded"
-        :aria-activedescendant="expanded ? `suggestion-${active}` : undefined"
-        @focus="focused = true" @blur="focused = false" @input="focused = true" @keydown="keydown"
+        autocomplete="off" enterkeyhint="search" spellcheck="false"
+        aria-autocomplete="list" aria-controls="suggestions" :aria-expanded="expanded"
+        :aria-activedescendant="expanded && activeIndex >= 0 ? `suggestion-${activeIndex}` : undefined"
+        @focus="showSuggestions = true" @blur="dismissSuggestions" @input="showSuggestions = true" @keydown="keydown"
       >
     </div>
     <ul v-show="expanded" id="suggestions" class="suggestions" role="listbox" :aria-label="t('search')">
       <li
         v-for="(option, index) in options" :id="`suggestion-${index}`" :key="option.key"
-        class="suggestion" :class="{ 'suggestion-selected': index === active }"
-        role="option" :aria-selected="index === active" @pointermove="active = index"
+        class="suggestion" :class="{ 'suggestion-selected': option.key === activeKey }"
+        role="option" :aria-selected="option.key === activeKey"
         @pointerdown.prevent @click="select(option)"
       >
         <span :class="option.kind === 'game' ? 'i-lucide-gamepad-2' : 'i-lucide-box'" aria-hidden="true" />
         <span class="suggestion-label">{{ option.label }}</span>
         <span class="muted">{{ option.subtitle || t(option.kind === 'game' ? 'games' : 'figures') }}</span>
-        <span v-if="index === active" class="i-lucide-corner-down-left muted" aria-hidden="true" />
+        <span v-if="option.key === activeKey" class="i-lucide-corner-down-left muted" aria-hidden="true" />
       </li>
     </ul>
   </div>
