@@ -1,0 +1,66 @@
+{
+  "Shovel Knight Dig": {
+    "url": "https://shovelknight.fandom.com/wiki/Fairy_Companions",
+    "entries": {
+      "35c0000003920a02": ["Gilded Fairy of Shovelry"],
+      "35c30000036e0a02": ["Fairy of Royalty"],
+      "35c0000002500a02": ["Fairy of Shovelry"],
+      "35c20000036d0a02": ["Fairy of Torment"],
+      "35c10000036c0a02": ["Fairy of Alchemy"]
+    },
+    "rewards": {
+      "Gilded Fairy of Shovelry": {
+        "name": "Gilded Fairy of Shovelry",
+        "note": "shovelFairy"
+      },
+      "Fairy of Royalty": {
+        "name": "Fairy of Royalty",
+        "note": "shovelFairy"
+      },
+      "Fairy of Shovelry": {
+        "name": "Fairy of Shovelry",
+        "note": "shovelFairy"
+      },
+      "Fairy of Torment": {
+        "name": "Fairy of Torment",
+        "note": "shovelFairy"
+      },
+      "Fairy of Alchemy": {
+        "name": "Fairy of Alchemy",
+        "note": "shovelFairy"
+      }
+    }
+  },
+  "Shovel Knight Pocket Dungeon": {
+    "url": "https://shovelknight.fandom.com/wiki/Fairy_Companions",
+    "entries": {
+      "35c0000003920a02": ["Gilded Fairy of Shovelry"],
+      "35c30000036e0a02": ["Fairy of Royalty"],
+      "35c0000002500a02": ["Fairy of Shovelry"],
+      "35c20000036d0a02": ["Fairy of Torment"],
+      "35c10000036c0a02": ["Fairy of Alchemy"]
+    },
+    "rewards": {
+      "Gilded Fairy of Shovelry": {
+        "name": "Gilded Fairy of Shovelry",
+        "note": "shovelFairy"
+      },
+      "Fairy of Royalty": {
+        "name": "Fairy of Royalty",
+        "note": "shovelFairy"
+      },
+      "Fairy of Shovelry": {
+        "name": "Fairy of Shovelry",
+        "note": "shovelFairy"
+      },
+      "Fairy of Torment": {
+        "name": "Fairy of Torment",
+        "note": "shovelFairy"
+      },
+      "Fairy of Alchemy": {
+        "name": "Fairy of Alchemy",
+        "note": "shovelFairy"
+      }
+    }
+  }
+}

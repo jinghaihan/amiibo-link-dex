@@ -80,6 +80,12 @@
     }
   },
   "games": {
+    "Shovel Knight Dig": {
+      "aliases": ["铲子骑士挖掘", "鏟子騎士挖掘", "铲子骑士", "鏟子騎士"]
+    },
+    "Shovel Knight Pocket Dungeon": {
+      "aliases": ["铲子骑士口袋地牢", "鏟子騎士口袋地牢", "铲子骑士", "鏟子騎士"]
+    },
     "Mini Mario & Friends amiibo Challenge": {
       "aliases": ["迷你马力欧", "迷你马里奥", "迷你瑪利歐", "迷你玛利欧"]
     },

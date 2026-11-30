@@ -9,6 +9,7 @@ import metroidData from './metroid-rewards.json'
 import monsterHunterData from './monster-hunter-rewards.json'
 import newLeafData from './new-leaf-rewards.json'
 import pikminData from './pikmin-rewards.json'
+import shovelKnightData from './shovel-knight-rewards.json'
 import splatoonData from './splatoon-rewards.json'
 import streetFighterData from './street-fighter-rewards.json'
 import xenobladeData from './xenoblade-rewards.json'
@@ -50,6 +51,7 @@ const curatedGames: Record<string, {
   ...pikminData,
   ...streetFighterData,
   ...bayonettaData,
+  ...shovelKnightData,
   ...zeldaExtrasData,
 }
 
