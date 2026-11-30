@@ -131,9 +131,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
-.detail-actions { display: grid; gap: 9px; flex: none; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--geist-background-100); }
+.detail-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex: none; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--geist-background-100); }
+.detail-status { display: grid; gap: 3px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .detail-actions p { margin: 0; font-size: 12px; line-height: 1.5; }
-.detail-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.detail-status + .button { max-width: 50%; white-space: normal; overflow-wrap: anywhere; }
+.detail-actions .i-lucide-upload { flex: none; }
 .file-status { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .file-status > span { flex: none; }
 .action-error { color: var(--geist-red-900); }
@@ -194,4 +196,4 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 }
 .device-manager-error { font-size: 12px; margin: 8px 0 12px; }
 .device-manager-footer { display: flex; justify-content: flex-end; padding: 10px 14px; border-top: 1px solid var(--line); }
-.write-target { align-self: center; flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.write-target { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }

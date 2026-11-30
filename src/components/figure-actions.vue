@@ -83,54 +83,54 @@ async function importFile(event: Event) {
 <template>
   <div :class="figure ? 'detail-actions' : 'global-write'">
     <input v-if="!generates" ref="input" type="file" accept=".bin,application/octet-stream" hidden @change="importFile">
-    <div v-if="error || (active && state.status)" :class="{ 'write-popover': !figure }">
-      <p v-if="file && !error" class="file-status">
-        <span class="i-lucide-file-check" aria-hidden="true" /> {{ file.name }}
-      </p>
-      <p v-if="error" class="action-error" role="alert">
-        {{ t(error) }}
-      </p>
-      <p v-else-if="state.status === 'written'" class="success" role="status">
-        {{ state.deviceFile ? t('fileWritten', { name: state.deviceFile }) : t('written') }}
-      </p>
-      <p v-else-if="state.status === 'failed'" class="action-error" role="alert">
-        {{ t('deviceFailed') }}
-      </p>
-      <p v-else-if="state.status === 'fileFailed'" class="action-error" role="alert">
-        {{ t('fileTransferFailed') }}
-      </p>
-      <p v-else-if="state.status === 'detectionFailed'" class="action-error" role="alert">
-        {{ t('keychainUnidentified') }}
-      </p>
-      <p v-else-if="state.status === 'detecting'" role="status">
-        {{ t('detectingKeychain') }}
-      </p>
-      <p v-else-if="state.status === 'unsupported'" class="action-error" role="alert">
-        {{ t('unsupportedBluetooth') }}
-      </p>
-      <p v-else-if="state.status === 'prepareFailed'" class="action-error" role="alert">
-        {{ t('generationFailed') }}
-      </p>
-      <p v-else-if="state.status === 'preparing'" role="status">
-        {{ t('preparingTag') }}
-      </p>
-      <p v-else-if="state.status === 'writing'" role="status">
-        {{ state.total ? t('progress', { done: state.progress, total: state.total }) : t('writing') }}
-      </p>
-    </div>
-    <div class="detail-buttons">
+    <div v-if="(figure && device) || error || (active && state.status)" :class="figure ? 'detail-status' : 'write-popover'">
       <span v-if="figure && device" class="write-target muted" :title="device.name || 'AmiiboLink'">
         {{ t('writeTarget', { name: device.name || 'AmiiboLink' }) }}
       </span>
-      <button
-        class="button" :class="{ primary: figure }" type="button"
-        :aria-label="!figure ? t(label) : undefined" :title="!figure ? t(label) : undefined"
-        :disabled="reading || state.busy" @click="transmit"
-      >
-        <span v-if="label === 'importFile'" class="i-lucide-upload" aria-hidden="true" />
-        <span v-else-if="!figure" class="i-lucide-send" aria-hidden="true" />
-        <span :class="{ 'footer-tool-label': !figure }">{{ t(label) }}</span>
-      </button>
+      <template v-if="error || (active && state.status)">
+        <p v-if="file && !error" class="file-status">
+          <span class="i-lucide-file-check" aria-hidden="true" /> {{ file.name }}
+        </p>
+        <p v-if="error" class="action-error" role="alert">
+          {{ t(error) }}
+        </p>
+        <p v-else-if="state.status === 'written'" class="success" role="status">
+          {{ state.deviceFile ? t('fileWritten', { name: state.deviceFile }) : t('written') }}
+        </p>
+        <p v-else-if="state.status === 'failed'" class="action-error" role="alert">
+          {{ t('deviceFailed') }}
+        </p>
+        <p v-else-if="state.status === 'fileFailed'" class="action-error" role="alert">
+          {{ t('fileTransferFailed') }}
+        </p>
+        <p v-else-if="state.status === 'detectionFailed'" class="action-error" role="alert">
+          {{ t('keychainUnidentified') }}
+        </p>
+        <p v-else-if="state.status === 'detecting'" role="status">
+          {{ t('detectingKeychain') }}
+        </p>
+        <p v-else-if="state.status === 'unsupported'" class="action-error" role="alert">
+          {{ t('unsupportedBluetooth') }}
+        </p>
+        <p v-else-if="state.status === 'prepareFailed'" class="action-error" role="alert">
+          {{ t('generationFailed') }}
+        </p>
+        <p v-else-if="state.status === 'preparing'" role="status">
+          {{ t('preparingTag') }}
+        </p>
+        <p v-else-if="state.status === 'writing'" role="status">
+          {{ state.total ? t('progress', { done: state.progress, total: state.total }) : t('writing') }}
+        </p>
+      </template>
     </div>
+    <button
+      class="button" :class="{ primary: figure }" type="button"
+      :aria-label="!figure ? t(label) : undefined" :title="!figure ? t(label) : undefined"
+      :disabled="reading || state.busy" @click="transmit"
+    >
+      <span v-if="label === 'importFile'" class="i-lucide-upload" aria-hidden="true" />
+      <span v-else-if="!figure" class="i-lucide-send" aria-hidden="true" />
+      <span :class="{ 'footer-tool-label': !figure }">{{ t(label) }}</span>
+    </button>
   </div>
 </template>
