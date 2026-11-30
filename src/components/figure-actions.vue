@@ -7,12 +7,14 @@ import { useI18n } from 'vue-i18n'
 import { useKeychain } from '../composables/keychain-connection'
 import { figureKey } from '../domain/catalog'
 import { dumpIdentity, matchesFigure } from '../domain/dump'
+import { canGenerate, generateDump } from '../domain/generate-dump'
 import { dumps } from '../storage/dumps'
 
 const props = defineProps<{ figure: Figure }>()
 const { t } = useI18n()
 const { device, state, disconnect, write } = useKeychain()
 const key = computed(() => figureKey(props.figure))
+const supported = computed(() => canGenerate(props.figure))
 const active = computed(() => state.figureKey === key.value)
 const pickingProtocol = computed(() => active.value && (state.status === 'protocol' || (state.status === 'failed' && device.value)))
 const file = shallowRef<LocalDump>()
@@ -20,13 +22,18 @@ const input = ref<HTMLInputElement>()
 const error = ref('')
 const protocol = ref<Protocol>()
 const importing = ref(false)
+const loadingFile = ref(true)
 
 onMounted(async () => {
   try {
-    file.value = await dumps.get(key.value)
+    if (supported.value)
+      file.value = await dumps.get(key.value)
   }
   catch {
     error.value = 'importFailed'
+  }
+  finally {
+    loadingFile.value = false
   }
 })
 
@@ -73,15 +80,15 @@ function download() {
 }
 
 function transmit() {
-  if (!file.value)
-    return
+  const { figure } = props
+  const saved = file.value
   error.value = ''
-  void write(key.value, file.value.data, pickingProtocol.value ? protocol.value : undefined)
+  void write(key.value, () => saved ? new Uint8Array(saved.data) : generateDump(figure), pickingProtocol.value ? protocol.value : undefined)
 }
 </script>
 
 <template>
-  <div class="detail-actions">
+  <div v-if="supported" class="detail-actions">
     <input ref="input" type="file" accept=".bin,application/octet-stream" hidden @change="importFile">
     <div v-if="device" class="file-status">
       <span class="status-dot" aria-hidden="true" /> {{ t('connected', { name: device.name }) }}
@@ -102,6 +109,12 @@ function transmit() {
       <p v-if="state.status === 'unsupported'" class="action-error" role="alert">
         {{ t('unsupportedBluetooth') }}
       </p>
+      <p v-if="state.status === 'prepareFailed'" class="action-error" role="alert">
+        {{ t('generationFailed') }}
+      </p>
+      <p v-if="state.status === 'preparing'" role="status">
+        {{ t('preparingTag') }}
+      </p>
       <p v-if="state.status === 'writing'" role="status">
         {{ state.total ? t('progress', { done: state.progress, total: state.total }) : t('writing') }}
       </p>
@@ -118,18 +131,21 @@ function transmit() {
       <span class="i-lucide-file-check" aria-hidden="true" /> {{ file.filename }}
     </p>
     <div class="detail-buttons">
-      <button class="button" :class="{ primary: !file }" type="button" :disabled="state.busy || importing" @click="input?.click()">
+      <button class="button" type="button" :disabled="state.busy || importing || loadingFile" @click="input?.click()">
         <span class="i-lucide-upload" aria-hidden="true" /> {{ t('importFile') }}
       </button>
       <button v-if="file" class="button file-download" type="button" :aria-label="t('saveFile')" :title="t('saveFile')" @click="download">
         <span class="i-lucide-download" aria-hidden="true" />
       </button>
       <button
-        v-if="file" class="button primary" type="button"
-        :disabled="state.busy || importing || (pickingProtocol && !protocol)" @click="transmit"
+        class="button primary" type="button"
+        :disabled="state.busy || importing || loadingFile || (pickingProtocol && !protocol)" @click="transmit"
       >
         {{ pickingProtocol ? t('confirmProtocol') : t('write') }}
       </button>
     </div>
+  </div>
+  <div v-else class="detail-actions muted">
+    <p>{{ t('unsupportedTag') }}</p>
   </div>
 </template>

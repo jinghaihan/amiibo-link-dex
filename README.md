@@ -2,20 +2,21 @@
 
 A local-first amiibo catalog and companion for compatible Bluetooth keychains.
 
-Search by game or figure, check the rewards a figure can unlock, then write a matching local amiibo file to your keychain. Imported files stay in the browser.
+Search by game or figure, check the rewards a figure can unlock, then generate and write an amiibo to your keychain. You can also import an existing file.
 
 <p align="center">
   <img src="./assets/screenshot.png" alt="AmiiboLink Dex showing its dark catalog grid and full-width search">
 </p>
 
-[Search results](./assets/search.png) · [Game rewards and file import](./assets/detail.png)
+[Search results](./assets/search.png) · [Game rewards and keychain writing](./assets/detail.png)
 
 ## Features
 
 - Browse the catalog with consistent AmiiboAPI product photos.
 - Search figures and compatible games from one field, with keyboard navigation and removable game filters.
 - See game-specific effects, including sourced item names and scan conditions for selected Zelda figures.
-- Import matching 540- or 572-byte NTAG215 files, keep them in IndexedDB, and download a local copy.
+- Generate standard NTAG215 amiibo data on demand using Web Crypto.
+- Import matching 540- or 572-byte NTAG215 files as an alternative, keep them in IndexedDB, and download a local copy.
 - Send files over Web Bluetooth using the AmiiboLink V1 or V2 protocol, with progress based on device replies.
 - English and Simplified Chinese interface, with localized figure and game names where available.
 
@@ -32,6 +33,8 @@ pnpm build
 
 Connect a compatible device from Chrome or Edge on localhost or HTTPS. The first write to a device asks which protocol to use. The app remembers that choice after a successful transfer. The catalog and local imports work without a Bluetooth connection.
 
+For on-demand generation, serve your 160-byte `key_retail.bin` at the site root. During local development, put it in `public/`. Git ignores this file. Build and hosting tools serve any copy in `public/` to visitors. When the key is unavailable, a matching .bin can still be imported and written.
+
 Use `pnpm catalog` to rebuild the local catalog snapshot from its documented sources. Photos load from AmiiboAPI's image repository. Use `pnpm screenshots` with a local server on port 4175 to capture the UI in isolated Chromium. Set `DEX_BASE_URL` for another local port and `DEX_CHROMIUM` for a different installed headless Chromium executable.
 
 Write framing, failure handling, and V2 packet encoding are tested with synthetic data. Bluetooth compatibility with a physical keychain still needs verification.
@@ -40,6 +43,7 @@ Write framing, failure handling, and V2 packet encoding are tested with syntheti
 
 - [AmiiboAPI](https://github.com/8bitDream/AmiiboAPI) and [N3evin](https://github.com/N3evin/AmiiboAPI) for catalog metadata, game-effect records, and product image links.
 - [Pixl.js](https://github.com/solosky/pixl.js) for Simplified Chinese figure labels and the public AmiiboLink BLE protocol documentation.
+- [amiitool](https://github.com/socram8888/amiitool) and [amiitool-rs](https://github.com/TheDrawingCoder-Gamer/amiitool-rs) for the NFC layout, authentication, and blank tag template. See the [MIT notices](./third-party-licenses/amiitool.txt).
 - [Zelda Wiki](https://zeldawiki.wiki/wiki/Amiibo_in_Tears_of_the_Kingdom) and [amiibo life](https://amiibo.life/games) for checking game-specific effects.
 - [Icônes](https://icones.js.org/) and [Geist](https://vercel.com/geist) for interaction and design references.
 

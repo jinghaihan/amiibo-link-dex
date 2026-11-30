@@ -10,7 +10,7 @@ const state = reactive({
   figureKey: '',
   progress: 0,
   total: 0,
-  status: '' as '' | 'protocol' | 'writing' | 'written' | 'failed' | 'unsupported',
+  status: '' as '' | 'protocol' | 'preparing' | 'prepareFailed' | 'writing' | 'written' | 'failed' | 'unsupported',
 })
 
 function disconnect() {
@@ -18,7 +18,7 @@ function disconnect() {
   device.value = undefined
 }
 
-async function write(key: string, file: ArrayBuffer, protocol?: Protocol) {
+async function write(key: string, prepare: () => Uint8Array | Promise<Uint8Array>, protocol?: Protocol) {
   if (state.busy)
     return
   Object.assign(state, { figureKey: key, progress: 0, total: 0, status: '' })
@@ -28,18 +28,22 @@ async function write(key: string, file: ArrayBuffer, protocol?: Protocol) {
   }
   state.busy = true
   try {
-    device.value ??= await connectKeychain(() => {
+    const connected = device.value ??= await connectKeychain(() => {
       device.value = undefined
     })
-    const preferenceKey = `dex.protocol:${device.value.id}`
+    const preferenceKey = `dex.protocol:${connected.id}`
     const saved = localStorage.getItem(preferenceKey)
     const selected = protocol ?? (saved === 'v1' || saved === 'v2' ? saved : undefined)
     if (!selected) {
       state.status = 'protocol'
       return
     }
+    state.status = 'preparing'
+    const payload = await prepare()
     state.status = 'writing'
-    await writeTag(new Uint8Array(file), device.value.send(selected), (done, total) => {
+    if (device.value !== connected)
+      throw new Error('Keychain disconnected')
+    await writeTag(payload, connected.send(selected), (done, total) => {
       state.progress = done
       state.total = total
     })
@@ -47,7 +51,10 @@ async function write(key: string, file: ArrayBuffer, protocol?: Protocol) {
     state.status = 'written'
   }
   catch (error) {
-    state.status = error instanceof DOMException && error.name === 'NotFoundError' ? '' : 'failed'
+    if (state.status === 'preparing')
+      state.status = 'prepareFailed'
+    else
+      state.status = error instanceof DOMException && error.name === 'NotFoundError' ? '' : 'failed'
   }
   finally {
     state.busy = false

@@ -64,7 +64,7 @@ try {
   await featured.click()
   const detail = page.locator('[data-detail]')
   await detail.getByText('阴影之镜的布料', { exact: true }).waitFor()
-  await verifyPrimaryAction(detail, '导入 .bin')
+  await verifyPrimaryAction(detail, '写入钥匙扣')
   await capture('detail.png')
 
   const raw = Buffer.alloc(540)
@@ -82,7 +82,7 @@ try {
   await mobile.locator('[data-figure="0100000000040002"]').click({ timeout: 12_000 })
   const mobileDetail = mobile.locator('[data-detail]')
   await mobileDetail.getByText('阴影之镜的布料', { exact: true }).waitFor({ timeout: 12_000 })
-  await verifyPrimaryAction(mobileDetail, '导入 .bin')
+  await verifyPrimaryAction(mobileDetail, '写入钥匙扣')
   if (await mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
     throw new Error('Horizontal overflow on mobile')
   if (!(await cards.count()) || errors.length)
