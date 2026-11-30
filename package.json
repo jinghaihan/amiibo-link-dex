@@ -1,10 +1,10 @@
 {
   "name": "amiibo-link-dex",
+  "type": "module",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
-  "description": "Browse amiibo rewards by game and write files to Bluetooth keychains.",
   "packageManager": "pnpm@11.25.0",
+  "description": "Browse amiibo rewards by game and write files to Bluetooth keychains.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -24,7 +24,6 @@
     "vue-i18n": "catalog:frontend"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "catalog:frontend",
     "@octohash/eslint-config": "catalog:dev",
     "@octohash/vite-config": "catalog:dev",
     "@types/node": "catalog:dev",
@@ -32,9 +31,10 @@
     "eslint": "catalog:dev",
     "playwright-core": "catalog:dev",
     "typescript": "catalog:dev",
-    "unocss": "catalog:frontend",
     "vite": "catalog:dev",
     "vitest": "catalog:dev",
-    "vue-tsc": "catalog:dev"
+    "vue-tsc": "catalog:dev",
+    "@iconify-json/lucide": "catalog:frontend",
+    "unocss": "catalog:frontend"
   }
 }
