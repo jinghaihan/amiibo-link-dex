@@ -1,0 +1,80 @@
+{
+  "Hey! Pikmin": {
+    "url": "https://www.nintendo.com/en-gb/Games/Nintendo-3DS-games/Hey-PIKMIN-1136169.html",
+    "entries": {
+      "01c1000002440502": ["200 Sparklium Seeds"],
+      "018c000002430502": ["200 Sparklium Seeds"],
+      "0017000002680102": ["200 Sparklium Seeds"],
+      "01960000024e0502": ["200 Sparklium Seeds"],
+      "0004000002620102": ["200 Sparklium Seeds"],
+      "018b000002460502": ["200 Sparklium Seeds"],
+      "0188000002410502": ["200 Sparklium Seeds"],
+      "08000100003e0402": ["200 Sparklium Seeds"],
+      "01810000024b0502": ["200 Sparklium Seeds"],
+      "08000200003f0402": ["200 Sparklium Seeds"],
+      "0001000000350102": ["200 Sparklium Seeds"],
+      "01940000024a0502": ["200 Sparklium Seeds"],
+      "018e000002490502": ["200 Sparklium Seeds"],
+      "01840000024d0502": ["200 Sparklium Seeds"],
+      "0003000000370102": ["200 Sparklium Seeds"],
+      "08010000025d0402": ["200 Sparklium Seeds"],
+      "08020000025e0402": ["200 Sparklium Seeds"],
+      "0800030000400402": ["200 Sparklium Seeds"],
+      "0192000002470502": ["200 Sparklium Seeds"],
+      "018a000002450502": ["200 Sparklium Seeds"],
+      "0000000000340102": ["200 Sparklium Seeds"],
+      "0800030002610402": ["200 Sparklium Seeds"],
+      "0183000002420502": ["200 Sparklium Seeds"],
+      "06400100001e0002": ["Up to 4 backup Pikmin", "200 Sparklium Seeds"],
+      "0007000002630102": ["200 Sparklium Seeds"],
+      "0013000002660102": ["200 Sparklium Seeds"],
+      "0800020002600402": ["200 Sparklium Seeds"],
+      "0002000000360102": ["200 Sparklium Seeds"],
+      "0014000002670102": ["200 Sparklium Seeds"],
+      "00000000003c0102": ["200 Sparklium Seeds"],
+      "08000100025f0402": ["200 Sparklium Seeds"],
+      "0182000002400502": ["200 Sparklium Seeds"],
+      "06420000035f1102": ["Up to 20 backup Pikmin", "200 Sparklium Seeds"],
+      "01810100023f0502": ["200 Sparklium Seeds"],
+      "0193000002480502": ["200 Sparklium Seeds"],
+      "0009000002650102": ["200 Sparklium Seeds"],
+      "0005000000390102": ["200 Sparklium Seeds"],
+      "00000000003d0102": ["200 Sparklium Seeds"],
+      "0008000002640102": ["200 Sparklium Seeds"],
+      "018d0000024c0502": ["200 Sparklium Seeds"],
+      "000a000000380102": ["200 Sparklium Seeds"]
+    },
+    "rewards": {
+      "200 Sparklium Seeds": {
+        "name": "200 Sparklium Seeds",
+        "note": "pikminStatue",
+        "names": {
+          "zh-Hans": "200 份闪亮能量",
+          "zh-Hant": "200 份閃亮能量",
+          "ja": "キラキラエネルギー200",
+          "ko": "반짝 에너지 200"
+        }
+      },
+      "Up to 4 backup Pikmin": {
+        "name": "Up to 4 backup Pikmin",
+        "note": "pikminCall",
+        "names": {
+          "zh-Hans": "最多 4 只皮克敏援军",
+          "zh-Hant": "最多 4 隻皮克敏援軍",
+          "ja": "最大4匹のピクミンを呼び出す",
+          "ko": "최대 4마리 피크민 지원"
+        }
+      },
+      "Up to 20 backup Pikmin": {
+        "name": "Up to 20 backup Pikmin",
+        "note": "pikminLevel",
+        "names": {
+          "zh-Hans": "最多 20 只皮克敏援军",
+          "zh-Hant": "最多 20 隻皮克敏援軍",
+          "ja": "最大20匹のピクミンを呼び出す",
+          "ko": "최대 20마리 피크민 지원"
+        }
+      }
+    }
+  }
+}
