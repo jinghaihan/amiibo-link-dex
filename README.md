@@ -1,44 +1,20 @@
 # amiibo-link-dex
 
-A local-first amiibo catalog and companion for compatible Bluetooth keychains.
+A local-first amiibo catalog and companion for Bluetooth keychains.
 
-Search by game or figure, check the rewards a figure can unlock, then generate and write an amiibo to your keychain. You can also import an existing file.
+Search by game or amiibo, see what each figure unlocks, and write amiibo data to a compatible keychain. You can also import an existing `.bin` file.
 
-<p align="center">
-  <img src="./assets/screenshot.png" alt="AmiiboLink Dex showing its dark catalog grid and full-width search">
+<p align='center'>
+<img src='./assets/detail.png' alt="English interface showing the Tears of the Kingdom catalog filter, Link’s rewards, and the keychain write action" />
 </p>
-
-[Search results](./assets/search.png) · [Game rewards and keychain writing](./assets/detail.png)
 
 ## Features
 
-- Browse the catalog with consistent AmiiboAPI product photos.
-- Search figures and compatible games from one field, with keyboard navigation and removable game filters.
-- See game-specific effects, including sourced item names and scan conditions for selected Zelda figures.
-- Generate standard NTAG215 amiibo data on demand using Web Crypto.
-- Import 540- or 572-byte NTAG215 files and 2,048-byte NTAG I2C Plus files. The catalog-wide import also accepts amiibo missing from the catalog.
-- Write NTAG215 data over Web Bluetooth using AmiiboLink V1 or V2. Send 2K files using Pixl.js File Transfer mode on compatible firmware.
-- English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interface. The app detects the browser’s preferred language and remembers manual selection.
-- Catalog names are resolved when generating the data. Official translations take priority over community translations, with the original AmiiboAPI name used when a translation is unavailable.
-
-## Development
-
-```sh
-pnpm install
-pnpm dev
-pnpm test
-pnpm typecheck
-pnpm lint
-pnpm build
-```
-
-Connect a compatible device from Chrome or Edge on localhost or HTTPS. The app detects the AmiiboLink protocol automatically before writing or managing a device. Use Device management to connect saved keychains and change their operating mode. For 2K files, open File Transfer mode on a compatible Pixl.js device, then select the uploaded file in its Amiibo Emulator.
-
-For on-demand generation, serve your 160-byte `key_retail.bin` at the site root. During local development, put it in `public/`. Git ignores this file. Build and hosting tools serve any copy in `public/` to visitors. When the key is unavailable, use the catalog-wide import to write an existing .bin file.
-
-Use `pnpm catalog` to rebuild the local catalog snapshot from its documented sources. Photos load from AmiiboAPI's image repository. Use `pnpm screenshots` with a local server on port 4175 to capture the UI in isolated Chromium. Set `DEX_BASE_URL` for another local port and `DEX_CHROMIUM` for a different installed headless Chromium executable.
-
-Write framing, failure handling, and V2 packet encoding are tested with synthetic data. Bluetooth compatibility with a physical keychain still needs verification.
+- Search figures and compatible games from one field and see rewards and scan conditions by game.
+- Generate standard NTAG215 data when an amiibo key is configured. Import local `.bin` files for amiibo outside the catalog.
+- Write NTAG215 data to compatible AmiiboLink keychains. Send 2,048-byte files using Pixl.js File Transfer on compatible firmware.
+- Reconnect to saved keychains, change their operating modes, and restore factory settings on supported devices.
+- Use the interface in English, Simplified Chinese, Traditional Chinese, Japanese, or Korean, with official localized names where available.
 
 ## Credits
 
@@ -49,4 +25,8 @@ Write framing, failure handling, and V2 packet encoding are tested with syntheti
 - [Zelda Wiki](https://zeldawiki.wiki/wiki/Amiibo_in_Tears_of_the_Kingdom) and [amiibo life](https://amiibo.life/games) for checking game-specific effects.
 - [Icônes](https://icones.js.org/) and [Geist](https://vercel.com/geist) for interaction and design references.
 
-Data provenance is recorded in [sources.json](./public/catalogs/sources.json) and [NOTICE](./public/catalogs/NOTICE.txt). Product imagery and game content belong to their respective rights holders. The repository contains no amiibo dump files.
+Product imagery and game content belong to their respective rights holders. Catalog sources and third-party terms are documented in [sources.json](./public/catalogs/sources.json) and [NOTICE](./public/catalogs/NOTICE.txt).
+
+## License
+
+Project code is licensed under the [MIT](./LICENSE.md) License © [jinghaihan](https://github.com/jinghaihan).

@@ -19,7 +19,7 @@ await mkdir(destination, { recursive: true })
 
 const browser = await chromium.launch({ executablePath, headless: true, timeout: 10_000 })
 try {
-  const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1512, height: 982 }, deviceScaleFactor: 1 })
+  const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1512, height: 982 }, deviceScaleFactor: 1 })
   const page = await context.newPage()
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
@@ -31,6 +31,7 @@ try {
   await featured.waitFor()
 
   async function verifySearchLayout(target) {
+    await target.locator('.search-field').waitFor()
     await target.evaluate(async () => {
       await document.fonts.ready
       if (document.documentElement.scrollWidth > window.innerWidth)
@@ -47,7 +48,7 @@ try {
     })
   }
 
-  async function capture(name) {
+  async function captureDetails() {
     await verifySearchLayout(page)
     await page.waitForFunction(() => {
       const images = [...document.querySelectorAll('[data-catalog] img, [data-detail] img')]
@@ -60,8 +61,8 @@ try {
       await Promise.all(images.map(image => image.decode()))
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
     })
-    await page.screenshot({ path: new URL(name, destination).pathname, timeout: 12_000, animations: 'disabled' })
-    console.log(name)
+    await page.screenshot({ path: new URL('detail.png', destination).pathname, timeout: 12_000, animations: 'disabled' })
+    console.log('detail.png')
   }
 
   async function verifyPrimaryAction(panel, label) {
@@ -91,27 +92,25 @@ try {
     })
   }
 
-  await capture('screenshot.png')
-  await search.fill('王国之泪')
-  await page.getByRole('option', { name: /王国之泪 Switch/ }).first().waitFor()
-  await capture('search.png')
+  await search.fill('Tears of the Kingdom')
+  await page.getByRole('option', { name: /Tears of the Kingdom.*Switch/ }).first().waitFor()
   await search.press('Enter')
   await featured.click()
   const detail = page.locator('[data-detail]')
-  await detail.getByText('阴影之镜的布料', { exact: true }).waitFor()
-  await verifyPrimaryAction(detail, '写入钥匙扣')
+  await detail.getByText('Mirror of Twilight Fabric', { exact: true }).waitFor()
+  await verifyPrimaryAction(detail, 'Write to keychain')
   await verifyDrawerScroll(detail)
-  await capture('detail.png')
+  await captureDetails()
 
-  if (await detail.getByRole('button', { name: '导入并写入钥匙扣' }).count())
+  if (await detail.getByRole('button', { name: 'Import and write to keychain' }).count())
     throw new Error('A generatable figure should only offer direct writing')
-  await detail.getByRole('button', { name: '关闭详情' }).click()
-  await page.getByRole('button', { name: '清除游戏筛选' }).click()
+  await detail.getByRole('button', { name: 'Close details' }).click()
+  await page.getByRole('button', { name: 'Clear game filter' }).click()
   await search.fill('Warp Star')
   await search.press('Escape')
   const kirbyId = '1f00000004c41e03'
   await page.locator(`[data-figure="${kirbyId}"]`).click()
-  await verifyPrimaryAction(detail, '导入并写入钥匙扣')
+  await verifyPrimaryAction(detail, 'Import and write to keychain')
   const marks = [
     detail.getByRole('img', { name: 'Nintendo Switch', exact: true }).first(),
     detail.getByRole('img', { name: 'Nintendo Switch 2', exact: true }).first(),
@@ -123,10 +122,9 @@ try {
   if (heights[0] !== heights[1] || !heights[0])
     throw new Error('Nintendo Switch and Switch 2 marks must have the same visible height')
   await search.fill('')
-  await capture('detail-2k.png')
 
   const footer = page.locator('.footer-tools')
-  await footer.getByRole('button', { name: '导入并写入钥匙扣', exact: true }).waitFor()
+  await footer.getByRole('button', { name: 'Import and write to keychain', exact: true }).waitFor()
   await footer.evaluate((element) => {
     if (element.querySelector('.locale-button').getBoundingClientRect().right >= element.querySelector('.global-write').getBoundingClientRect().left)
       throw new Error('The global import button must be to the right of the language selector')
@@ -134,16 +132,16 @@ try {
   const raw = Buffer.alloc(2048)
   Buffer.from('1f03010004c91e03', 'hex').copy(raw, 0x54)
   await detail.locator('input[type=file]').setInputFiles({ name: 'mismatch.bin', mimeType: 'application/octet-stream', buffer: raw })
-  await detail.getByRole('alert').filter({ hasText: '这个文件与当前选择的 amiibo 不匹配。' }).waitFor()
+  await detail.getByRole('alert').filter({ hasText: 'This file does not match the selected amiibo.' }).waitFor()
 
-  const mobile = await browser.newPage({ locale: 'zh-CN', viewport: { width: 390, height: 844 } })
+  const mobile = await browser.newPage({ locale: 'en-US', viewport: { width: 390, height: 844 } })
   mobile.on('pageerror', error => errors.push(error.message))
   await mobile.goto(base, { timeout: 20_000, waitUntil: 'domcontentloaded' })
   await verifySearchLayout(mobile)
   await mobile.locator('[data-figure="0100000000040002"]').click({ timeout: 12_000 })
   const mobileDetail = mobile.locator('[data-detail]')
-  await mobileDetail.getByText('阴影之镜的布料', { exact: true }).waitFor({ timeout: 12_000 })
-  await verifyPrimaryAction(mobileDetail, '写入钥匙扣')
+  await mobileDetail.getByText('Mirror of Twilight Fabric', { exact: true }).waitFor({ timeout: 12_000 })
+  await verifyPrimaryAction(mobileDetail, 'Write to keychain')
   await verifyDrawerScroll(mobileDetail)
   if (!(await cards.count()) || errors.length)
     throw new Error(`Browser verification failed: ${errors.join('; ')}`)
