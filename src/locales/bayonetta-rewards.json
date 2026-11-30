@@ -1,0 +1,91 @@
+{
+  "Bayonetta 2": {
+    "url": "https://amiibo.life/games/switch/bayonetta-2",
+    "entries": {
+      "00020003039dff02": ["Mushroom Kingdom Princess"],
+      "0017000002680102": ["Chain Chomp"],
+      "0100000000040002": ["Hero of Hyrule"],
+      "0100000003530902": ["Hero of Hyrule"],
+      "01000000034f0902": ["Hero of Hyrule"],
+      "0100000003540902": ["Hero of Hyrule"],
+      "0100010003500902": ["Hero of Hyrule"],
+      "01000000037c0002": ["Hero of Hyrule"],
+      "05c0000000060002": ["Galactic Bounty Hunter"],
+      "05c00000043b1302": ["Galactic Bounty Hunter"],
+      "05c00000043a1302": ["Galactic Bounty Hunter"],
+      "0005ff00023a0702": ["Chain Chomp"],
+      "00130000037a0002": ["Sarasaland Princess"],
+      "0005000003730102": ["Chain Chomp"],
+      "0002000003720102": ["Mushroom Kingdom Princess"],
+      "01000000034d0902": ["Hero of Hyrule"],
+      "0580000000050002": ["Star Mercenary"],
+      "01000000034b0902": ["Hero of Hyrule"],
+      "01000000034c0902": ["Hero of Hyrule"],
+      "0100000003990902": ["Hero of Hyrule"],
+      "05810000001c0002": ["Star Mercenary"],
+      "0005000000140002": ["Chain Chomp"],
+      "05c0000004121302": ["Galactic Bounty Hunter"],
+      "0002010003a70102": ["Mushroom Kingdom Princess"],
+      "0006000000150002": ["Chain Chomp"],
+      "0013000002660102": ["Sarasaland Princess"],
+      "0100000004180902": ["Hero of Hyrule"],
+      "0100010000160002": ["Hero of Hyrule"],
+      "00130003039eff02": ["Sarasaland Princess"],
+      "01000000034e0902": ["Hero of Hyrule"],
+      "0002000000360102": ["Mushroom Kingdom Princess"],
+      "0002000000010002": ["Mushroom Kingdom Princess"],
+      "0002000404411c02": ["Mushroom Kingdom Princess"],
+      "0023000003680102": ["Chain Chomp"],
+      "0015000003670102": ["Chain Chomp"],
+      "3240010003640002": ["Super Mirror", "Super Mirror 64"],
+      "05c00100001d0002": ["Galactic Bounty Hunter"],
+      "0005000000390102": ["Chain Chomp"],
+      "32400000025b0002": ["Super Mirror 2"],
+      "05c0000003651302": ["Galactic Bounty Hunter"]
+    },
+    "rewards": {
+      "Mushroom Kingdom Princess": {
+        "name": "Mushroom Kingdom Princess",
+        "note": "bayoCostume"
+      },
+      "Chain Chomp": {
+        "name": "Chain Chomp",
+        "note": "bayoWeapon",
+        "names": {
+          "zh-Hans": "汪汪",
+          "zh-Hant": "汪汪",
+          "ja": "ワンワン",
+          "ko": "멍멍이"
+        }
+      },
+      "Hero of Hyrule": {
+        "name": "Hero of Hyrule",
+        "note": "bayoCostume"
+      },
+      "Galactic Bounty Hunter": {
+        "name": "Galactic Bounty Hunter",
+        "note": "bayoCostume"
+      },
+      "Sarasaland Princess": {
+        "name": "Sarasaland Princess",
+        "note": "bayoCostume"
+      },
+      "Star Mercenary": {
+        "name": "Star Mercenary",
+        "note": "bayoCostume"
+      },
+      "Super Mirror": {
+        "name": "Super Mirror",
+        "note": "bayoOldCostumes"
+      },
+      "Super Mirror 64": {
+        "name": "Super Mirror 64",
+        "note": "bayoLongHair"
+      },
+      "Super Mirror 2": {
+        "name": "Super Mirror 2",
+        "note": "bayoShortHair"
+      }
+    }
+  }
+}

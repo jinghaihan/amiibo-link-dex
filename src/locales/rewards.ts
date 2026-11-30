@@ -1,17 +1,18 @@
 import type { Locale } from './languages'
+import bayonettaData from './bayonetta-rewards.json'
+import donkeyKongData from './donkey-kong-rewards.json'
 import fireEmblemData from './fire-emblem-rewards.json'
 import kirbyData from './kirby-rewards.json'
 import marioExtrasData from './mario-extras-rewards.json'
 import marioKartData from './mario-kart-rewards.json'
 import metroidData from './metroid-rewards.json'
 import monsterHunterData from './monster-hunter-rewards.json'
+import pikminData from './pikmin-rewards.json'
 import splatoonData from './splatoon-rewards.json'
+import streetFighterData from './street-fighter-rewards.json'
 import xenobladeData from './xenoblade-rewards.json'
 import yoshiData from './yoshi-rewards.json'
 import zeldaExtrasData from './zelda-extras-rewards.json'
-import donkeyKongData from './donkey-kong-rewards.json'
-import pikminData from './pikmin-rewards.json'
-import streetFighterData from './street-fighter-rewards.json'
 import rewardData from './zelda-rewards.json'
 
 type LocalizedNames = Partial<Record<Locale, string>>
@@ -46,6 +47,7 @@ const curatedGames: Record<string, {
   ...donkeyKongData,
   ...pikminData,
   ...streetFighterData,
+  ...bayonettaData,
   ...zeldaExtrasData,
 }
 
