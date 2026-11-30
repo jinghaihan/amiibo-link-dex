@@ -2,7 +2,9 @@ interface Reward { en: string, zh: string, enNote?: string, zhNote?: string }
 interface RewardPage { url: string, items: Reward[] }
 
 const epona: Reward = {
-  en: 'Epona', zh: '伊波娜', enNote: 'First eligible scan in an area that allows horses',
+  en: 'Epona',
+  zh: '伊波娜',
+  enNote: 'First eligible scan in an area that allows horses',
   zhNote: '在允许骑马的地面首次有效扫描',
 }
 const twilight: Reward = { en: 'Twilight Set', zh: '黄昏之勇者套装', enNote: 'Rare chest drop', zhNote: '稀有宝箱掉落' }

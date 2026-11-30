@@ -12,6 +12,7 @@ export interface Figure {
   type: string
   zh?: string
   image: string
+  displayLabels?: Partial<Record<Locale, string>>
   games?: [number, [number, boolean][]][]
 }
 
@@ -32,6 +33,9 @@ export function gameName(game: Game, locale: Locale) {
 }
 
 export function figureName(figure: Figure, locale: Locale) {
+  const label = figure.displayLabels?.[locale]
+  if (label)
+    return label
   const name = figureNames[figure.id]
   return locale === 'zh-Hans' ? (name?.[1] ?? figure.zh ?? figure.name) : (name?.[0] ?? figure.name)
 }
@@ -93,16 +97,71 @@ export function gameSuggestions(catalog: Catalog, query: string, locale: Locale)
 }
 
 const featured = [
-  '0100000000040002', '0100000004180902', '0101000004190902', '01020100041a0902',
-  '0100000003530902', '0100000003540902', '01000000034d0902', '01000000034b0902',
+  '0100000000040002',
+  '0100000004180902',
+  '0101000004190902',
+  '01020100041a0902',
+  '0100000003530902',
+  '0100000003540902',
+  '01000000034d0902',
+  '0140000003550902',
+  '01410000035c0902',
+  '3200000000300002',
+  '1f00000002540c02',
+  '1919000000090002',
+  '05c0000000060002',
+  '01810000037d0002',
+  '0000000000340102',
+  '0005000000390102',
+  '0008000002640102',
+  '08000100003e0402',
+  '3f000000042e0002',
+  '35c0000002500a02',
+  '0003000000370102',
 ]
+
+export function disambiguateNames(figures: Figure[]) {
+  const localSeries: Record<string, string> = {
+    'Super Smash Bros.': '大乱斗',
+    'Legend Of Zelda': '塞尔达传说',
+    'Super Mario Bros.': '超级马力欧',
+  }
+  for (const locale of ['en', 'zh-Hans'] as const) {
+    const labels = new Map<string, Figure[]>()
+    for (const figure of figures) {
+      const name = figureName(figure, locale)
+      const variants = labels.get(name) ?? []
+      if (!variants.length)
+        labels.set(name, variants)
+      variants.push(figure)
+    }
+
+    for (const [name, variants] of labels) {
+      if (variants.length < 2)
+        continue
+      const counts = new Map<string, number>()
+      for (const figure of variants)
+        counts.set(figure.series, (counts.get(figure.series) ?? 0) + 1)
+      for (const figure of variants) {
+        const series = locale === 'zh-Hans' ? (localSeries[figure.series] ?? figure.series) : figure.series
+        const code = counts.get(figure.series) === 1 ? '' : ` · ${figure.variant ?? figure.id.slice(8)}`
+        const label = locale === 'zh-Hans' ? `${name}（${series}${code}）` : `${name} (${series}${code})`
+        figure.displayLabels = { ...figure.displayLabels, [locale]: label }
+      }
+    }
+  }
+}
 
 export async function loadCatalog(): Promise<Catalog> {
   const response = await fetch(`${import.meta.env.BASE_URL}catalogs/catalog.json`)
   if (!response.ok)
     throw new Error('Catalog unavailable')
   const result: Catalog = await response.json()
+  disambiguateNames(result.figures)
   const order = new Map(featured.map((id, index) => [id, index]))
-  result.figures.sort((left, right) => (order.get(left.id) ?? featured.length) - (order.get(right.id) ?? featured.length))
+  result.figures.sort((left, right) =>
+    (order.get(left.id) ?? featured.length) - (order.get(right.id) ?? featured.length)
+    || Number(right.type === 'Figure') - Number(left.type === 'Figure'),
+  )
   return result
 }

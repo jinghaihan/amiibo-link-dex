@@ -18,7 +18,7 @@ const records = computed(() => {
     const base = gameBase(game)
     const verified = rewards[props.figure.id]?.[base]
     const effects = ids.map(([description, write]) => ({ text: props.catalog.descriptions[description], write }))
-    const informative = effects.filter(effect => effect.text && !/^(Receive materials|Unlock an amiibo-exclusive character-specific paraglider fabric)/i.test(effect.text))
+    const informative = effects.filter(effect => effect.text && !/^(?:Receive materials|Unlock an amiibo-exclusive character-specific paraglider fabric)/i.test(effect.text))
     return { index, game, base, verified, informative }
   })
   games.sort((left, right) =>
@@ -41,15 +41,19 @@ const records = computed(() => {
     <div class="detail-header">
       <div class="detail-heading">
         <img :src="figure.image" alt="" decoding="async" class="detail-image" referrerpolicy="no-referrer">
-        <h1 id="detail-title">{{ figureName(figure, language) }}</h1>
+        <h1 id="detail-title">
+          {{ figureName(figure, language) }}
+        </h1>
       </div>
       <button type="button" class="icon-button detail-close" :aria-label="t('close')" @click="$emit('close')">
         <span class="i-lucide-x" aria-hidden="true" />
       </button>
     </div>
     <div class="detail-main">
-      <p v-if="!records.length" class="muted">{{ t('noEffects') }}</p>
-      <details v-for="(record, index) in records" :key="record.index" class="game-detail" :open="index < 3 ? true : undefined">
+      <p v-if="!records.length" class="muted">
+        {{ t('noEffects') }}
+      </p>
+      <details v-for="(record, index) in records" :key="record.index" class="game-detail" :open="record.verified || index === 0 ? true : undefined">
         <summary>
           <span>{{ gameName(record.game, language) }}</span>
           <span class="game-platform">{{ record.game.platform }}</span>
@@ -66,7 +70,9 @@ const records = computed(() => {
             {{ effect.text }} <span v-if="effect.write" class="reward-note">{{ t('writesToTag') }}</span>
           </li>
         </ul>
-        <p v-else class="muted reward-note">{{ t('undocumented') }}</p>
+        <p v-else class="muted reward-note">
+          {{ t('undocumented') }}
+        </p>
         <a v-if="record.verified" class="source-link" :href="record.verified.url" target="_blank" rel="noopener noreferrer">{{ t('source') }} <span class="i-lucide-arrow-up-right" aria-hidden="true" /></a>
       </details>
     </div>

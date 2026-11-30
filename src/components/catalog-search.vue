@@ -11,7 +11,9 @@ const focused = ref(false)
 const active = ref(0)
 const expanded = computed(() => focused.value && props.options.length > 0 && query.value.trim().length > 0)
 const input = ref<HTMLInputElement>()
-watch(query, () => { active.value = 0 })
+watch(query, () => {
+  active.value = 0
+})
 
 function select(option: Suggestion) {
   focused.value = false

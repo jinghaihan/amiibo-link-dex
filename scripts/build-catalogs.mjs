@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const sources = {
@@ -71,10 +72,12 @@ const figures = amiibo.map((entry) => {
 if (!figures.length || !games.size || figures.some(figure => !figure.image))
   throw new Error('The upstream catalog is incomplete.')
 await mkdir(folder, { recursive: true })
-await writeFile(new URL('catalog.json', folder), JSON.stringify({
-  figures, games: Array.from(games.values(), ({ index, ...game }) => game), descriptions: Array.from(descriptions.keys()),
-}))
-await writeFile(new URL('sources.json', folder), JSON.stringify(Object.fromEntries(
+await writeFile(new URL('catalog.json', folder), `${JSON.stringify({
+  figures,
+  games: Array.from(games.values(), ({ index, ...game }) => game),
+  descriptions: Array.from(descriptions.keys()),
+})}\n`)
+await writeFile(new URL('sources.json', folder), `${JSON.stringify(Object.fromEntries(
   Object.entries(sources).map(([name, url]) => [name, { url, sha256: createHash('sha256').update(inputs[name]).digest('hex') }]),
-), null, 2) + '\n')
+), null, 2)}\n`)
 console.log(`${figures.length} figures, ${games.size} games: ${fileURLToPath(folder)}`)
