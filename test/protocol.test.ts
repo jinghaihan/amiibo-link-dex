@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { writePixlDump } from '../src/bluetooth/pixl-transfer'
-import { acknowledgment, encodePacket, writeTag } from '../src/bluetooth/protocol'
+import { acknowledgment, decodePacket, encodePacket, identifyAmiiboLink, reportedMode, resetKeychain, setDeviceMode, writeTag } from '../src/bluetooth/protocol'
 import { dumpIdentity, matchesFigure, tagBytes } from '../src/domain/dump'
 
 describe('amiiboLink write', () => {
@@ -93,5 +93,68 @@ describe('pixl.js 2K file transfer', () => {
       return Uint8Array.of(command, 0, 0, 0, 0xA1)
     }, () => {})).rejects.toThrow('write failed')
     expect(commands).toEqual([0x12, 0x15, 0x13])
+  })
+})
+
+describe('keychain device modes', () => {
+  it('reads the mode from the version reply, including a padded V2 frame', () => {
+    const reply = Uint8Array.of(0xA2, 0xB2, 3, 0x31, 0x2E, 0x30, 1, 3)
+    expect(reportedMode(reply)).toBe('readWrite')
+    expect(reportedMode(reply.subarray(0, -1))).toBeUndefined()
+    const padded = new Uint8Array(36)
+    padded.set(encodePacket(reply, 'v2'))
+    expect(reportedMode(decodePacket(padded, 'v2')!)).toBe('readWrite')
+  })
+
+  it('identifies the encrypted protocol from a reply to the plain version query', async () => {
+    const reply = Uint8Array.of(0xA2, 0xB2, 1, 49, 1, 4)
+    const encrypted = encodePacket(reply, 'v2')
+    const result = await identifyAmiiboLink(async (packet, matches) => {
+      expect(packet).toEqual(Uint8Array.of(0xA2, 0xB2))
+      expect(matches(encrypted)).toBe(true)
+      return encrypted
+    })
+    expect(result).toEqual({ protocol: 'v2', mode: 'infiniteAuto' })
+  })
+
+  it('falls back to the handshake when older firmware cannot report a mode', async () => {
+    const reply = Uint8Array.of(0xB0, 0xA0)
+    const result = await identifyAmiiboLink(async (packet, matches) => {
+      if (packet.length !== 2 || packet[0] !== 0xA0)
+        throw new Error('No reply')
+      expect(matches(reply)).toBe(true)
+      return reply
+    })
+    expect(result).toEqual({ protocol: 'v1', mode: undefined })
+  })
+
+  it('rejects an unidentified device without sending a mode change or tag payload', async () => {
+    const packets: Uint8Array[] = []
+    await expect(identifyAmiiboLink(async (packet) => {
+      packets.push(packet)
+      throw new Error('No reply')
+    })).rejects.toThrow('did not answer')
+    expect(packets).toHaveLength(4)
+    expect(packets.filter(packet => packet.length === 2)).toEqual([
+      Uint8Array.of(0xA2, 0xB2),
+      Uint8Array.of(0xA0, 0xB0),
+    ])
+  })
+
+  it('uses the mode-change command and waits for its acknowledgment', async () => {
+    const frames: unknown[] = []
+    await setDeviceMode('infiniteAuto', async (command, reply) => {
+      frames.push([...command], reply)
+    })
+    expect(frames).toEqual([[0xA1, 0xB1, 4], 0xB1A1])
+  })
+
+  it('sends a single factory-reset command and propagates a missing acknowledgment', async () => {
+    const frames: unknown[] = []
+    await expect(resetKeychain(async (command, reply) => {
+      frames.push([[...command], reply])
+      throw new Error('timeout')
+    })).rejects.toThrow('timeout')
+    expect(frames).toEqual([[[0xA3, 0xB3], 0xA3B3]])
   })
 })

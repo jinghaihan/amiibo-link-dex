@@ -2,9 +2,12 @@ import { ecb } from '@noble/ciphers/aes.js'
 import { tagBytes } from '../domain/dump'
 
 export type Protocol = 'v1' | 'v2'
+export type DeviceMode = 'infiniteManual' | 'sequential' | 'readWrite' | 'infiniteAuto'
 export type Exchange = (frame: Uint8Array<ArrayBuffer>, acknowledgment: number) => Promise<void>
+type ProbeExchange = (frame: Uint8Array<ArrayBuffer>, matches: (reply: Uint8Array) => boolean) => Promise<Uint8Array>
 const prefix = new Uint8Array([0x4B, 0x47, 0x46, 0x5F, 0x41, 0x4D, 0x49, 0x4C, 7, 231, 4, 6, 10, 42])
 const frame = (...values: number[]) => Uint8Array.from(values)
+const modes = [undefined, 'infiniteManual', 'sequential', 'readWrite', 'infiniteAuto'] as const
 
 function cipher(first: number, second: number) {
   const key = new Uint8Array(16)
@@ -26,16 +29,60 @@ export function encodePacket(data: Uint8Array, protocol: Protocol): Uint8Array<A
   return packet
 }
 
-export function acknowledgment(packet: Uint8Array, protocol: Protocol): number | undefined {
+export function decodePacket(packet: Uint8Array, protocol: Protocol): Uint8Array | undefined {
   if (protocol === 'v1')
-    return packet.length >= 2 ? (packet[0]! << 8) | packet[1]! : undefined
+    return packet.length >= 2 ? packet : undefined
   if (packet.length < 20)
     return undefined
   const [first, second, length, clearLength] = packet
-  if (length! % 16 || length! + 4 !== packet.length || clearLength! < 2 || clearLength! > length!)
+  const end = 4 + length!
+  // Some Pixl.js firmware sends the full 32-byte data field with zero padding.
+  const fixedLength = packet.length === 36 && packet.subarray(end).every(byte => byte === 0)
+  if (length! % 16 || end > packet.length || (end !== packet.length && !fixedLength) || clearLength! < 2 || clearLength! > length!)
     return undefined
-  const decoded = cipher(first!, second!).decrypt(packet.subarray(4))
-  return (decoded[0]! << 8) | decoded[1]!
+  return cipher(first!, second!).decrypt(packet.subarray(4, end)).subarray(0, clearLength)
+}
+
+export function acknowledgment(packet: Uint8Array, protocol: Protocol): number | undefined {
+  const decoded = decodePacket(packet, protocol)
+  return decoded && ((decoded[0]! << 8) | decoded[1]!)
+}
+
+export function reportedMode(payload: Uint8Array): DeviceMode | undefined {
+  const versionLength = payload[2]
+  if (payload[0] !== 0xA2 || payload[1] !== 0xB2 || versionLength === undefined)
+    return undefined
+  const modeField = 3 + versionLength
+  return payload[modeField] === 1 ? modes[payload[modeField + 1] ?? 0] : undefined
+}
+
+export async function identifyAmiiboLink(exchange: ProbeExchange, preferred?: Protocol) {
+  const protocols: Protocol[] = preferred === 'v2' ? ['v2', 'v1'] : ['v1', 'v2']
+  // Older firmware may answer only the transfer handshake, before any data is sent.
+  const probes = [
+    { request: frame(0xA2, 0xB2), response: 0xA2B2 },
+    { request: frame(0xA0, 0xB0), response: 0xB0A0 },
+  ]
+  for (const { request, response } of probes) {
+    const matches = (bytes: Uint8Array) => acknowledgment(bytes, 'v2') === response || acknowledgment(bytes, 'v1') === response
+    for (const protocol of protocols) {
+      const reply = await exchange(encodePacket(request, protocol), matches).catch(() => undefined)
+      if (reply) {
+        const detected: Protocol = acknowledgment(reply, 'v2') === response ? 'v2' : 'v1'
+        const decoded = decodePacket(reply, detected)
+        return { protocol: detected, mode: decoded && reportedMode(decoded) }
+      }
+    }
+  }
+  throw new Error('The keychain did not answer an AmiiboLink probe')
+}
+
+export async function setDeviceMode(mode: DeviceMode, exchange: Exchange) {
+  await exchange(frame(0xA1, 0xB1, modes.indexOf(mode)), 0xB1A1)
+}
+
+export function resetKeychain(exchange: Exchange) {
+  return exchange(frame(0xA3, 0xB3), 0xA3B3)
 }
 
 export async function writeTag(file: Uint8Array, exchange: Exchange, progress: (done: number, total: number) => void) {

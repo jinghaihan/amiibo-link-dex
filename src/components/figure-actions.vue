@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Protocol } from '../bluetooth/protocol'
 import type { Figure } from '../domain/catalog'
 import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -14,21 +13,17 @@ const { device, state, write } = useKeychain()
 const key = computed(() => props.figure ? figureKey(props.figure) : 'local-file')
 const generates = computed(() => props.figure && canGenerate(props.figure))
 const active = computed(() => state.figureKey === key.value)
-const pickingProtocol = computed(() => active.value && (state.status === 'protocol' || (state.status === 'failed' && device.value)))
 const file = shallowRef<{ name: string, data: Uint8Array }>()
 const input = ref<HTMLInputElement>()
 const error = ref('')
-const protocol = ref<Protocol>()
 const reading = ref(false)
 let mounted = true
 onBeforeUnmount(() => {
   mounted = false
 })
 
-const continuing = computed(() => active.value && (state.status === 'connect' || state.status === 'fileFailed') && file.value)
+const continuing = computed(() => active.value && (state.status === 'connect' || state.status === 'fileFailed' || state.status === 'detectionFailed') && file.value)
 const label = computed(() => {
-  if (pickingProtocol.value)
-    return 'confirmProtocol'
   if (continuing.value)
     return 'write'
   return generates.value ? 'write' : 'importFile'
@@ -40,9 +35,9 @@ function transmit() {
   const figure = props.figure
   error.value = ''
   if (generates.value && figure)
-    void write(key.value, () => generateDump(figure), pickingProtocol.value ? protocol.value : undefined)
-  else if ((pickingProtocol.value || continuing.value) && file.value)
-    void write(key.value, file.value.data, pickingProtocol.value ? protocol.value : undefined)
+    void write(key.value, () => generateDump(figure))
+  else if (continuing.value && file.value)
+    void write(key.value, file.value.data)
   else
     input.value?.click()
 }
@@ -99,6 +94,12 @@ async function importFile(event: Event) {
       <p v-else-if="state.status === 'fileFailed'" class="action-error" role="alert">
         {{ t('fileTransferFailed') }}
       </p>
+      <p v-else-if="state.status === 'detectionFailed'" class="action-error" role="alert">
+        {{ t('keychainUnidentified') }}
+      </p>
+      <p v-else-if="state.status === 'detecting'" role="status">
+        {{ t('detectingKeychain') }}
+      </p>
       <p v-else-if="state.status === 'unsupported'" class="action-error" role="alert">
         {{ t('unsupportedBluetooth') }}
       </p>
@@ -111,19 +112,14 @@ async function importFile(event: Event) {
       <p v-else-if="state.status === 'writing'" role="status">
         {{ state.total ? t('progress', { done: state.progress, total: state.total }) : t('writing') }}
       </p>
-      <fieldset v-if="pickingProtocol" class="protocol-choice">
-        <legend>{{ t('chooseProtocol') }}</legend>
-        <p class="muted">
-          {{ t('unknownProtocol') }}
-        </p>
-        <label><input v-model="protocol" type="radio" value="v1" :name="`protocol-${key}`"> {{ t('protocolV1') }}</label>
-        <label><input v-model="protocol" type="radio" value="v2" :name="`protocol-${key}`"> {{ t('protocolV2') }}</label>
-      </fieldset>
     </div>
     <div class="detail-buttons">
+      <span v-if="figure && device" class="write-target muted" :title="device.name || 'AmiiboLink'">
+        {{ t('writeTarget', { name: device.name || 'AmiiboLink' }) }}
+      </span>
       <button
         class="button" :class="{ primary: figure }" type="button"
-        :disabled="reading || state.busy || (pickingProtocol && !protocol)" @click="transmit"
+        :disabled="reading || state.busy" @click="transmit"
       >
         <span v-if="label === 'importFile'" class="i-lucide-upload" aria-hidden="true" /> {{ t(label) }}
       </button>

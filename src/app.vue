@@ -3,6 +3,7 @@ import type { Catalog, Figure, Locale, Suggestion } from './domain/catalog'
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CatalogSearch from './components/catalog-search.vue'
+import DeviceManager from './components/device-manager.vue'
 import FigureActions from './components/figure-actions.vue'
 import FigureDetail from './components/figure-detail.vue'
 import { figureKey, figureName, filterFigures, gameName, gameSuggestions, loadCatalog, matchFigure } from './domain/catalog'
@@ -130,6 +131,7 @@ async function closeDetail() {
           <option v-for="(name, code) in languages" :key="code" :value="code" :lang="code">{{ name }}</option>
         </select>
       </label>
+      <DeviceManager />
       <FigureActions />
     </div>
   </main>

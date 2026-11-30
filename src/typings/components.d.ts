@@ -12,6 +12,8 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     CatalogSearch: typeof import('./../components/catalog-search.vue')['default']
+    DeviceManager: typeof import('./../components/device-manager.vue')['default']
+    FieldSelect: typeof import('./../components/field-select.vue')['default']
     FigureActions: typeof import('./../components/figure-actions.vue')['default']
     FigureDetail: typeof import('./../components/figure-detail.vue')['default']
   }

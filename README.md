@@ -32,7 +32,7 @@ pnpm lint
 pnpm build
 ```
 
-Connect a compatible device from Chrome or Edge on localhost or HTTPS. The first AmiiboLink write to a device asks which protocol to use. The app remembers that choice after a successful transfer. For 2K files, open File Transfer mode on a compatible Pixl.js device, then select the uploaded file in its Amiibo Emulator.
+Connect a compatible device from Chrome or Edge on localhost or HTTPS. The app detects the AmiiboLink protocol automatically before writing or managing a device. Use Device management to connect saved keychains and change their operating mode. For 2K files, open File Transfer mode on a compatible Pixl.js device, then select the uploaded file in its Amiibo Emulator.
 
 For on-demand generation, serve your 160-byte `key_retail.bin` at the site root. During local development, put it in `public/`. Git ignores this file. Build and hosting tools serve any copy in `public/` to visitors. When the key is unavailable, use the catalog-wide import to write an existing .bin file.
 

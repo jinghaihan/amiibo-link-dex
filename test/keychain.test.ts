@@ -21,7 +21,7 @@ afterEach(() => {
 })
 
 describe('keychain selection', () => {
-  it('filters the first chooser and reuses the chosen device after a disconnect', async () => {
+  it('filters the chooser and reconnects a device only when explicitly selected', async () => {
     const selected = bluetoothDevice('first')
     const requestDevice = vi.fn().mockResolvedValue(selected)
     vi.stubGlobal('navigator', { bluetooth: { requestDevice } })
@@ -36,13 +36,13 @@ describe('keychain selection', () => {
     selected.dispatchEvent(new Event('gattserverdisconnected'))
     expect(onDisconnect).toHaveBeenCalledOnce()
 
-    const reconnected = await connectKeychain(onDisconnect)
+    const reconnected = await connectKeychain(onDisconnect, first)
     expect(reconnected.id).toBe('first')
     expect(selected.gatt.connect).toHaveBeenCalledTimes(2)
     expect(requestDevice).toHaveBeenCalledOnce()
   })
 
-  it('opens the chooser again if the previous device cannot reconnect', async () => {
+  it('opens the chooser when writing without a management selection', async () => {
     const first = bluetoothDevice('first')
     const next = bluetoothDevice('next')
     const requestDevice = vi.fn()
@@ -51,14 +51,25 @@ describe('keychain selection', () => {
     vi.stubGlobal('navigator', { bluetooth: { requestDevice } })
     const { connectKeychain } = await import('../src/bluetooth/keychain')
 
-    const connected = await connectKeychain(() => {})
+    await connectKeychain(() => {})
     first.dispatchEvent(new Event('gattserverdisconnected'))
-    first.gatt.connect.mockRejectedValueOnce(new Error('Device is out of range'))
 
     const replacement = await connectKeychain(() => {})
-    expect(connected.id).toBe('first')
     expect(replacement.id).toBe('next')
-    expect(first.gatt.disconnect).toHaveBeenCalledOnce()
+    expect(first.gatt.connect).toHaveBeenCalledOnce()
     expect(requestDevice).toHaveBeenCalledTimes(2)
+  })
+
+  it('reopens the chooser with the saved name when the browser session has changed', async () => {
+    const selected = bluetoothDevice('new-id')
+    const requestDevice = vi.fn().mockResolvedValue(selected)
+    vi.stubGlobal('navigator', { bluetooth: { requestDevice } })
+    const { connectKeychain } = await import('../src/bluetooth/keychain')
+    const connection = await connectKeychain(() => {}, { id: 'previous-id', name: 'amiibolink-original' })
+
+    expect(connection.id).toBe('new-id')
+    expect(requestDevice).toHaveBeenCalledWith(expect.objectContaining({
+      filters: [{ name: 'amiibolink-original' }],
+    }))
   })
 })

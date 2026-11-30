@@ -1,39 +1,45 @@
 import type { FileExchange } from './pixl-transfer'
-import type { Exchange, Protocol } from './protocol'
-import { acknowledgment, encodePacket } from './protocol'
+import type { DeviceMode, Exchange, Protocol } from './protocol'
+import { acknowledgment, encodePacket, identifyAmiiboLink } from './protocol'
 
 const SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e'
 const WRITE = '6e400002-b5a3-f393-e0a9-e50e24dcca9e'
 const NOTIFY = '6e400003-b5a3-f393-e0a9-e50e24dcca9e'
 const namePrefixes = ['amiibolink', 'omllbolink', 'amiibobox', 'nfcbox']
 const failures = new Set([0xCBBC, 0xCBA1, 0xDDBC])
-let lastDevice: BluetoothDevice | undefined
+const authorizedDevices = new Map<string, BluetoothDevice>()
 
-export interface Keychain {
+export interface SavedKeychain {
   id: string
   name: string
+}
+
+export interface Keychain extends SavedKeychain {
+  supportsFactoryReset: boolean
   disconnect: () => void
   send: (protocol: Protocol) => Exchange
   sendFilePacket: FileExchange
+  identify: (preferred?: Protocol) => Promise<{ protocol: Protocol, mode?: DeviceMode }>
 }
 
-export async function connectKeychain(onDisconnect: () => void): Promise<Keychain> {
-  if (lastDevice) {
-    try {
-      return await openKeychain(lastDevice, onDisconnect)
-    }
-    catch {
-      lastDevice = undefined
-    }
-  }
-
-  const device = await navigator.bluetooth.requestDevice({
-    filters: [{ services: [SERVICE] }, ...namePrefixes.map(namePrefix => ({ namePrefix }))],
+export async function connectKeychain(onDisconnect: () => void, saved?: SavedKeychain): Promise<Keychain> {
+  const remembered = saved && authorizedDevices.get(saved.id)
+  const device = remembered ?? await navigator.bluetooth.requestDevice({
+    filters: saved?.name
+      ? [{ name: saved.name }]
+      : [{ services: [SERVICE] }, ...namePrefixes.map(namePrefix => ({ namePrefix }))],
     optionalServices: [SERVICE],
   })
-  const connected = await openKeychain(device, onDisconnect)
-  lastDevice = device
-  return connected
+  try {
+    const connected = await openKeychain(device, onDisconnect)
+    authorizedDevices.set(device.id, device)
+    return connected
+  }
+  catch (error) {
+    if (remembered)
+      authorizedDevices.delete(remembered.id)
+    throw error
+  }
 }
 
 async function openKeychain(device: BluetoothDevice, onDisconnect: () => void): Promise<Keychain> {
@@ -47,11 +53,11 @@ async function openKeychain(device: BluetoothDevice, onDisconnect: () => void): 
     await reader.startNotifications()
     device.addEventListener('gattserverdisconnected', onDisconnect, { once: true })
 
-    async function exchange(packet: Uint8Array<ArrayBuffer>, matches: (reply: Uint8Array) => boolean) {
+    async function exchange(packet: Uint8Array<ArrayBuffer>, matches: (reply: Uint8Array) => boolean, timeout = 5_000) {
       const listeners = new AbortController()
       let timer: ReturnType<typeof setTimeout> | undefined
       const reply = new Promise<Uint8Array>((resolve, reject) => {
-        timer = setTimeout(() => reject(new Error('Keychain reply timed out')), 5_000)
+        timer = setTimeout(() => reject(new Error('Keychain reply timed out')), timeout)
         device.addEventListener('gattserverdisconnected', () => reject(new Error('Keychain disconnected')), { signal: listeners.signal })
         reader.addEventListener('characteristicvaluechanged', () => {
           const value = reader.value
@@ -80,22 +86,24 @@ async function openKeychain(device: BluetoothDevice, onDisconnect: () => void): 
       }
     }
 
+    function command(protocol: Protocol, data: Uint8Array, expected: number) {
+      return exchange(encodePacket(data, protocol), (bytes) => {
+        const code = acknowledgment(bytes, protocol)
+        if (code !== undefined && failures.has(code))
+          throw new Error(`Keychain rejected the transfer (${code.toString(16)})`)
+        return code === expected
+      })
+    }
+
     return {
       id: device.id,
-      name: device.name || 'AmiiboLink',
-      disconnect: () => {
-        if (lastDevice === device)
-          lastDevice = undefined
-        gatt.disconnect()
-      },
+      name: device.name ?? '',
+      supportsFactoryReset: namePrefixes.includes(device.name?.toLowerCase() ?? ''),
+      disconnect: () => gatt.disconnect(),
       send: protocol => async (data, expected) => {
-        await exchange(encodePacket(data, protocol), (bytes) => {
-          const code = acknowledgment(bytes, protocol)
-          if (code !== undefined && failures.has(code))
-            throw new Error(`Keychain rejected the transfer (${code.toString(16)})`)
-          return code === expected
-        })
+        await command(protocol, data, expected)
       },
+      identify: preferred => identifyAmiiboLink((packet, matches) => exchange(packet, matches, 1_200), preferred),
       sendFilePacket: packet => exchange(packet, (reply) => {
         if (reply.length < 4 || reply[0] !== packet[0])
           return false
