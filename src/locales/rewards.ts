@@ -1,6 +1,7 @@
 import type { Locale } from './languages'
 import fireEmblemData from './fire-emblem-rewards.json'
 import kirbyData from './kirby-rewards.json'
+import marioExtrasData from './mario-extras-rewards.json'
 import marioKartData from './mario-kart-rewards.json'
 import metroidData from './metroid-rewards.json'
 import monsterHunterData from './monster-hunter-rewards.json'
@@ -28,7 +29,17 @@ const curatedGames: Record<string, {
   entries: Record<string, string[]>
   shared?: string[]
   rewards: Record<string, Reward>
-}> = { ...fireEmblemData, ...splatoonData, ...marioKartData, ...kirbyData, ...monsterHunterData, ...metroidData, ...zeldaExtrasData, ...xenobladeData }
+}> = {
+  ...fireEmblemData,
+  ...kirbyData,
+  ...marioExtrasData,
+  ...marioKartData,
+  ...metroidData,
+  ...monsterHunterData,
+  ...splatoonData,
+  ...xenobladeData,
+  ...zeldaExtrasData,
+}
 
 export function figureRewards(id: string, game: string) {
   const curated = curatedGames[game]

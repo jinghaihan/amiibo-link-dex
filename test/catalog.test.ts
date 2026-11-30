@@ -136,6 +136,14 @@ describe('amiibo catalog', () => {
     expect(figureRewards('0013000002660102', game)?.items[0]?.note).toBe('kartDaisySuit')
   })
 
+  it('keeps the Mario Wonder power-up specific to each edition', () => {
+    const poplin = '0025010004c30102'
+    const wonder = 'Super Mario Bros. Wonder'
+    const park = `${wonder} – Nintendo Switch 2 Edition + Meetup in Bellabel Park`
+    expect(figureRewards(poplin, wonder)?.items.map(item => item.name)).toEqual(['Bubble Flower'])
+    expect(figureRewards(poplin, park)?.items.map(item => item.name)).toEqual(['Super Flower Pot', 'Camp Central decorations'])
+  })
+
   it('distinguishes Kirby variants in Planet Robobot and includes the newer Air Riders pairs', () => {
     expect(figureRewards('1f00000002540c02', 'Kirby: Planet Robobot')?.items[0]?.name).toBe('UFO')
     expect(figureRewards('1f000000000a0002', 'Kirby: Planet Robobot')?.items[0]?.name).toBe('Smash Bros.')
