@@ -90,7 +90,7 @@ async function identify(connected: Keychain) {
 
 async function refreshMode() {
   const connected = device.value
-  if (!connected || state.busy || deviceProtocol.value)
+  if (!connected || state.busy || currentMode.value)
     return
   state.busy = true
   managerError.value = ''

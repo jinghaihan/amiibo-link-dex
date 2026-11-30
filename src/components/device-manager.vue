@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SavedKeychain } from '../bluetooth/keychain'
 import type { DeviceMode } from '../bluetooth/protocol'
-import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
+import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useKeychain } from '../composables/keychain-connection'
 import FieldSelect from './field-select.vue'
@@ -29,6 +29,10 @@ const closeManagerButton = useTemplateRef<HTMLButtonElement>('closeManagerButton
 const resetDoneButton = useTemplateRef<HTMLButtonElement>('resetDoneButton')
 const resetTarget = shallowRef<SavedKeychain>()
 const resetResult = shallowRef<'resetConfirmed' | 'resetUnconfirmed'>()
+const pendingMode = shallowRef<DeviceMode>()
+watch(device, () => {
+  pendingMode.value = undefined
+})
 const modeLabels = {
   readWrite: 'modeReadWrite',
   sequential: 'modeSequential',
@@ -45,8 +49,20 @@ function onOpen(event: ToggleEvent) {
 }
 
 function selectMode(mode: DeviceMode | '') {
-  if (mode && mode !== currentMode.value && modes.value.includes(mode))
+  if (!mode || mode === currentMode.value || !modes.value.includes(mode))
+    return
+  if (currentMode.value)
     void changeMode(mode)
+  else
+    pendingMode.value = mode
+}
+
+async function applyMode() {
+  const mode = pendingMode.value
+  if (!mode || currentMode.value || state.busy || !deviceProtocol.value)
+    return
+  await changeMode(mode)
+  pendingMode.value = undefined
 }
 
 function showResetDialog(saved: SavedKeychain) {
@@ -119,17 +135,25 @@ function cancelReset(event: Event) {
           </div>
           <div v-if="device?.id === saved.id" class="device-settings">
             <label for="device-work-mode">{{ t('deviceMode') }}</label>
-            <FieldSelect
-              id="device-work-mode" :model-value="currentMode ?? ''"
-              :disabled="state.busy || !deviceProtocol" :loading="changingMode" @update:model-value="selectMode"
-            >
-              <option value="" disabled>
-                {{ t(deviceProtocol ? 'selectMode' : 'deviceModeUnknown') }}
-              </option>
-              <option v-for="mode in modes" :key="mode" :value="mode">
-                {{ t(modeLabels[mode]) }}
-              </option>
-            </FieldSelect>
+            <div class="device-mode-controls">
+              <FieldSelect
+                id="device-work-mode" :model-value="currentMode ?? pendingMode ?? ''"
+                :disabled="state.busy || !deviceProtocol" :loading="changingMode" @update:model-value="selectMode"
+              >
+                <option value="" disabled>
+                  {{ t('deviceModeUnknown') }}
+                </option>
+                <option v-for="mode in modes" :key="mode" :value="mode">
+                  {{ t(modeLabels[mode]) }}
+                </option>
+              </FieldSelect>
+              <button
+                v-if="deviceProtocol && !currentMode" class="button" type="button"
+                :disabled="state.busy || !pendingMode" @click="applyMode"
+              >
+                {{ t('applyMode') }}
+              </button>
+            </div>
             <span v-if="changingMode" class="sr-only" role="status">{{ t('changingMode') }}</span>
             <p v-if="managerError === 'modeFailed' || managerError === 'modeUnavailable'" class="action-error device-manager-error" role="alert">
               {{ t(managerError) }}

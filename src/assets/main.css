@@ -157,6 +157,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .device-settings label { font-size: 13px; }
 .device-remove:hover:not(:disabled) { color: var(--geist-red-900); }
 .device-settings { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 8px 1px 4px; }
+.device-mode-controls { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.device-mode-controls .field-select { flex: 1; }
 .device-settings .device-manager-error { grid-column: 1 / -1; margin-block: 4px 0; }
 .device-reset-trigger { grid-column: 1 / -1; justify-self: end; min-height: 28px; padding: 3px 7px; border-color: transparent; background: transparent; color: var(--muted); font-size: 12px; }
 .device-reset-trigger:hover:not(:disabled) { color: var(--geist-red-900); }
