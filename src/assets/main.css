@@ -19,6 +19,11 @@
   --geist-blue-900: hsl(210 100% 66%);
   --geist-red-900: hsl(358 100% 69%);
   --geist-green-900: hsl(131 43% 57%);
+  --catalog-background: radial-gradient(
+    ellipse 85% 420px at 50% 0%,
+    color-mix(in srgb, var(--geist-gray-100) 65%, var(--geist-background-100)),
+    var(--geist-background-100)
+  );
   --surface: var(--geist-gray-100);
   --hover: var(--geist-gray-200);
   --line: var(--geist-gray-400);
@@ -35,9 +40,9 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .5; }
 button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.app { min-height: 100vh; padding: 0 var(--gutter) 54px; }
+.app { min-height: 100vh; padding: 0 var(--gutter) 54px; background: var(--catalog-background); }
 .muted { color: var(--muted); }
-.search-shell { position: sticky; top: 0; z-index: 4; padding: var(--gutter) 0 16px; background: var(--geist-background-100); }
+.search-shell { position: sticky; top: 0; z-index: 4; padding: var(--gutter) 0 16px; background: var(--catalog-background) center top / calc(100% + 2 * var(--gutter)) 100% no-repeat; }
 .search-field { width: 100%; min-height: 42px; display: flex; gap: 10px; align-items: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
 .search-field:focus-within { border-color: var(--geist-gray-600); }
 .search-brand { display: flex; flex: none; align-items: center; padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
