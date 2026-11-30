@@ -16,8 +16,8 @@ Search by game or figure, check the rewards a figure can unlock, then generate a
 - Search figures and compatible games from one field, with keyboard navigation and removable game filters.
 - See game-specific effects, including sourced item names and scan conditions for selected Zelda figures.
 - Generate standard NTAG215 amiibo data on demand using Web Crypto.
-- Import matching 540- or 572-byte NTAG215 files as an alternative, keep them in IndexedDB, and download a local copy.
-- Send files over Web Bluetooth using the AmiiboLink V1 or V2 protocol, with progress based on device replies.
+- Import 540- or 572-byte NTAG215 files and 2,048-byte NTAG I2C Plus files. The catalog-wide import also accepts amiibo missing from the catalog.
+- Write NTAG215 data over Web Bluetooth using AmiiboLink V1 or V2. Send 2K files using Pixl.js File Transfer mode on compatible firmware.
 - English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interface. The app detects the browser’s preferred language and remembers manual selection.
 - Catalog names are resolved when generating the data. Official translations take priority over community translations, with the original AmiiboAPI name used when a translation is unavailable.
 
@@ -32,9 +32,9 @@ pnpm lint
 pnpm build
 ```
 
-Connect a compatible device from Chrome or Edge on localhost or HTTPS. The first write to a device asks which protocol to use. The app remembers that choice after a successful transfer. The catalog and local imports work without a Bluetooth connection.
+Connect a compatible device from Chrome or Edge on localhost or HTTPS. The first AmiiboLink write to a device asks which protocol to use. The app remembers that choice after a successful transfer. For 2K files, open File Transfer mode on a compatible Pixl.js device, then select the uploaded file in its Amiibo Emulator.
 
-For on-demand generation, serve your 160-byte `key_retail.bin` at the site root. During local development, put it in `public/`. Git ignores this file. Build and hosting tools serve any copy in `public/` to visitors. When the key is unavailable, a matching .bin can still be imported and written.
+For on-demand generation, serve your 160-byte `key_retail.bin` at the site root. During local development, put it in `public/`. Git ignores this file. Build and hosting tools serve any copy in `public/` to visitors. When the key is unavailable, use the catalog-wide import to write an existing .bin file.
 
 Use `pnpm catalog` to rebuild the local catalog snapshot from its documented sources. Photos load from AmiiboAPI's image repository. Use `pnpm screenshots` with a local server on port 4175 to capture the UI in isolated Chromium. Set `DEX_BASE_URL` for another local port and `DEX_CHROMIUM` for a different installed headless Chromium executable.
 

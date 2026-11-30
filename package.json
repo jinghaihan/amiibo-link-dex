@@ -18,7 +18,6 @@
   "dependencies": {
     "@fontsource-variable/geist": "catalog:frontend",
     "@noble/ciphers": "catalog:frontend",
-    "dexie": "catalog:frontend",
     "vue": "catalog:frontend",
     "vue-i18n": "catalog:frontend"
   },

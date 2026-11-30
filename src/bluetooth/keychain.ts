@@ -1,3 +1,4 @@
+import type { FileExchange } from './pixl-transfer'
 import type { Exchange, Protocol } from './protocol'
 import { acknowledgment, encodePacket } from './protocol'
 
@@ -12,6 +13,7 @@ export interface Keychain {
   name: string
   disconnect: () => void
   send: (protocol: Protocol) => Exchange
+  sendFilePacket: FileExchange
 }
 
 export async function connectKeychain(onDisconnect: () => void): Promise<Keychain> {
@@ -28,39 +30,59 @@ export async function connectKeychain(onDisconnect: () => void): Promise<Keychai
     const [writer, reader] = await Promise.all([service.getCharacteristic(WRITE), service.getCharacteristic(NOTIFY)])
     await reader.startNotifications()
     device.addEventListener('gattserverdisconnected', onDisconnect, { once: true })
+
+    async function exchange(packet: Uint8Array<ArrayBuffer>, matches: (reply: Uint8Array) => boolean) {
+      const listeners = new AbortController()
+      let timer: ReturnType<typeof setTimeout> | undefined
+      const reply = new Promise<Uint8Array>((resolve, reject) => {
+        timer = setTimeout(() => reject(new Error('Keychain reply timed out')), 5_000)
+        device.addEventListener('gattserverdisconnected', () => reject(new Error('Keychain disconnected')), { signal: listeners.signal })
+        reader.addEventListener('characteristicvaluechanged', () => {
+          const value = reader.value
+          if (!value)
+            return
+          const bytes = new Uint8Array(value.buffer, value.byteOffset, value.byteLength)
+          try {
+            if (matches(bytes))
+              resolve(Uint8Array.from(bytes))
+          }
+          catch (error) {
+            reject(error)
+          }
+        }, { signal: listeners.signal })
+      })
+      try {
+        const write = writer.properties.write
+          ? writer.writeValueWithResponse(packet)
+          : writer.writeValueWithoutResponse(packet)
+        const [response] = await Promise.all([reply, write])
+        return response
+      }
+      finally {
+        clearTimeout(timer)
+        listeners.abort()
+      }
+    }
+
     return {
       id: device.id,
       name: device.name || 'AmiiboLink',
       disconnect: () => gatt.disconnect(),
       send: protocol => async (data, expected) => {
-        const packet = encodePacket(data, protocol)
-        const listeners = new AbortController()
-        let timer: ReturnType<typeof setTimeout> | undefined
-        const reply = new Promise<void>((resolve, reject) => {
-          timer = setTimeout(() => reject(new Error('Keychain reply timed out')), 5_000)
-          device.addEventListener('gattserverdisconnected', () => reject(new Error('Keychain disconnected')), { signal: listeners.signal })
-          reader.addEventListener('characteristicvaluechanged', () => {
-            const value = reader.value
-            if (!value)
-              return
-            const code = acknowledgment(new Uint8Array(value.buffer, value.byteOffset, value.byteLength), protocol)
-            if (code === expected)
-              resolve()
-            else if (code !== undefined && failures.has(code))
-              reject(new Error(`Keychain rejected the transfer (${code.toString(16)})`))
-          }, { signal: listeners.signal })
+        await exchange(encodePacket(data, protocol), (bytes) => {
+          const code = acknowledgment(bytes, protocol)
+          if (code !== undefined && failures.has(code))
+            throw new Error(`Keychain rejected the transfer (${code.toString(16)})`)
+          return code === expected
         })
-        try {
-          const write = writer.properties.write
-            ? writer.writeValueWithResponse(packet)
-            : writer.writeValueWithoutResponse(packet)
-          await Promise.all([reply, write])
-        }
-        finally {
-          clearTimeout(timer)
-          listeners.abort()
-        }
       },
+      sendFilePacket: packet => exchange(packet, (reply) => {
+        if (reply.length < 4 || reply[0] !== packet[0])
+          return false
+        if (reply[1] !== 0)
+          throw new Error(`File Transfer rejected the operation (${reply[1]})`)
+        return true
+      }),
     }
   }
   catch (error) {

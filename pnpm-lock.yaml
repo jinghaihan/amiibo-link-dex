@@ -46,9 +46,6 @@ catalogs:
     '@noble/ciphers':
       specifier: ^2.1.1
       version: 2.4.0
-    dexie:
-      specifier: ^4.4.7
-      version: 4.4.7
     unocss:
       specifier: ^66.7.3
       version: 66.13.0
@@ -69,9 +66,6 @@ importers:
       '@noble/ciphers':
         specifier: catalog:frontend
         version: 2.4.0
-      dexie:
-        specifier: catalog:frontend
-        version: 4.4.7
       vue:
         specifier: catalog:frontend
         version: 3.5.46(typescript@6.0.3)
@@ -1474,9 +1468,6 @@ packages:
 
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
-
-  dexie@4.4.7:
-    resolution: {integrity: sha512-wemFiCl3DTCnfzyqepUTX1ugbYbkTrw3aEZOG7YjAOUoEQB5g5PrEywPzk5JpbX/SxqQ9IvjUpxCDIEjoOWEfA==}
 
   diff-sequences@29.6.3:
     resolution: {integrity: sha512-EjePK1srD3P08o2j4f0ExnylqRs5B9tJjcp9t1krH2qRi8CCdsYfwe9JgSLurFBWwq4uOlipzfk5fHNvwFKr8Q==}
@@ -4429,8 +4420,6 @@ snapshots:
   devlop@1.1.0:
     dependencies:
       dequal: 2.0.3
-
-  dexie@4.4.7: {}
 
   diff-sequences@29.6.3: {}
 

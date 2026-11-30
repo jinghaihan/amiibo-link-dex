@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { writePixlDump } from '../src/bluetooth/pixl-transfer'
 import { acknowledgment, encodePacket, writeTag } from '../src/bluetooth/protocol'
 import { dumpIdentity, matchesFigure, tagBytes } from '../src/domain/dump'
 
@@ -46,5 +47,51 @@ describe('amiiboLink write', () => {
     expect(encrypted.subarray(2, 4)).toEqual(Uint8Array.of(16, 2))
     expect(acknowledgment(encrypted, 'v2')).toBe(0xB0A0)
     expect(acknowledgment(encrypted.subarray(0, 10), 'v2')).toBeUndefined()
+  })
+})
+
+describe('pixl.js 2K file transfer', () => {
+  function fixture() {
+    const file = Uint8Array.from({ length: 2048 }, (_, index) => index % 256)
+    file.set([0x1F, 3, 1, 0, 4, 0xC9, 0x1E, 3], 0x54)
+    return file
+  }
+
+  it('accepts 2K v3 tags and rejects files whose format byte does not match their size', () => {
+    const file = fixture()
+    expect(dumpIdentity(file)?.id).toBe('1f03010004c91e03')
+    expect(dumpIdentity(file.subarray(0, 540))).toBeNull()
+    file[0x5B] = 2
+    expect(dumpIdentity(file)).toBeNull()
+  })
+
+  it('writes all 2,048 bytes in acknowledged blocks and closes the file', async () => {
+    const file = fixture()
+    const frames: Uint8Array[] = []
+    const progress: number[][] = []
+    const name = await writePixlDump(file, async (packet) => {
+      frames.push(packet)
+      return Uint8Array.of(packet[0]!, 0, 0, 0, 0xA1)
+    }, (done, total) => progress.push([done, total]))
+    const open = frames[0]!
+    expect(open[0]).toBe(0x12)
+    expect(new TextDecoder().decode(open.subarray(6, 6 + open[4]!))).toBe(`E:/amiibo/${name}`)
+    const chunks = frames.slice(1, -1)
+    expect(chunks.every(packet => packet[0] === 0x15 && packet[4] === 0xA1)).toBe(true)
+    expect(chunks.flatMap(packet => [...packet.subarray(5)])).toEqual([...file])
+    expect(frames.at(-1)).toEqual(Uint8Array.of(0x13, 0, 0, 0, 0xA1))
+    expect(progress.at(-1)).toEqual([2048, 2048])
+  })
+
+  it('stops sending payload after a failed reply and closes the file', async () => {
+    const commands: number[] = []
+    await expect(writePixlDump(fixture(), async (packet) => {
+      const command = packet[0]!
+      commands.push(command)
+      if (command === 0x15)
+        throw new Error('write failed')
+      return Uint8Array.of(command, 0, 0, 0, 0xA1)
+    }, () => {})).rejects.toThrow('write failed')
+    expect(commands).toEqual([0x12, 0x15, 0x13])
   })
 })

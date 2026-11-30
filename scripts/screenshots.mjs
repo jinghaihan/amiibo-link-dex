@@ -2,8 +2,9 @@ import { Buffer } from 'node:buffer'
 import { existsSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import process from 'node:process'
+import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright-core'
 
 const base = process.env.DEX_BASE_URL || 'http://127.0.0.1:4175/'
@@ -11,7 +12,9 @@ const executablePath = process.env.DEX_CHROMIUM || [
   join(homedir(), 'Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell'),
   chromium.executablePath(),
 ].find(path => existsSync(path))
-const destination = new URL('../assets/', import.meta.url)
+const destination = process.env.DEX_SCREENSHOT_DIR
+  ? pathToFileURL(`${resolve(process.env.DEX_SCREENSHOT_DIR)}/`)
+  : new URL('../assets/', import.meta.url)
 await mkdir(destination, { recursive: true })
 
 const browser = await chromium.launch({ executablePath, headless: true, timeout: 10_000 })
@@ -83,14 +86,24 @@ try {
   await verifyPrimaryAction(detail, '写入钥匙扣')
   await capture('detail.png')
 
-  const raw = Buffer.alloc(540)
-  Buffer.from('0100000000040002', 'hex').copy(raw, 0x54)
-  await detail.locator('input[type=file]').setInputFiles({ name: 'fixture.bin', mimeType: 'application/octet-stream', buffer: raw })
-  await detail.getByText('fixture.bin', { exact: true }).waitFor()
-  await verifyPrimaryAction(detail, '写入钥匙扣')
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await featured.click()
-  await detail.getByText('fixture.bin', { exact: true }).waitFor()
+  if (await detail.getByRole('button', { name: '导入并写入钥匙扣' }).count())
+    throw new Error('A generatable figure should only offer direct writing')
+  await detail.getByRole('button', { name: '关闭详情' }).click()
+  await page.getByRole('button', { name: '清除游戏筛选' }).click()
+  await search.fill('Warp Star')
+  await search.press('Escape')
+  const kirbyId = '1f00000004c41e03'
+  await page.locator(`[data-figure="${kirbyId}"]`).click()
+  await verifyPrimaryAction(detail, '导入并写入钥匙扣')
+  await search.fill('')
+  await capture('detail-2k.png')
+
+  const footer = page.locator('.footer-tools')
+  await footer.getByRole('button', { name: '导入并写入钥匙扣', exact: true }).waitFor()
+  const raw = Buffer.alloc(2048)
+  Buffer.from('1f03010004c91e03', 'hex').copy(raw, 0x54)
+  await detail.locator('input[type=file]').setInputFiles({ name: 'mismatch.bin', mimeType: 'application/octet-stream', buffer: raw })
+  await detail.getByRole('alert').filter({ hasText: '这个文件与当前选择的 amiibo 不匹配。' }).waitFor()
 
   const mobile = await browser.newPage({ locale: 'zh-CN', viewport: { width: 390, height: 844 } })
   mobile.on('pageerror', error => errors.push(error.message))
@@ -102,7 +115,7 @@ try {
   await verifyPrimaryAction(mobileDetail, '写入钥匙扣')
   if (!(await cards.count()) || errors.length)
     throw new Error(`Browser verification failed: ${errors.join('; ')}`)
-  console.log('Verified desktop and mobile layout, game lookup, reward detail, and local file persistence.')
+  console.log('Verified desktop and mobile layout, game lookup, reward details, and 2K file matching.')
 }
 finally {
   await browser.close()

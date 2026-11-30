@@ -21,7 +21,6 @@ catalogs:
     '@fontsource-variable/geist': ^5.2.6
     '@iconify-json/lucide': ^1.2.114
     '@noble/ciphers': ^2.1.1
-    dexie: ^4.4.7
     unocss: ^66.7.3
     vue: ^3.5.39
     vue-i18n: ^11.4.6
