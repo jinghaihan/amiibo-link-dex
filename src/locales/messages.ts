@@ -58,7 +58,6 @@ export const messages = {
     unsupportedFile: 'This file does not match the selected amiibo.',
     importFailed: 'Could not read the local file.',
     deviceFailed: 'Could not complete the transfer. Reconnect the keychain and try again.',
-    undocumented: 'Details pending verification',
   },
   'zh-Hans': {
     search: '搜索游戏或 amiibo…',
@@ -119,7 +118,6 @@ export const messages = {
     unsupportedFile: '这个文件与当前选择的 amiibo 不匹配。',
     importFailed: '无法读取本地文件。',
     deviceFailed: '写入未完成。请重新连接钥匙扣后再试。',
-    undocumented: '具体奖励待核实',
   },
   'zh-Hant': {
     search: '搜尋遊戲或 amiibo…',
@@ -180,7 +178,6 @@ export const messages = {
     unsupportedFile: '此檔案與所選的 amiibo 不符。',
     importFailed: '無法讀取本機檔案。',
     deviceFailed: '寫入未完成。請重新連線鑰匙圈後再試。',
-    undocumented: '詳細獎勵有待確認',
   },
   'ja': {
     search: 'ゲームやamiiboを検索…',
@@ -241,7 +238,6 @@ export const messages = {
     unsupportedFile: 'このファイルは選択したamiiboと一致しません。',
     importFailed: 'ファイルを読み込めませんでした。',
     deviceFailed: '書き込めませんでした。キーホルダーを再接続して再試行してください。',
-    undocumented: '特典の詳細は確認中',
   },
   'ko': {
     search: '게임 또는 amiibo 검색…',
@@ -302,6 +298,5 @@ export const messages = {
     unsupportedFile: '이 파일은 선택한 amiibo와 일치하지 않습니다.',
     importFailed: '로컬 파일을 읽을 수 없습니다.',
     deviceFailed: '쓰기를 완료하지 못했습니다. 키링을 다시 연결하고 재시도해 주세요.',
-    undocumented: '세부 보상 확인 중',
   },
 }

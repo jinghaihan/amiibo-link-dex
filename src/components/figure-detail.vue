@@ -20,17 +20,21 @@ const records = computed(() => {
     const game = props.catalog.games[index]!
     const base = gameBase(game)
     const verified = rewards[props.figure.id]?.[base]
-    const effects = ids.map(([description, write]) => ({ text: props.catalog.descriptions[description], write }))
-    const informative = effects.filter(effect => effect.text && !/^(?:Receive materials|Unlock an amiibo-exclusive character-specific paraglider fabric)/i.test(effect.text))
-    return { index, game, base, verified, informative, platformLogo: platformLogos[game.platform] }
+    const effects = ids.flatMap(([description, write]) => {
+      const text = props.catalog.descriptions[description]
+      return text ? [{ text, write }] : []
+    })
+    return { index, game, base, verified, effects, platformLogo: platformLogos[game.platform] }
   })
   games.sort((left, right) =>
     Number(right.base === selectedBase) - Number(left.base === selectedBase)
     || Number(Boolean(right.verified)) - Number(Boolean(left.verified))
     || Number(right.game.platform === 'Switch') - Number(left.game.platform === 'Switch'),
   )
-  return games.filter(({ base, informative }) => {
-    const key = JSON.stringify([base, informative])
+  return games.filter(({ base, verified, effects }) => {
+    if (!verified && !effects.length)
+      return false
+    const key = JSON.stringify([base, effects])
     if (seen.has(key))
       return false
     seen.add(key)
@@ -71,14 +75,11 @@ const records = computed(() => {
             <span v-if="item.enNote" class="reward-note">{{ rewardNote(item, language) }}</span>
           </li>
         </ul>
-        <ul v-else-if="record.informative.length" class="reward-list">
-          <li v-for="effect in record.informative" :key="effect.text" lang="en">
+        <ul v-else class="reward-list">
+          <li v-for="effect in record.effects" :key="effect.text" lang="en">
             {{ effect.text }} <span v-if="effect.write" class="reward-note">{{ t('writesToTag') }}</span>
           </li>
         </ul>
-        <p v-else class="muted reward-note">
-          {{ t('undocumented') }}
-        </p>
         <a v-if="record.verified" class="source-link" :href="record.verified.url" target="_blank" rel="noopener noreferrer">{{ t('source') }} <span class="i-lucide-arrow-up-right" aria-hidden="true" /></a>
       </details>
     </div>
