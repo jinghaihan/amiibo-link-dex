@@ -217,10 +217,23 @@
     },
     "Xenoblade Chronicles 3": {
       "names": {
+        "zh-Hans": "异度神剑 3",
         "zh-Hant": "異度神劍 3",
         "ja": "ゼノブレイド3",
         "ko": "제노블레이드 크로니클스 3"
-      }
+      },
+      "aliases": ["异度神剑3", "異度神劍3", "异度之刃3", "異度之刃3", "XB3"]
+    },
+    "Xenoblade Chronicles: Definitive Edition": {
+      "names": {
+        "zh-Hans": "异度神剑 终极版 Nintendo Switch 2 Edition",
+        "zh-Hant": "異度神劍 終極版 Nintendo Switch 2 Edition",
+        "ja": "ゼノブレイド ディフィニティブ・エディション Nintendo Switch 2 Edition"
+      },
+      "aliases": ["异度之刃终极版", "異度之刃終極版", "异度之刃决定版", "异度神剑终极版", "異度神劍終極版", "XBDE"]
+    },
+    "Xenoblade Chronicles 3D": {
+      "aliases": ["异度之刃3D", "異度之刃3D", "异度神剑3D", "異度神劍3D"]
     },
     "Fire Emblem Engage": {
       "names": {
@@ -258,7 +271,8 @@
         "zh-Hant": "耀西的手工世界",
         "ja": "ヨッシークラフトワールド",
         "ko": "요시 크래프트 월드"
-      }
+      },
+      "aliases": ["耀西手工世界", "手工耀西", "手作耀西"]
     },
     "Yoshi and the Mysterious Book": {
       "names": {
@@ -281,13 +295,79 @@
     },
     "Metroid Dread": {
       "names": {
+        "zh-Hans": "密特罗德 生存恐惧",
         "zh-Hant": "密特羅德 生存恐懼",
         "ja": "メトロイド ドレッド",
         "ko": "메트로이드 드레드"
-      }
+      },
+      "aliases": ["密特罗德生存恐惧", "银河战士生存恐惧", "銀河戰士生存恐懼"]
+    },
+    "Metroid Prime 4: Beyond": {
+      "names": {
+        "zh-Hans": "密特罗德 究极4 穿越未知",
+        "zh-Hant": "密特羅德 究極4 穿越未知",
+        "ja": "メトロイドプライム4 ビヨンド"
+      },
+      "aliases": ["MP4", "密特罗德究极4", "密特羅德究極4", "银河战士4", "銀河戰士4", "银河战士Prime4"]
+    },
+    "Metroid: Samus Returns": {
+      "names": { "ja": "メトロイド サムスリターンズ" },
+      "aliases": ["萨姆斯归来", "萨姆斯回归", "薩姆斯歸來", "薩姆斯回歸"]
+    },
+    "Donkey Kong Bananza": {
+      "names": {
+        "zh-Hans": "咚奇刚 蕉力全开",
+        "zh-Hant": "咚奇剛 蕉力全開",
+        "ja": "ドンキーコング バナンザ"
+      },
+      "aliases": ["大金刚", "大金剛", "森喜刚", "森喜剛", "咚奇刚", "咚奇剛", "蕉力全开", "蕉力全開"]
+    },
+    "Splatoon Raiders": {
+      "names": { "zh-Hans": "Splatoon Raiders（斯普拉遁 涂击队）" },
+      "aliases": ["涂击队", "塗擊隊", "喷喷涂击队", "噴噴塗擊隊"]
+    },
+    "Super Mario Galaxy": {
+      "names": { "zh-Hans": "超级马力欧银河", "zh-Hant": "超級瑪利歐銀河", "ja": "スーパーマリオギャラクシー" },
+      "aliases": ["马里奥银河", "瑪里奧銀河", "马银"]
+    },
+    "Super Mario Galaxy 2": {
+      "names": { "zh-Hans": "超级马力欧银河 2", "zh-Hant": "超級瑪利歐銀河 2", "ja": "スーパーマリオギャラクシー 2" },
+      "aliases": ["马里奥银河2", "瑪里奧銀河2", "马力欧银河2", "瑪利歐銀河2", "马银2"]
+    },
+    "Street Fighter 6": {
+      "names": { "zh-Hans": "街头霸王 6", "zh-Hant": "快打旋風 6", "ja": "ストリートファイター6", "ko": "스트리트 파이터 6" },
+      "aliases": ["街霸6", "街头霸王6", "快打旋風6", "SF6"]
     }
   },
   "gameSeries": {
+    "Xenoblade": {
+      "aliases": ["Xenoblade Chronicles", "异度神剑", "異度神劍", "异度之刃", "異度之刃", "异度", "異度", "ゼノブレイド", "제노블레이드"],
+      "games": ["Xenoblade Chronicles 3", "Xenoblade Chronicles: Definitive Edition", "Xenoblade Chronicles 3D"]
+    },
+    "Metroid": {
+      "aliases": ["密特罗德", "密特羅德", "银河战士", "銀河戰士", "メトロイド", "메트로이드"],
+      "games": ["Metroid Dread", "Metroid Prime 4: Beyond", "Metroid: Samus Returns", "Metroid Prime: Federation Force", "Metroid Prime: Blast Ball"]
+    },
+    "Splatoon": {
+      "aliases": ["斯普拉遁", "喷射战士", "噴射戰士", "喷喷", "噴噴", "スプラトゥーン", "스플래툰"],
+      "games": ["Splatoon 3", "Splatoon Raiders", "Splatoon 2", "Splatoon"]
+    },
+    "Monster Hunter": {
+      "aliases": ["怪物猎人", "魔物獵人", "怪猎", "怪獵", "猛汉", "猛漢", "モンスターハンター", "モンハン", "몬스터헌터", "몬스터 헌터"],
+      "games": ["Monster Hunter Rise", "Monster Hunter Stories 3: Twisted Reflection", "Monster Hunter Stories 2: Wings of Ruin", "Monster Hunter Stories"]
+    },
+    "Kirby": {
+      "aliases": ["卡比", "星之卡比", "星のカービィ", "カービィ", "커비", "별의 커비"],
+      "games": ["Kirby Air Riders", "Kirby and the Forgotten Land", "Kirby and the Forgotten Land – Nintendo Switch 2 Edition + Star-Crossed World", "Kirby Star Allies", "Kirby's Return to Dream Land Deluxe", "Kirby: Planet Robobot", "Kirby and the Rainbow Curse", "Kirby's Blowout Blast", "Kirby Battle Royale", "Kirby's Extra Epic Yarn", "Super Kirby Clash", "Team Kirby Clash Deluxe"]
+    },
+    "Street Fighter": {
+      "aliases": ["街头霸王", "快打旋風", "街霸", "ストリートファイター", "스트리트 파이터"],
+      "games": ["Street Fighter 6"]
+    },
+    "Pikmin": {
+      "aliases": ["皮克敏", "皮克明", "ピクミン", "피크민"],
+      "games": ["Hey! Pikmin"]
+    },
     "The Legend of Zelda": {
       "aliases": ["Zelda", "塞尔达传说", "薩爾達傳說", "塞尔达", "薩爾達", "ゼルダの伝説", "ゼルダ", "젤다의 전설", "젤다"],
       "games": [

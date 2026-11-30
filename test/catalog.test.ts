@@ -187,6 +187,19 @@ describe('amiibo catalog', () => {
     expect(searchFigures(catalog, '火纹 艾克', null).figures.map(figure => figure.id)).toEqual(['2101000000180002'])
   })
 
+  it('finds Xenoblade figures and game suggestions under official and common names', () => {
+    for (const query of ['异度神剑', '異度神劍', '异度之刃', '異度之刃']) {
+      const ids = searchFigures(catalog, query, null).figures.map(figure => figure.id)
+      expect(ids).toHaveLength(5)
+      expect(ids).toContain('22400000002b0002')
+      expect(gameSuggestions(catalog, query, 'zh-Hans').map(option => option.label))
+        .toEqual(['异度神剑 3', '异度神剑 终极版 Nintendo Switch 2 Edition', 'Xenoblade Chronicles 3D'])
+    }
+    expect(gameSuggestions(catalog, '异度之刃3', 'zh-Hans')[0]?.label).toBe('异度神剑 3')
+    expect(searchFigures(catalog, '异度之刃 修尔克', null).figures.map(figure => figure.id)).toEqual(['22400000002b0002'])
+    expect(gameSuggestions(catalog, '银河战士4', 'zh-Hans')[0]?.label).toBe('密特罗德 究极4 穿越未知')
+  })
+
   it('suggests the individual games for a series name while filtering the franchise figures', () => {
     const zelda = gameSuggestions(catalog, '塞尔达', 'zh-Hans')
     expect(zelda.slice(0, 2).map(option => option.label)).toEqual([
