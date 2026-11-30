@@ -33,18 +33,22 @@ const label = computed(() => {
 function transmit() {
   if (reading.value || state.busy)
     return
-  error.value = ''
   if (!supportsWebBluetooth()) {
     error.value = 'unsupportedBluetooth'
     return
   }
   const figure = props.figure
-  if (generates.value && figure)
+  if (generates.value && figure) {
+    error.value = ''
     void write(key.value, () => generateDump(figure))
-  else if (continuing.value && file.value)
+  }
+  else if (continuing.value && file.value) {
+    error.value = ''
     void write(key.value, file.value.data)
-  else
+  }
+  else {
     input.value?.click()
+  }
 }
 
 async function importFile(event: Event) {
@@ -54,6 +58,7 @@ async function importFile(event: Event) {
   if (!selected || reading.value || state.busy)
     return
   reading.value = true
+  file.value = undefined
   error.value = ''
   try {
     const data = new Uint8Array(await selected.arrayBuffer())

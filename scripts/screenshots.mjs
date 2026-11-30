@@ -56,14 +56,15 @@ try {
 
   async function captureDetails() {
     await verifySearchLayout(page)
-    await page.waitForFunction(() => {
+    const visibleImages = await page.waitForFunction(() => {
       const images = [...document.querySelectorAll('[data-catalog] img, [data-detail] img')]
-        .filter(image => image.getBoundingClientRect().top < innerHeight)
-      return images.length >= 5 && images.every(image => image.complete && image.naturalWidth > 0)
+        .filter((image) => {
+          const rect = image.getBoundingClientRect()
+          return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight && image.checkVisibility()
+        })
+      return images.length >= 5 && images.every(image => image.complete && image.naturalWidth > 0) ? images : false
     }, null, { timeout: 25_000 })
-    await page.evaluate(async () => {
-      const images = [...document.querySelectorAll('[data-catalog] img, [data-detail] img')]
-        .filter(image => image.getBoundingClientRect().top < innerHeight)
+    await visibleImages.evaluate(async (images) => {
       await Promise.all(images.map(image => image.decode()))
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
     })
@@ -75,8 +76,9 @@ try {
     const button = panel.getByRole('button', { name: label, exact: true })
     await button.waitFor()
     const aligned = await button.evaluate((element) => {
-      const row = element.parentElement.getBoundingClientRect()
-      return Math.abs(row.right - element.getBoundingClientRect().right) < 1
+      const row = element.parentElement
+      const right = row.getBoundingClientRect().right - Number.parseFloat(getComputedStyle(row).paddingRight)
+      return Math.abs(right - element.getBoundingClientRect().right) < 1
     })
     if (!aligned)
       throw new Error(`Expected ${label} on the right of the details footer`)
@@ -99,8 +101,7 @@ try {
   }
 
   await search.fill('Tears of the Kingdom')
-  await page.getByRole('option', { name: /Tears of the Kingdom.*Switch/ }).first().waitFor()
-  await search.press('Enter')
+  await page.getByRole('option', { name: /Tears of the Kingdom.*Switch/ }).first().click()
   await featured.click()
   const detail = page.locator('[data-detail]')
   await detail.getByText('Mirror of Twilight Fabric', { exact: true }).waitFor()
@@ -139,6 +140,27 @@ try {
   Buffer.from('1f03010004c91e03', 'hex').copy(raw, 0x54)
   await detail.locator('input[type=file]').setInputFiles({ name: 'mismatch.bin', mimeType: 'application/octet-stream', buffer: raw })
   await detail.getByRole('alert').filter({ hasText: 'This file does not match the selected amiibo.' }).waitFor()
+
+  // Exercise file replacement without opening the browser's Bluetooth chooser.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'bluetooth', {
+      value: { requestDevice: () => Promise.reject(new DOMException('Test disconnection', 'NetworkError')) },
+    })
+  })
+  const importer = footer.locator('.global-write')
+  const input = importer.locator('input[type=file]')
+  const tag = Buffer.alloc(540)
+  tag[0x5B] = 2
+  await input.setInputFiles({ name: 'first.bin', mimeType: 'application/octet-stream', buffer: tag })
+  await importer.getByRole('alert').filter({ hasText: 'Could not complete the transfer' }).waitFor()
+  await input.setInputFiles({ name: 'invalid.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(1) })
+  const invalidFile = importer.getByRole('alert').filter({ hasText: 'Choose a 540-' })
+  await invalidFile.waitFor()
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), importer.getByRole('button').click()])
+  await chooser.setFiles([])
+  await invalidFile.waitFor()
+  if (await importer.getByText('first.bin', { exact: true }).isVisible())
+    throw new Error('Cancelling file replacement restored the previous file')
 
   const mobile = await browser.newPage({ locale: 'en-US', viewport: { width: 390, height: 844 } })
   mobile.on('pageerror', error => errors.push(error.message))
