@@ -1,0 +1,399 @@
+{
+  "Fire Emblem: Three Houses": {
+    "url": "https://fireemblemwiki.org/wiki/Garreg_Mach_Monastery#amiibo_Gazebo",
+    "entries": {
+      "2106000003601202": ["Alm"],
+      "2107000003611202": ["Celica"],
+      "21000000000b0002": ["Marth"],
+      "2101000000180002": ["Ike"],
+      "21030000002a0002": ["Robin"],
+      "2102000000290002": ["Lucina"],
+      "2104000002520002": ["Roy"],
+      "21050000025a0002": ["Corrin"],
+      "2105010003630002": ["Corrin2"],
+      "21080000036f1202": ["Chrom"],
+      "2108000003880002": ["Chrom"],
+      "2109000003701202": ["Tiki"]
+    },
+    "shared": ["holyTomb"],
+    "rewards": {
+      "Marth": {
+        "name": "The Time to Act",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "決起のとき"
+        }
+      },
+      "Ike": {
+        "name": "Eternal Bond",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "絆永久に"
+        }
+      },
+      "Robin": {
+        "name": "Id (Purpose)",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "「Ｉ」～為"
+        }
+      },
+      "Lucina": {
+        "name": "Conquest (Ablaze)",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "遠征～炎"
+        }
+      },
+      "Roy": {
+        "name": "Beneath a New Light (Roy's Courage)",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "新たなる光の下へ（ロイの勇気）"
+        }
+      },
+      "Alm": {
+        "name": "March to Deliverance",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "解放への勇進"
+        }
+      },
+      "Celica": {
+        "name": "With Mila's Divine Protection",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "ミラの加護とともに"
+        }
+      },
+      "Corrin": {
+        "name": "Alight (Storm)",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "光射す彼方へ～颯"
+        }
+      },
+      "Corrin2": {
+        "name": "A Dark Fall (Fire)",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "譬え闇に堕ちるとも～焔"
+        }
+      },
+      "Chrom": {
+        "name": "Destiny (Ablaze)",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "宿命～炎"
+        }
+      },
+      "Tiki": {
+        "name": "The World Tree",
+        "note": "feAuxiliaryMusic",
+        "names": {
+          "ja": "世界樹"
+        }
+      },
+      "holyTomb": {
+        "name": "Holy Tomb",
+        "note": "feHolyTomb",
+        "names": {
+          "ja": "聖墓"
+        }
+      }
+    }
+  },
+  "Fire Emblem Engage": {
+    "url": "https://serenesforest.net/engage/somniel/amiibo-gazebo/",
+    "entries": {
+      "2106000003601202": [],
+      "2107000003611202": [],
+      "21000000000b0002": [],
+      "2101000000180002": [],
+      "21030000002a0002": [],
+      "2102000000290002": [],
+      "2104000002520002": [],
+      "21050000025a0002": [],
+      "2105010003630002": [],
+      "21080000036f1202": [],
+      "2108000003880002": [],
+      "2109000003701202": [],
+      "210b000003a50002": []
+    },
+    "shared": ["fashion", "music", "relay"],
+    "rewards": {
+      "fashion": {
+        "name": "Fashion Ticket",
+        "note": "feFashionTicket",
+        "names": {
+          "ja": "衣装交換チケット"
+        }
+      },
+      "music": {
+        "name": "Music Ticket",
+        "note": "feMusicTicket",
+        "names": {
+          "ja": "楽曲交換チケット"
+        }
+      },
+      "relay": {
+        "name": "Relay Ticket",
+        "note": "feRelayTicket",
+        "names": {
+          "ja": "繋戦開始チケット"
+        }
+      }
+    }
+  },
+  "Fire Emblem Echoes: Shadows of Valentia": {
+    "url": "https://serenesforest.net/fire-emblem-echoes-shadows-valentia/miscellaneous/amiibo/",
+    "entries": {
+      "2106000003601202": ["duma", "dumaHelm", "dumaShield", "savedHero"],
+      "2107000003611202": ["mila", "milaRing", "milaBow", "milaDiadem", "savedHero"],
+      "21000000000b0002": ["hero"],
+      "2101000000180002": ["hero"],
+      "21030000002a0002": ["hero"],
+      "2102000000290002": ["hero"],
+      "2104000002520002": ["hero"],
+      "21050000025a0002": ["hero"],
+      "2105010003630002": ["hero"]
+    },
+    "rewards": {
+      "duma": {
+        "name": "Duma's Ordeals",
+        "note": "feDungeon"
+      },
+      "dumaHelm": {
+        "name": "Duma's Helm",
+        "note": "feTrialCompletion"
+      },
+      "dumaShield": {
+        "name": "Duma's Shield",
+        "note": "feTrialDrop"
+      },
+      "mila": {
+        "name": "Mila's Ordeals",
+        "note": "feDungeon"
+      },
+      "milaRing": {
+        "name": "Mila's Ring",
+        "note": "feTrialCompletion"
+      },
+      "milaBow": {
+        "name": "Mila's Bow",
+        "note": "feTrialCompletion"
+      },
+      "milaDiadem": {
+        "name": "Mila's Diadem",
+        "note": "feTrialDrop"
+      },
+      "savedHero": {
+        "name": "Illusory hero",
+        "note": "feSavedHero",
+        "names": {
+          "zh-Hans": "幻影士兵",
+          "zh-Hant": "幻影士兵",
+          "ja": "幻影兵士",
+          "ko": "환영 병사"
+        }
+      },
+      "hero": {
+        "name": "Illusory hero",
+        "note": "feHero",
+        "names": {
+          "zh-Hans": "幻影士兵",
+          "zh-Hant": "幻影士兵",
+          "ja": "幻影兵士",
+          "ko": "환영 병사"
+        }
+      }
+    }
+  },
+  "Fire Emblem Fates": {
+    "url": "https://fireemblemwiki.org/wiki/Amiibo#Fire_Emblem_Fates",
+    "entries": {
+      "21000000000b0002": ["Marth", "Marth1", "Marth2"],
+      "2101000000180002": ["Ike", "Ike1", "Ike2"],
+      "21030000002a0002": ["Robin", "Robin1", "Robin2"],
+      "2102000000290002": ["Lucina", "Lucina1", "Lucina2"]
+    },
+    "rewards": {
+      "Marth": {
+        "name": "Marth",
+        "note": "feRecruit",
+        "names": {
+          "zh-Hans": "马尔斯",
+          "zh-Hant": "馬爾斯",
+          "ja": "マルス",
+          "ko": "마르스"
+        }
+      },
+      "Marth1": {
+        "name": "Marth's Tiara",
+        "note": "feAccessory"
+      },
+      "Marth2": {
+        "name": "Dragon Hairpin",
+        "note": "feAccessory"
+      },
+      "Ike": {
+        "name": "Ike",
+        "note": "feRecruit",
+        "names": {
+          "zh-Hans": "艾克",
+          "zh-Hant": "艾克",
+          "ja": "アイク",
+          "ko": "아이크"
+        }
+      },
+      "Ike1": {
+        "name": "Ike's Pauldron",
+        "note": "feAccessory"
+      },
+      "Ike2": {
+        "name": "Yune Pauldron",
+        "note": "feAccessory"
+      },
+      "Robin": {
+        "name": "Robin",
+        "note": "feRecruit",
+        "names": {
+          "zh-Hans": "鲁弗莱",
+          "zh-Hant": "魯弗萊",
+          "ja": "ルフレ",
+          "ko": "러플레"
+        }
+      },
+      "Robin1": {
+        "name": "Dragon Feather",
+        "note": "feAccessory"
+      },
+      "Robin2": {
+        "name": "Robin's Books",
+        "note": "feAccessory"
+      },
+      "Lucina": {
+        "name": "Lucina",
+        "note": "feRecruit",
+        "names": {
+          "zh-Hans": "露琪娜",
+          "zh-Hant": "露琪娜",
+          "ja": "ルキナ",
+          "ko": "루키나"
+        }
+      },
+      "Lucina1": {
+        "name": "Bear Hat",
+        "note": "feAccessory"
+      },
+      "Lucina2": {
+        "name": "Butterfly Mask",
+        "note": "feAccessory"
+      }
+    }
+  },
+  "Fire Emblem Warriors": {
+    "url": "https://fireemblemwiki.org/wiki/Amiibo#Fire_Emblem_Warriors",
+    "entries": {
+      "2106000003601202": ["randomWeapon"],
+      "2107000003611202": ["sword"],
+      "21000000000b0002": ["sword"],
+      "2101000000180002": ["randomWeapon"],
+      "21030000002a0002": ["tome"],
+      "2102000000290002": ["sword"],
+      "2104000002520002": ["randomWeapon"],
+      "21050000025a0002": ["sword"],
+      "2105010003630002": ["sword"],
+      "21080000036f1202": ["trainingSword", "sword"],
+      "2108000003880002": ["trainingSword", "sword"],
+      "2109000003701202": ["tikiTear", "dragonstone"]
+    },
+    "rewards": {
+      "trainingSword": {
+        "name": "Chrom's Training Sword",
+        "note": "feFirstWarriorsScan",
+        "names": {
+          "ja": "クロムの模擬剣"
+        }
+      },
+      "tikiTear": {
+        "name": "Tiki's Tear",
+        "note": "feFirstWarriorsScan",
+        "names": {
+          "ja": "チキの涙"
+        }
+      },
+      "sword": {
+        "name": "Sword",
+        "note": "feRandomWeapon",
+        "names": {
+          "zh-Hans": "剑",
+          "zh-Hant": "劍",
+          "ja": "剣",
+          "ko": "검"
+        }
+      },
+      "tome": {
+        "name": "Tome",
+        "note": "feRandomWeapon",
+        "names": {
+          "zh-Hans": "魔道书",
+          "zh-Hant": "魔道書",
+          "ja": "魔道書",
+          "ko": "마도서"
+        }
+      },
+      "dragonstone": {
+        "name": "Dragonstone",
+        "note": "feRandomWeapon",
+        "names": {
+          "zh-Hans": "龙石",
+          "zh-Hant": "龍石",
+          "ja": "竜石",
+          "ko": "용석"
+        }
+      },
+      "randomWeapon": {
+        "name": "Random weapon",
+        "note": "feRandomWeapon",
+        "names": {
+          "zh-Hans": "随机武器",
+          "zh-Hant": "隨機武器",
+          "ja": "ランダムな武器",
+          "ko": "무작위 무기"
+        }
+      }
+    }
+  },
+  "Fire Emblem Warriors: Three Hopes": {
+    "url": "https://www.nintendo.com/tw/fe_fs/",
+    "entries": {
+      "2106000003601202": [],
+      "2107000003611202": [],
+      "21000000000b0002": [],
+      "2101000000180002": [],
+      "21030000002a0002": [],
+      "2102000000290002": [],
+      "2104000002520002": [],
+      "21050000025a0002": [],
+      "2105010003630002": [],
+      "21080000036f1202": [],
+      "2108000003880002": [],
+      "2109000003701202": [],
+      "210b000003a50002": []
+    },
+    "shared": ["roll"],
+    "rewards": {
+      "roll": {
+        "name": "Random weapon, item, or gold",
+        "note": "feThreeHopes",
+        "names": {
+          "zh-Hans": "随机武器、道具或金币",
+          "zh-Hant": "隨機武器、道具或金幣",
+          "ja": "武器・アイテム・お金",
+          "ko": "무작위 무기, 아이템 또는 골드"
+        }
+      }
+    }
+  }
+}

@@ -86,6 +86,24 @@ describe('amiibo catalog', () => {
     ]))
   })
 
+  it('indexes the distinct Three Houses music rewards for each Corrin figure', () => {
+    const game = catalog.games.findIndex(game => game.name === 'Fire Emblem: Three Houses')
+    const { figures: male } = searchFigures(catalog, 'Alight (Storm)', game)
+    const { figures: female } = searchFigures(catalog, '譬え闇に堕ちるとも～焔', game)
+    expect(male.map(figure => figure.id)).toEqual(['21050000025a0002'])
+    expect(female.map(figure => figure.id)).toEqual(['2105010003630002'])
+  })
+
+  it('covers the Fire Emblem figures already linked to each game in the catalog', () => {
+    for (const figure of catalog.figures) {
+      for (const [index] of figure.games ?? []) {
+        const game = catalog.games[index]!.name
+        if (/^Fire Emblem[ :]/.test(game))
+          expect(figureRewards(figure.id, game)?.items.every(item => Boolean(item?.name))).toBe(true)
+      }
+    }
+  })
+
   it('provides New Horizons effects for both catalog editions', () => {
     const [game] = gameSuggestions(catalog, newHorizons, 'en')
     const { figures } = searchFigures(catalog, '', game!.game!)
