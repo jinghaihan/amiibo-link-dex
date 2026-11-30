@@ -3,6 +3,7 @@ import type { Catalog, Figure, Locale, Suggestion } from './domain/catalog'
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CatalogSearch from './components/catalog-search.vue'
+import FigureActions from './components/figure-actions.vue'
 import FigureDetail from './components/figure-detail.vue'
 import { figureKey, figureName, filterFigures, gameName, gameSuggestions, loadCatalog, matchFigure } from './domain/catalog'
 
@@ -24,12 +25,17 @@ const suggestions = computed<Suggestion[]>(() => {
   return [
     ...(game.value === null ? gameSuggestions(catalog.value, query.value, language.value) : []),
     ...results.value.filter(figure => matchFigure(figure, query.value)).slice(0, 5).map(figure => ({
-      key: `figure:${figureKey(figure)}`, kind: 'figure' as const, label: figureName(figure, language.value), figure,
+      key: `figure:${figureKey(figure)}`,
+      kind: 'figure' as const,
+      label: figureName(figure, language.value),
+      figure,
     })),
   ]
 })
 
-watch([query, game], () => { shown.value = 72 })
+watch([query, game], () => {
+  shown.value = 72
+})
 watch(locale, (value) => {
   localStorage.setItem('dex.locale', value)
   document.documentElement.lang = value
@@ -84,11 +90,19 @@ async function closeDetail() {
       v-model="query" :options="suggestions" :active-game="currentGame && gameName(currentGame, language)"
       @select="select" @clear-game="game = null"
     />
-    <p v-if="failed" class="empty-state">{{ t('unavailable') }} <button class="button" type="button" @click="load">{{ t('retry') }}</button></p>
-    <p v-else-if="!catalog" role="status" class="empty-state">{{ t('loading') }}</p>
+    <p v-if="failed" class="empty-state">
+      {{ t('unavailable') }} <button class="button" type="button" @click="load">
+        {{ t('retry') }}
+      </button>
+    </p>
+    <p v-else-if="!catalog" role="status" class="empty-state">
+      {{ t('loading') }}
+    </p>
     <div v-else class="workspace" :class="{ 'with-detail': selected }">
       <section class="collection" :aria-label="t('figures')">
-        <p v-if="!results.length" role="status" class="empty-state">{{ t('noResults') }}</p>
+        <p v-if="!results.length" role="status" class="empty-state">
+          {{ t('noResults') }}
+        </p>
         <div v-else class="catalog-grid" data-catalog>
           <button
             v-for="(figure, index) in results.slice(0, shown)" :key="figureKey(figure)" type="button"
@@ -100,9 +114,13 @@ async function closeDetail() {
             <img :src="figure.image" alt="" :loading="index < 24 ? 'eager' : 'lazy'" decoding="async" referrerpolicy="no-referrer">
           </button>
         </div>
-        <button v-if="shown < results.length" ref="more" type="button" class="button show-more" @click="shown += 72">{{ t('more') }}</button>
+        <button v-if="shown < results.length" ref="more" type="button" class="button show-more" @click="shown += 72">
+          {{ t('more') }}
+        </button>
       </section>
-      <FigureDetail v-if="selected" :figure="selected" :catalog="catalog" :game-index="game" @close="closeDetail" />
+      <FigureDetail v-if="selected" :figure="selected" :catalog="catalog" :game-index="game" @close="closeDetail">
+        <FigureActions :key="figureKey(selected)" :figure="selected" />
+      </FigureDetail>
     </div>
     <button class="locale-button" type="button" :aria-label="t('language')" @click="locale = language === 'en' ? 'zh-Hans' : 'en'">
       <span class="i-lucide-languages" aria-hidden="true" /> {{ language === 'en' ? '简体中文' : 'English' }}
