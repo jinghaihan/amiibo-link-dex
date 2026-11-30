@@ -99,9 +99,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 }
 .detail-actions { display: grid; gap: 9px; flex: none; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--geist-background-100); }
 .detail-actions p { margin: 0; font-size: 12px; line-height: 1.5; }
-.detail-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
-.detail-buttons .primary { margin-left: auto; }
-.detail-buttons .primary:first-child { margin-left: 0; }
+.detail-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 .file-status { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .file-status > span { flex: none; }
 .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--geist-green-900); }

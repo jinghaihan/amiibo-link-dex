@@ -45,6 +45,17 @@ try {
     console.log(name)
   }
 
+  async function verifyPrimaryAction(panel, label) {
+    const button = panel.getByRole('button', { name: label, exact: true })
+    await button.waitFor()
+    const aligned = await button.evaluate((element) => {
+      const row = element.parentElement.getBoundingClientRect()
+      return Math.abs(row.right - element.getBoundingClientRect().right) < 1
+    })
+    if (!aligned)
+      throw new Error(`Expected ${label} on the right of the details footer`)
+  }
+
   await capture('screenshot.png')
   await search.fill('王国之泪')
   await page.getByRole('option', { name: /王国之泪 Switch/ }).first().waitFor()
@@ -53,22 +64,25 @@ try {
   await featured.click()
   const detail = page.locator('[data-detail]')
   await detail.getByText('阴影之镜的布料', { exact: true }).waitFor()
+  await verifyPrimaryAction(detail, '导入 .bin')
   await capture('detail.png')
 
   const raw = Buffer.alloc(540)
   Buffer.from('0100000000040002', 'hex').copy(raw, 0x54)
   await detail.locator('input[type=file]').setInputFiles({ name: 'fixture.bin', mimeType: 'application/octet-stream', buffer: raw })
   await detail.getByText('fixture.bin', { exact: true }).waitFor()
+  await verifyPrimaryAction(detail, '写入钥匙扣')
   await page.reload({ waitUntil: 'domcontentloaded' })
   await featured.click()
   await detail.getByText('fixture.bin', { exact: true }).waitFor()
 
-  const mobile = await context.newPage()
-  await mobile.setViewportSize({ width: 390, height: 844 })
+  const mobile = await browser.newPage({ locale: 'zh-CN', viewport: { width: 390, height: 844 } })
   mobile.on('pageerror', error => errors.push(error.message))
   await mobile.goto(base, { timeout: 20_000, waitUntil: 'domcontentloaded' })
   await mobile.locator('[data-figure="0100000000040002"]').click({ timeout: 12_000 })
-  await mobile.getByText('阴影之镜的布料', { exact: true }).waitFor({ timeout: 12_000 })
+  const mobileDetail = mobile.locator('[data-detail]')
+  await mobileDetail.getByText('阴影之镜的布料', { exact: true }).waitFor({ timeout: 12_000 })
+  await verifyPrimaryAction(mobileDetail, '导入 .bin')
   if (await mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
     throw new Error('Horizontal overflow on mobile')
   if (!(await cards.count()) || errors.length)
