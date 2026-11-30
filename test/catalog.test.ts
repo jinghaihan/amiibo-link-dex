@@ -94,6 +94,16 @@ describe('amiibo catalog', () => {
     expect(female.map(figure => figure.id)).toEqual(['2105010003630002'])
   })
 
+  it('finds Splatoon gear in the game languages and keeps Raiders outfits separate', () => {
+    const bigMan = '0809000004350402'
+    const raidersBigMan = '0809000004f90402'
+    const splatoon3 = catalog.games.findIndex(game => game.name === 'Splatoon 3')
+    for (const query of ['Manta Mask', '曼蛇的面具'])
+      expect(searchFigures(catalog, query, splatoon3).figures.map(figure => figure.id).sort()).toEqual([bigMan, raidersBigMan])
+    expect(figureRewards(bigMan, 'Splatoon Raiders')?.items[0]?.name).toBe('Bite Waders')
+    expect(figureRewards(raidersBigMan, 'Splatoon Raiders')?.items[0]?.name).toBe('Manta Fighting Gear')
+  })
+
   it('finds Fire Emblem characters by Chinese series aliases across amiibo lines', () => {
     for (const query of ['火焰纹章', '火焰之纹章', '火纹', '火紋']) {
       const { figures } = searchFigures(catalog, query, null)

@@ -1,5 +1,6 @@
 import type { Locale } from './languages'
 import fireEmblemData from './fire-emblem-rewards.json'
+import splatoonData from './splatoon-rewards.json'
 import rewardData from './zelda-rewards.json'
 
 type LocalizedNames = Partial<Record<Locale, string>>
@@ -16,21 +17,21 @@ const games: Record<string, GameRewards> = {
   'The Legend of Zelda: Tears of the Kingdom': rewardData.totk,
 }
 
-const fireEmblem: Record<string, {
+const curatedGames: Record<string, {
   url: string
   entries: Record<string, string[]>
   shared?: string[]
   rewards: Record<string, Reward>
-}> = fireEmblemData
+}> = { ...fireEmblemData, ...splatoonData }
 
 export function figureRewards(id: string, game: string) {
-  const fireEmblemGame = fireEmblem[game]
-  if (fireEmblemGame) {
-    const keys = fireEmblemGame.entries[id]
+  const curated = curatedGames[game]
+  if (curated) {
+    const keys = curated.entries[id]
     if (!keys)
       return undefined
-    const items = [...keys, ...(fireEmblemGame.shared ?? [])].map(key => fireEmblemGame.rewards[key]!)
-    return { url: fireEmblemGame.url, items }
+    const items = [...keys, ...(curated.shared ?? [])].map(key => curated.rewards[key]!)
+    return { url: curated.url, items }
   }
 
   const data = games[game]

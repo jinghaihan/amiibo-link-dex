@@ -1,0 +1,1163 @@
+{
+  "Splatoon": {
+    "url": "https://splatoonwiki.org/wiki/Amiibo#Splatoon_4",
+    "entries": {
+      "0800010003820002": ["Squid Hairclip", "School Uniform", "School Shoes", "amiibo challenges"],
+      "08000100003e0402": ["Squid Hairclip", "School Uniform", "School Shoes", "amiibo challenges"],
+      "08000200003f0402": ["Samurai Helmet", "Samurai Jacket", "Samurai Shoes", "amiibo challenges"],
+      "08010000025d0402": ["Bomb Rush Blush"],
+      "0801000004360402": ["Bomb Rush Blush"],
+      "08020000025e0402": ["Tide Goes Out"],
+      "0802000004370402": ["Tide Goes Out"],
+      "0800030000400402": ["Power Mask", "Power Armor", "Power Boots", "amiibo challenges"],
+      "0800030002610402": ["Power Mask", "Power Armor", "Power Boots", "amiibo challenges"],
+      "0800020002600402": ["Samurai Helmet", "Samurai Jacket", "Samurai Shoes", "amiibo challenges"],
+      "08000300036b0402": ["Power Mask", "Power Armor", "Power Boots", "amiibo challenges"],
+      "0800010003690402": ["Squid Hairclip", "School Uniform", "School Shoes", "amiibo challenges"],
+      "08000100025f0402": ["Squid Hairclip", "School Uniform", "School Shoes", "amiibo challenges"],
+      "08000200036a0402": ["Samurai Helmet", "Samurai Jacket", "Samurai Shoes", "amiibo challenges"]
+    },
+    "rewards": {
+      "Squid Hairclip": {
+        "name": "Squid Hairclip",
+        "note": "splatWiiUChallenge"
+      },
+      "School Uniform": {
+        "name": "School Uniform",
+        "note": "splatWiiUChallenge"
+      },
+      "School Shoes": {
+        "name": "School Shoes",
+        "note": "splatWiiUChallenge"
+      },
+      "amiibo challenges": {
+        "name": "amiibo challenges",
+        "note": "splatOriginalChallenges",
+        "names": {
+          "zh-Hans": "amiibo 挑战",
+          "zh-Hant": "amiibo 挑戰",
+          "ja": "amiiboチャレンジ",
+          "ko": "amiibo 챌린지"
+        }
+      },
+      "Samurai Helmet": {
+        "name": "Samurai Helmet",
+        "note": "splatWiiUChallenge"
+      },
+      "Samurai Jacket": {
+        "name": "Samurai Jacket",
+        "note": "splatWiiUChallenge"
+      },
+      "Samurai Shoes": {
+        "name": "Samurai Shoes",
+        "note": "splatWiiUChallenge"
+      },
+      "Bomb Rush Blush": {
+        "name": "Bomb Rush Blush",
+        "note": "splatConcert"
+      },
+      "Tide Goes Out": {
+        "name": "Tide Goes Out",
+        "note": "splatConcert"
+      },
+      "Power Mask": {
+        "name": "Power Mask",
+        "note": "splatWiiUChallenge"
+      },
+      "Power Armor": {
+        "name": "Power Armor",
+        "note": "splatWiiUChallenge"
+      },
+      "Power Boots": {
+        "name": "Power Boots",
+        "note": "splatWiiUChallenge"
+      }
+    }
+  },
+  "Splatoon 2": {
+    "url": "https://splatoonwiki.org/wiki/Amiibo#Splatoon_2_2",
+    "entries": {
+      "0800010004150402": ["Squid Clip-Ons", "School Cardigan", "Fringed Loafers"],
+      "0800010003820002": ["Squid Hairclip", "School Uniform", "School Shoes"],
+      "08050200038f0402": ["Steel Helm", "Steel Platemail", "Steel Greaves"],
+      "08050100038e0402": ["Enchanted Hat", "Enchanted Robe", "Enchanted Boots"],
+      "08000100003e0402": ["Squid Hairclip", "School Uniform", "School Shoes"],
+      "08000200003f0402": ["Samurai Helmet", "Samurai Jacket", "Samurai Shoes"],
+      "08010000025d0402": ["Hero Headset Replica", "Hero Jacket Replica", "Hero Runner Replicas"],
+      "0801000004360402": ["Hero Headset Replica", "Hero Jacket Replica", "Hero Runner Replicas"],
+      "08020000025e0402": ["Armor Helmet Replica", "Armor Jacket Replica", "Armor Boot Replicas"],
+      "0802000004370402": ["Armor Helmet Replica", "Armor Jacket Replica", "Armor Boot Replicas"],
+      "0800030000400402": ["Power Mask", "Power Armor", "Power Boots"],
+      "0800030002610402": ["Power Mask", "Power Armor", "Power Boots"],
+      "0803000003760402": ["Pearlescent Crown", "Pearlescent Hoodie", "Pearlescent Kicks"],
+      "0800020002600402": ["Samurai Helmet", "Samurai Jacket", "Samurai Shoes"],
+      "08000300036b0402": ["Power Mask Mk I", "Power Armor Mk I", "Power Boots Mk I"],
+      "0800010003690402": ["Squid Clip-Ons", "School Cardigan", "Fringed Loafers"],
+      "08000100025f0402": ["Squid Hairclip", "School Uniform", "School Shoes"],
+      "08050200041b0402": ["Steel Helm", "Steel Platemail", "Steel Greaves"],
+      "08000200036a0402": ["Squinja Mask", "Squinja Suit", "Squinja Boots"],
+      "0804000003770402": ["Marinated Headphones", "Marinated Top", "Marinated Slip-Ons"],
+      "0805030003900402": ["Fresh Fish Head", "Fresh Fish Gloves", "Fresh Fish Feet"]
+    },
+    "rewards": {
+      "Squid Clip-Ons": {
+        "name": "Squid Clip-Ons",
+        "note": "splatFirst"
+      },
+      "School Cardigan": {
+        "name": "School Cardigan",
+        "note": "splatTen"
+      },
+      "Fringed Loafers": {
+        "name": "Fringed Loafers",
+        "note": "splatTwenty"
+      },
+      "Squid Hairclip": {
+        "name": "Squid Hairclip",
+        "note": "splatFirst"
+      },
+      "School Uniform": {
+        "name": "School Uniform",
+        "note": "splatTen"
+      },
+      "School Shoes": {
+        "name": "School Shoes",
+        "note": "splatTwenty"
+      },
+      "Steel Helm": {
+        "name": "Steel Helm",
+        "note": "splatFirst"
+      },
+      "Steel Platemail": {
+        "name": "Steel Platemail",
+        "note": "splatTen"
+      },
+      "Steel Greaves": {
+        "name": "Steel Greaves",
+        "note": "splatTwenty"
+      },
+      "Enchanted Hat": {
+        "name": "Enchanted Hat",
+        "note": "splatFirst"
+      },
+      "Enchanted Robe": {
+        "name": "Enchanted Robe",
+        "note": "splatTen"
+      },
+      "Enchanted Boots": {
+        "name": "Enchanted Boots",
+        "note": "splatTwenty"
+      },
+      "Samurai Helmet": {
+        "name": "Samurai Helmet",
+        "note": "splatFirst"
+      },
+      "Samurai Jacket": {
+        "name": "Samurai Jacket",
+        "note": "splatTen"
+      },
+      "Samurai Shoes": {
+        "name": "Samurai Shoes",
+        "note": "splatTwenty"
+      },
+      "Hero Headset Replica": {
+        "name": "Hero Headset Replica",
+        "note": "splatFirst"
+      },
+      "Hero Jacket Replica": {
+        "name": "Hero Jacket Replica",
+        "note": "splatTen"
+      },
+      "Hero Runner Replicas": {
+        "name": "Hero Runner Replicas",
+        "note": "splatTwenty"
+      },
+      "Armor Helmet Replica": {
+        "name": "Armor Helmet Replica",
+        "note": "splatFirst"
+      },
+      "Armor Jacket Replica": {
+        "name": "Armor Jacket Replica",
+        "note": "splatTen"
+      },
+      "Armor Boot Replicas": {
+        "name": "Armor Boot Replicas",
+        "note": "splatTwenty"
+      },
+      "Power Mask": {
+        "name": "Power Mask",
+        "note": "splatFirst"
+      },
+      "Power Armor": {
+        "name": "Power Armor",
+        "note": "splatTen"
+      },
+      "Power Boots": {
+        "name": "Power Boots",
+        "note": "splatTwenty"
+      },
+      "Pearlescent Crown": {
+        "name": "Pearlescent Crown",
+        "note": "splatFirst"
+      },
+      "Pearlescent Hoodie": {
+        "name": "Pearlescent Hoodie",
+        "note": "splatTen"
+      },
+      "Pearlescent Kicks": {
+        "name": "Pearlescent Kicks",
+        "note": "splatTwenty"
+      },
+      "Power Mask Mk I": {
+        "name": "Power Mask Mk I",
+        "note": "splatFirst"
+      },
+      "Power Armor Mk I": {
+        "name": "Power Armor Mk I",
+        "note": "splatTen"
+      },
+      "Power Boots Mk I": {
+        "name": "Power Boots Mk I",
+        "note": "splatTwenty"
+      },
+      "Squinja Mask": {
+        "name": "Squinja Mask",
+        "note": "splatFirst"
+      },
+      "Squinja Suit": {
+        "name": "Squinja Suit",
+        "note": "splatTen"
+      },
+      "Squinja Boots": {
+        "name": "Squinja Boots",
+        "note": "splatTwenty"
+      },
+      "Marinated Headphones": {
+        "name": "Marinated Headphones",
+        "note": "splatFirst"
+      },
+      "Marinated Top": {
+        "name": "Marinated Top",
+        "note": "splatTen"
+      },
+      "Marinated Slip-Ons": {
+        "name": "Marinated Slip-Ons",
+        "note": "splatTwenty"
+      },
+      "Fresh Fish Head": {
+        "name": "Fresh Fish Head",
+        "note": "splatFirst"
+      },
+      "Fresh Fish Gloves": {
+        "name": "Fresh Fish Gloves",
+        "note": "splatTen"
+      },
+      "Fresh Fish Feet": {
+        "name": "Fresh Fish Feet",
+        "note": "splatTwenty"
+      },
+      "Saved gear and controls": {
+        "name": "Saved gear and controls",
+        "note": "splatLoadout",
+        "names": {
+          "zh-Hans": "保存装备与操作设置",
+          "zh-Hant": "儲存裝備與操作設定",
+          "ja": "ギアと操作設定の保存",
+          "ko": "기어 및 조작 설정 저장"
+        }
+      },
+      "Photos with the character": {
+        "name": "Photos with the character",
+        "note": "splatPhoto",
+        "names": {
+          "zh-Hans": "与角色合照",
+          "zh-Hant": "與角色合照",
+          "ja": "キャラクターとの写真撮影",
+          "ko": "캐릭터와 사진 촬영"
+        }
+      }
+    },
+    "shared": ["Saved gear and controls", "Photos with the character"]
+  },
+  "Splatoon 3": {
+    "url": "https://splatoonwiki.org/wiki/Amiibo#Splatoon_3_2",
+    "entries": {
+      "0800010004150402": ["Knotty Bois", "Schoolyard Scrap Jack", "Boss Floss"],
+      "0807000004330402": ["Faux Sharkskin Platfins", "Chomp Top", "Hohojiro Mask", "Grand Festival Grounds"],
+      "0808000004340402": ["Eel Heel Socks", "Eelneck Tank", "Onaga Mask", "Grand Festival Grounds"],
+      "0809000004350402": ["Big Muds", "Big Slick", "Manta Mask", "Grand Festival Grounds"],
+      "0807000004f70402": ["Faux Sharkskin Platfins", "Chomp Top", "Hohojiro Mask", "Grand Festival Grounds"],
+      "0808000004f80402": ["Eel Heel Socks", "Eelneck Tank", "Onaga Mask", "Grand Festival Grounds"],
+      "0809000004f90402": ["Big Muds", "Big Slick", "Manta Mask", "Grand Festival Grounds"],
+      "08060100041c0402": ["Chaos Kicks", "Chaos Commander Suit", "Chaos Helm"],
+      "0800010003820002": ["School Shoes + Hi Socks", "Base School Shoes", "School Uniform A", "School Uniform B", "Squid Hairclip"],
+      "08050200038f0402": ["Steel Greaves", "Steel Platemail", "Steel Helm"],
+      "08050100038e0402": ["Enchanted Boots", "Enchanted Robe A", "Enchanted Robe B", "Enchanted Hat"],
+      "08000100003e0402": ["School Shoes + Hi Socks", "Base School Shoes", "School Uniform A", "School Uniform B", "Squid Hairclip"],
+      "08000200003f0402": ["Samurai Shoes", "Samurai Jacket", "Samurai Helmet"],
+      "08010000025d0402": ["Hero Runner Replicas", "Hero Jacket Replica", "Hero Headset Replica", "Grand Festival Grounds"],
+      "0801000004360402": ["Survival Footwrap Replicas", "Survival Suit Replica", "Hero Grip Replica", "Grand Festival Grounds"],
+      "08020000025e0402": ["Armor Boot Replicas", "Armor Jacket Replica", "Armor Helmet Replica", "Grand Festival Grounds"],
+      "0802000004370402": ["Captain's Flip-Flop Replicas", "Captain's Poncho Replica", "Captain's Cap Replica", "Grand Festival Grounds"],
+      "0800030000400402": ["Power Boots", "Power Armor", "Power Mask"],
+      "0800030002610402": ["Power Boots", "Power Armor", "Power Mask"],
+      "0803000003760402": ["Pearlescent Kicks", "Pearlescent Hoodie", "Pearlescent Crown S", "Pearlescent Crown L", "Grand Festival Grounds"],
+      "0803000004380402": ["World Tour Boots", "World Tour Puffy Coat", "World Tour Crown", "Grand Festival Grounds"],
+      "0800020002600402": ["Samurai Shoes", "Samurai Jacket", "Samurai Helmet"],
+      "08000300036b0402": ["Power Boots Mk I", "Power Armor Mk I", "Power Mask Mk I"],
+      "0800010003690402": ["Baggy-Sock Fringe Loafs", "Base Fringed Loafers", "School Cardigan A", "School Cardigan B", "Squid Clip-Ons"],
+      "08000100025f0402": ["School Shoes + Hi Socks", "Base School Shoes", "School Uniform A", "School Uniform B", "Squid Hairclip"],
+      "08050200041b0402": ["Kick Dampeners", "Black-Belt Gi", "Sushi Sous-Chef Band"],
+      "08000200036a0402": ["Squinja Boots", "Squinja Suit", "Squinja Mask Mk I", "Squinja Mask Mk II"],
+      "0804000003770402": ["Marinated Slip-Ons", "Marinated Top", "Marinated Headphones", "Grand Festival Grounds"],
+      "0804000004390402": ["World Tour Heels", "World Tour Jacket", "World Tour Headphones", "Grand Festival Grounds"],
+      "0805030003900402": ["Fresh Fish Feet", "Fresh Fish Gloves", "Fresh Fish Head"]
+    },
+    "rewards": {
+      "Knotty Bois": {
+        "name": "Knotty Bois",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "韦驮天绑带凉鞋",
+          "zh-Hant": "韋駄天綁帶涼鞋",
+          "ja": "イダテンヒモサン",
+          "ko": "짚신"
+        }
+      },
+      "Schoolyard Scrap Jack": {
+        "name": "Schoolyard Scrap Jack",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "鱿鱼丝校服",
+          "zh-Hant": "魷魚絲校服",
+          "ja": "サキイカガクラン",
+          "ko": "오징어채 학생복"
+        }
+      },
+      "Boss Floss": {
+        "name": "Boss Floss",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "奶嘴骨",
+          "zh-Hant": "奶嘴骨",
+          "ja": "オシャブリボーン",
+          "ko": "생선뼈"
+        }
+      },
+      "Faux Sharkskin Platfins": {
+        "name": "Faux Sharkskin Platfins",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "颊白的木屐",
+          "zh-Hant": "頰白的木屐",
+          "ja": "ホホジロノポックリ",
+          "ko": "호호지로 나막신"
+        }
+      },
+      "Chomp Top": {
+        "name": "Chomp Top",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "颊白的羽衣",
+          "zh-Hant": "頰白的羽衣",
+          "ja": "ホホジロノハゴロモ",
+          "ko": "호호지로 상의"
+        }
+      },
+      "Hohojiro Mask": {
+        "name": "Hohojiro Mask",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "颊白的面具",
+          "zh-Hant": "頰白的面具",
+          "ja": "ホホジロノオモテ",
+          "ko": "호호지로 가면"
+        }
+      },
+      "Grand Festival Grounds": {
+        "name": "Grand Festival Grounds",
+        "note": "splatFestival",
+        "names": {
+          "zh-Hans": "盛大祭典会场",
+          "zh-Hant": "盛大祭典會場",
+          "ja": "グランドフェスティバル会場",
+          "ko": "그랜드 페스티벌 회장"
+        }
+      },
+      "Eel Heel Socks": {
+        "name": "Eel Heel Socks",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "翁长的足袋",
+          "zh-Hant": "翁長的足袋",
+          "ja": "オナガノタビ",
+          "ko": "오나가 양말"
+        }
+      },
+      "Eelneck Tank": {
+        "name": "Eelneck Tank",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "翁长的羽衣",
+          "zh-Hant": "翁長的羽衣",
+          "ja": "オナガノハゴロモ",
+          "ko": "오나가 상의"
+        }
+      },
+      "Onaga Mask": {
+        "name": "Onaga Mask",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "翁长的面具",
+          "zh-Hant": "翁長的面具",
+          "ja": "オナガノオモテ",
+          "ko": "오나가 가면"
+        }
+      },
+      "Big Muds": {
+        "name": "Big Muds",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "曼蛇的长靴",
+          "zh-Hant": "曼蛇的長靴",
+          "ja": "マンダノナガグツ",
+          "ko": "만다 장화"
+        }
+      },
+      "Big Slick": {
+        "name": "Big Slick",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "曼蛇的雨衣",
+          "zh-Hant": "曼蛇的雨衣",
+          "ja": "マンダノカッパ",
+          "ko": "만다 우의"
+        }
+      },
+      "Manta Mask": {
+        "name": "Manta Mask",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "曼蛇的面具",
+          "zh-Hant": "曼蛇的面具",
+          "ja": "マンダノオモテ",
+          "ko": "만다 가면"
+        }
+      },
+      "Chaos Kicks": {
+        "name": "Chaos Kicks",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "狂战士胫甲",
+          "zh-Hant": "狂戰士脛甲",
+          "ja": "バーサークグリーブ",
+          "ko": "버서크 그리브"
+        }
+      },
+      "Chaos Commander Suit": {
+        "name": "Chaos Commander Suit",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "狂战士盔甲",
+          "zh-Hant": "狂戰士盔甲",
+          "ja": "バーサークアーマー",
+          "ko": "버서크 아머"
+        }
+      },
+      "Chaos Helm": {
+        "name": "Chaos Helm",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "狂战士钢盔",
+          "zh-Hant": "狂戰士鋼盔",
+          "ja": "バーサークヘル",
+          "ko": "버서크 헬름"
+        }
+      },
+      "School Shoes + Hi Socks": {
+        "name": "School Shoes + Hi Socks",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "学校乐福鞋 高级",
+          "zh-Hant": "學校樂福鞋 高級",
+          "ja": "スクールローファー ハイソ",
+          "ko": "니 삭스 스쿨 로퍼"
+        }
+      },
+      "Base School Shoes": {
+        "name": "Base School Shoes",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "学校乐福鞋 醋鱿鱼须",
+          "zh-Hant": "學校樂福鞋 醋魷魚鬚",
+          "ja": "スクールローファー スゲソ",
+          "ko": "맨발 스쿨 로퍼"
+        }
+      },
+      "School Uniform A": {
+        "name": "School Uniform A",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "学校制服外套L",
+          "zh-Hant": "學校制服外套L",
+          "ja": "スクールブレザーL",
+          "ko": "스쿨 유니폼 L"
+        }
+      },
+      "School Uniform B": {
+        "name": "School Uniform B",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "学校制服外套R",
+          "zh-Hant": "學校制服外套R",
+          "ja": "スクールブレザーR",
+          "ko": "스쿨 유니폼 R"
+        }
+      },
+      "Squid Hairclip": {
+        "name": "Squid Hairclip",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "鱿鱼发夹",
+          "zh-Hant": "魷魚髮夾",
+          "ja": "イカパッチン",
+          "ko": "오징어 머리핀"
+        }
+      },
+      "Steel Greaves": {
+        "name": "Steel Greaves",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "章鱼护腿鞋",
+          "zh-Hant": "章魚護腿鞋",
+          "ja": "タコティカルなすねあて",
+          "ko": "문어티컬한 레그 가드"
+        }
+      },
+      "Steel Platemail": {
+        "name": "Steel Platemail",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "章鱼铠甲",
+          "zh-Hant": "章魚鎧甲",
+          "ja": "タコティカルなよろい",
+          "ko": "문어티컬한 갑옷"
+        }
+      },
+      "Steel Helm": {
+        "name": "Steel Helm",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "章鱼钢盔",
+          "zh-Hant": "章魚鋼盔",
+          "ja": "タコティカルなヘルム",
+          "ko": "문어티컬한 헬름"
+        }
+      },
+      "Enchanted Boots": {
+        "name": "Enchanted Boots",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "魔力靴",
+          "zh-Hant": "魔力靴",
+          "ja": "エンチャントブーツ",
+          "ko": "인챈트 부츠"
+        }
+      },
+      "Enchanted Robe A": {
+        "name": "Enchanted Robe A",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "魔力长袍S",
+          "zh-Hant": "魔力長袍S",
+          "ja": "エンチャントローブS",
+          "ko": "인챈트 로브 S"
+        }
+      },
+      "Enchanted Robe B": {
+        "name": "Enchanted Robe B",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "魔力长袍L",
+          "zh-Hant": "魔力長袍L",
+          "ja": "エンチャントローブL",
+          "ko": "인챈트 로브 L"
+        }
+      },
+      "Enchanted Hat": {
+        "name": "Enchanted Hat",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "魔力圆边帽",
+          "zh-Hant": "魔力圓邊帽",
+          "ja": "エンチャントハット",
+          "ko": "인챈트 해트"
+        }
+      },
+      "Samurai Shoes": {
+        "name": "Samurai Shoes",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "武士鞋",
+          "zh-Hant": "武士鞋",
+          "ja": "サムライシューズ",
+          "ko": "일본 무사 슈즈"
+        }
+      },
+      "Samurai Jacket": {
+        "name": "Samurai Jacket",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "武士外套",
+          "zh-Hant": "武士外套",
+          "ja": "サムライジャケット",
+          "ko": "일본 무사 재킷"
+        }
+      },
+      "Samurai Helmet": {
+        "name": "Samurai Helmet",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "武士头盔",
+          "zh-Hant": "武士頭盔",
+          "ja": "サムライヘルメット",
+          "ko": "일본 무사 헬멧"
+        }
+      },
+      "Hero Runner Replicas": {
+        "name": "Hero Runner Replicas",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "英雄鞋 复制",
+          "zh-Hant": "英雄鞋 複製",
+          "ja": "ヒーローキックス レプリカ",
+          "ko": "히어로 킥스 레플리카"
+        }
+      },
+      "Hero Jacket Replica": {
+        "name": "Hero Jacket Replica",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "英雄外套 复制",
+          "zh-Hant": "英雄外套 複製",
+          "ja": "ヒーロージャケット レプリカ",
+          "ko": "히어로 재킷 레플리카"
+        }
+      },
+      "Hero Headset Replica": {
+        "name": "Hero Headset Replica",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "英雄头部装备 复制",
+          "zh-Hant": "英雄頭部裝備 複製",
+          "ja": "ヒーローヘッズ レプリカ",
+          "ko": "히어로 헤드 레플리카"
+        }
+      },
+      "Survival Footwrap Replicas": {
+        "name": "Survival Footwrap Replicas",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "生存鞋子 复制",
+          "zh-Hant": "生存鞋子 複製",
+          "ja": "サバイバルフット レプリカ",
+          "ko": "서바이벌 풋 레플리카"
+        }
+      },
+      "Survival Suit Replica": {
+        "name": "Survival Suit Replica",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "生存装 复制",
+          "zh-Hant": "生存裝 複製",
+          "ja": "サバイバルスーツ レプリカ",
+          "ko": "서바이벌 슈트 레플리카"
+        }
+      },
+      "Hero Grip Replica": {
+        "name": "Hero Grip Replica",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "英雄耳挂 复制",
+          "zh-Hant": "英雄耳掛 複製",
+          "ja": "ヒーロークリップ レプリカ",
+          "ko": "히어로 클립 레플리카"
+        }
+      },
+      "Armor Boot Replicas": {
+        "name": "Armor Boot Replicas",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "盔甲靴 复制",
+          "zh-Hant": "盔甲靴 複製",
+          "ja": "アーマーブーツ レプリカ",
+          "ko": "아머 부츠 레플리카"
+        }
+      },
+      "Armor Jacket Replica": {
+        "name": "Armor Jacket Replica",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "盔甲外套 复制",
+          "zh-Hant": "盔甲外套 複製",
+          "ja": "アーマージャケット レプリカ",
+          "ko": "아머 재킷 레플리카"
+        }
+      },
+      "Armor Helmet Replica": {
+        "name": "Armor Helmet Replica",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "盔甲头盔 复制",
+          "zh-Hant": "盔甲頭盔 複製",
+          "ja": "アーマーメット レプリカ",
+          "ko": "아머 헬멧 레플리카"
+        }
+      },
+      "Captain's Flip-Flop Replicas": {
+        "name": "Captain's Flip-Flop Replicas",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "指挥官人字拖 复制",
+          "zh-Hant": "指揮官人字拖 複製",
+          "ja": "コマンダーゾーリ レプリカ",
+          "ko": "커맨더 가락 신 레플리카"
+        }
+      },
+      "Captain's Poncho Replica": {
+        "name": "Captain's Poncho Replica",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "指挥官披风 复制",
+          "zh-Hant": "指揮官披風 複製",
+          "ja": "コマンダーマント レプリカ",
+          "ko": "커맨더 망토 레플리카"
+        }
+      },
+      "Captain's Cap Replica": {
+        "name": "Captain's Cap Replica",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "指挥官帽 复制",
+          "zh-Hant": "指揮官帽 複製",
+          "ja": "コマンダーヘッド レプリカ",
+          "ko": "커맨더 헤드 레플리카"
+        }
+      },
+      "Power Boots": {
+        "name": "Power Boots",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "动力靴",
+          "zh-Hant": "動力靴",
+          "ja": "パワードレッグス",
+          "ko": "파워드 레그"
+        }
+      },
+      "Power Armor": {
+        "name": "Power Armor",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "动力装",
+          "zh-Hant": "動力裝",
+          "ja": "パワードスーツ",
+          "ko": "파워드 슈트"
+        }
+      },
+      "Power Mask": {
+        "name": "Power Mask",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "动力面罩",
+          "zh-Hant": "動力面罩",
+          "ja": "パワードマスク",
+          "ko": "파워드 마스크"
+        }
+      },
+      "Pearlescent Kicks": {
+        "name": "Pearlescent Kicks",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "姬伴运动鞋",
+          "zh-Hant": "姬伴運動鞋",
+          "ja": "ヒメイトスニーカー",
+          "ko": "히메이트 스니커즈"
+        }
+      },
+      "Pearlescent Hoodie": {
+        "name": "Pearlescent Hoodie",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "姬伴连帽上衣",
+          "zh-Hant": "姬伴連帽上衣",
+          "ja": "ヒメイトパーカー",
+          "ko": "히메이트 후드"
+        }
+      },
+      "Pearlescent Crown S": {
+        "name": "Pearlescent Crown S",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "姬伴皇冠S",
+          "zh-Hant": "姬伴皇冠S",
+          "ja": "ヒメイトクラウンS",
+          "ko": "히메이트 크라운 S"
+        }
+      },
+      "Pearlescent Crown L": {
+        "name": "Pearlescent Crown L",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "姬伴皇冠L",
+          "zh-Hant": "姬伴皇冠L",
+          "ja": "ヒメイトクラウンL",
+          "ko": "히메이트 크라운 L"
+        }
+      },
+      "World Tour Boots": {
+        "name": "World Tour Boots",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "世界级MC靴子",
+          "zh-Hant": "世界級MC靴子",
+          "ja": "ワールドMCブーツ",
+          "ko": "월드 MC 부츠"
+        }
+      },
+      "World Tour Puffy Coat": {
+        "name": "World Tour Puffy Coat",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "世界级MC羽绒衣",
+          "zh-Hant": "世界級MC羽絨衣",
+          "ja": "ワールドMCジャンパー",
+          "ko": "월드 MC 점퍼"
+        }
+      },
+      "World Tour Crown": {
+        "name": "World Tour Crown",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "世界级MC皇冠",
+          "zh-Hant": "世界級MC皇冠",
+          "ja": "ワールドMCクラウン",
+          "ko": "월드 MC 크라운"
+        }
+      },
+      "Power Boots Mk I": {
+        "name": "Power Boots Mk I",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "动力靴 原型",
+          "zh-Hant": "動力靴 原型",
+          "ja": "パワードレッグス オリジン",
+          "ko": "파워드 레그 오리진"
+        }
+      },
+      "Power Armor Mk I": {
+        "name": "Power Armor Mk I",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "动力装 原型",
+          "zh-Hant": "動力裝 原型",
+          "ja": "パワードスーツ オリジン",
+          "ko": "파워드 슈트 오리진"
+        }
+      },
+      "Power Mask Mk I": {
+        "name": "Power Mask Mk I",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "动力面罩 原型",
+          "zh-Hant": "動力面罩 原型",
+          "ja": "パワードマスク オリジン",
+          "ko": "파워드 마스크 오리진"
+        }
+      },
+      "Baggy-Sock Fringe Loafs": {
+        "name": "Baggy-Sock Fringe Loafs",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "流苏乐福鞋 宽松",
+          "zh-Hant": "流蘇樂福鞋 寬鬆",
+          "ja": "キルトローファー ルーズ",
+          "ko": "루즈 삭스 킬트 로퍼"
+        }
+      },
+      "Base Fringed Loafers": {
+        "name": "Base Fringed Loafers",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "流苏乐福鞋 醋鱿鱼须",
+          "zh-Hant": "流蘇樂福鞋 醋魷魚鬚",
+          "ja": "キルトローファー スゲソ",
+          "ko": "맨발 킬트 로퍼"
+        }
+      },
+      "School Cardigan A": {
+        "name": "School Cardigan A",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "学校针织罩衫 蝴蝶结",
+          "zh-Hant": "學校針織罩衫 蝴蝶結",
+          "ja": "スクールカーデ リボン",
+          "ko": "스쿨 리본 카디건"
+        }
+      },
+      "School Cardigan B": {
+        "name": "School Cardigan B",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "学校针织罩衫 领带",
+          "zh-Hant": "學校針織罩衫 領帶",
+          "ja": "スクールカーデ ネクタイ",
+          "ko": "스쿨 넥타이 카디건"
+        }
+      },
+      "Squid Clip-Ons": {
+        "name": "Squid Clip-Ons",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "鱿鱼回纹针",
+          "zh-Hant": "魷魚迴紋針",
+          "ja": "イカクリップ",
+          "ko": "오징어 클립"
+        }
+      },
+      "Kick Dampeners": {
+        "name": "Kick Dampeners",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "脚踝支撑带",
+          "zh-Hant": "腳踝支撐帶",
+          "ja": "アンクルサポーター",
+          "ko": "앵클 서포터"
+        }
+      },
+      "Black-Belt Gi": {
+        "name": "Black-Belt Gi",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "柔道服 黑带",
+          "zh-Hant": "柔道服 黑帶",
+          "ja": "ジュウドウギ クロオビ",
+          "ko": "검은 띠 유도복"
+        }
+      },
+      "Sushi Sous-Chef Band": {
+        "name": "Sushi Sous-Chef Band",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "章鱼钵卷头带",
+          "zh-Hant": "章魚缽卷頭帶",
+          "ja": "タコハチ",
+          "ko": "문어 이마 띠"
+        }
+      },
+      "Squinja Boots": {
+        "name": "Squinja Boots",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "忍者鞋",
+          "zh-Hant": "忍者鞋",
+          "ja": "シノビアシ",
+          "ko": "닌자 부츠"
+        }
+      },
+      "Squinja Suit": {
+        "name": "Squinja Suit",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "忍者装",
+          "zh-Hant": "忍者裝",
+          "ja": "ニンジャスーツ",
+          "ko": "닌자 슈트"
+        }
+      },
+      "Squinja Mask Mk I": {
+        "name": "Squinja Mask Mk I",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "鱿鱼影子面罩 甲",
+          "zh-Hant": "魷魚影子面罩 甲",
+          "ja": "イカカゲマスク甲",
+          "ko": "오징어 그림자 마스크 갑"
+        }
+      },
+      "Squinja Mask Mk II": {
+        "name": "Squinja Mask Mk II",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "鱿鱼影子面罩 乙",
+          "zh-Hant": "魷魚影子面罩 乙",
+          "ja": "イカカゲマスク乙",
+          "ko": "오징어 그림자 마스크 을"
+        }
+      },
+      "Marinated Slip-Ons": {
+        "name": "Marinated Slip-Ons",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "饭友懒人鞋",
+          "zh-Hant": "飯友懶人鞋",
+          "ja": "イイダチスリッポン",
+          "ko": "이이다치 슬립온"
+        }
+      },
+      "Marinated Top": {
+        "name": "Marinated Top",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "饭友上衣",
+          "zh-Hant": "飯友上衣",
+          "ja": "イイダチトップス",
+          "ko": "이이다치 톱스"
+        }
+      },
+      "Marinated Headphones": {
+        "name": "Marinated Headphones",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "饭友耳机",
+          "zh-Hant": "飯友耳機",
+          "ja": "イイダチヘッドホン",
+          "ko": "이이다치 헤드폰"
+        }
+      },
+      "World Tour Heels": {
+        "name": "World Tour Heels",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "世界级DJ短靴",
+          "zh-Hant": "世界級DJ短靴",
+          "ja": "ワールドDJブーティー",
+          "ko": "월드 DJ 부티"
+        }
+      },
+      "World Tour Jacket": {
+        "name": "World Tour Jacket",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "世界级DJ外套",
+          "zh-Hant": "世界級DJ外套",
+          "ja": "ワールドDJジャケット",
+          "ko": "월드 DJ 재킷"
+        }
+      },
+      "World Tour Headphones": {
+        "name": "World Tour Headphones",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "世界级DJ耳机",
+          "zh-Hant": "世界級DJ耳機",
+          "ja": "ワールドDJヘッドホン",
+          "ko": "월드 DJ 헤드폰"
+        }
+      },
+      "Fresh Fish Feet": {
+        "name": "Fresh Fish Feet",
+        "note": "splatFirst",
+        "names": {
+          "zh-Hans": "鱼奇奇鞋",
+          "zh-Hant": "魚奇奇鞋",
+          "ja": "ひれおくんのあし",
+          "ko": "히레오 슈즈"
+        }
+      },
+      "Fresh Fish Gloves": {
+        "name": "Fresh Fish Gloves",
+        "note": "splatTen",
+        "names": {
+          "zh-Hans": "鱼奇奇手套",
+          "zh-Hant": "魚奇奇手套",
+          "ja": "ひれおくんのて",
+          "ko": "히레오 글로브"
+        }
+      },
+      "Fresh Fish Head": {
+        "name": "Fresh Fish Head",
+        "note": "splatTwenty",
+        "names": {
+          "zh-Hans": "鱼奇奇",
+          "zh-Hant": "魚奇奇",
+          "ja": "ひれおくん",
+          "ko": "히레오 헤드"
+        }
+      },
+      "Saved gear and controls": {
+        "name": "Saved gear and controls",
+        "note": "splatLoadout",
+        "names": {
+          "zh-Hans": "保存装备与操作设置",
+          "zh-Hant": "儲存裝備與操作設定",
+          "ja": "ギアと操作設定の保存",
+          "ko": "기어 및 조작 설정 저장"
+        }
+      },
+      "Photos with the character": {
+        "name": "Photos with the character",
+        "note": "splatPhoto",
+        "names": {
+          "zh-Hans": "与角色合照",
+          "zh-Hant": "與角色合照",
+          "ja": "キャラクターとの写真撮影",
+          "ko": "캐릭터와 사진 촬영"
+        }
+      }
+    },
+    "shared": ["Saved gear and controls", "Photos with the character"]
+  },
+  "Splatoon Raiders": {
+    "url": "https://splatoonwiki.org/wiki/Amiibo#Splatoon_Raiders_2",
+    "entries": {
+      "0800010004150402": ["Bite Waders"],
+      "0807000004330402": ["Bite Waders"],
+      "0808000004340402": ["Bite Waders"],
+      "0809000004350402": ["Bite Waders"],
+      "0807000004f70402": ["Hohojiro Fighting Gear"],
+      "0808000004f80402": ["Onaga Fighting Gear"],
+      "0809000004f90402": ["Manta Fighting Gear"],
+      "08060100041c0402": ["Bite Waders"],
+      "0800010003820002": ["Bite Waders"],
+      "08050200038f0402": ["Bite Waders"],
+      "08050100038e0402": ["Bite Waders"],
+      "08000100003e0402": ["Bite Waders"],
+      "08000200003f0402": ["Bite Waders"],
+      "08010000025d0402": ["Bite Waders"],
+      "0801000004360402": ["Bite Waders"],
+      "08020000025e0402": ["Bite Waders"],
+      "0802000004370402": ["Bite Waders"],
+      "0800030000400402": ["Bite Waders"],
+      "0800030002610402": ["Bite Waders"],
+      "0803000003760402": ["Bite Waders"],
+      "0803000004380402": ["Bite Waders"],
+      "0800020002600402": ["Bite Waders"],
+      "08000300036b0402": ["Bite Waders"],
+      "0800010003690402": ["Bite Waders"],
+      "08000100025f0402": ["Bite Waders"],
+      "08050200041b0402": ["Bite Waders"],
+      "08000200036a0402": ["Bite Waders"],
+      "0804000003770402": ["Bite Waders"],
+      "0804000004390402": ["Bite Waders"],
+      "0805030003900402": ["Bite Waders"]
+    },
+    "rewards": {
+      "Bite Waders": {
+        "name": "Bite Waders",
+        "note": "splatRaiders"
+      },
+      "Hohojiro Fighting Gear": {
+        "name": "Hohojiro Fighting Gear",
+        "note": "splatRaiders"
+      },
+      "Onaga Fighting Gear": {
+        "name": "Onaga Fighting Gear",
+        "note": "splatRaiders"
+      },
+      "Manta Fighting Gear": {
+        "name": "Manta Fighting Gear",
+        "note": "splatRaiders"
+      }
+    }
+  }
+}
