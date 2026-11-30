@@ -1,0 +1,13 @@
+[build]
+# Git pushes are skipped; release build hooks bypass this check.
+ignore = "exit 0"
+publish = "dist"
+command = "pnpm run build"
+
+[build.environment]
+NODE_VERSION = "22"
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
