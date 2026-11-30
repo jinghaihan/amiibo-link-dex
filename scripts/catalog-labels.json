@@ -81,258 +81,124 @@
   },
   "games": {
     "Shovel Knight Dig": {
+      "names": { "zh-Hans": "铲子骑士迪格", "zh-Hant": "鏟子騎士挖掘", "ja": "Shovel Knight Dig（ショベルナイト ディグ）" },
       "aliases": ["铲子骑士挖掘", "鏟子騎士挖掘", "铲子骑士", "鏟子騎士"]
     },
     "Shovel Knight Pocket Dungeon": {
+      "names": { "zh-Hans": "铲子骑士：口袋地牢", "zh-Hant": "鏟子騎士：袖珍地牢", "ja": "Shovel Knight Pocket Dungeon（ショベルナイト ポケットダンジョン）", "ko": "포켓 던전" },
       "aliases": ["铲子骑士口袋地牢", "鏟子騎士口袋地牢", "铲子骑士", "鏟子騎士"]
     },
     "Mini Mario & Friends amiibo Challenge": {
+      "names": { "ja": "ミニマリオ＆フレンズ amiiboチャレンジ" },
       "aliases": ["迷你马力欧", "迷你马里奥", "迷你瑪利歐", "迷你玛利欧"]
     },
     "The Legend of Zelda: Tears of the Kingdom": {
-      "names": {
-        "zh-Hans": "塞尔达传说 王国之泪",
-        "zh-Hant": "薩爾達傳說 王國之淚",
-        "ja": "ゼルダの伝説 ティアーズ オブ ザ キングダム",
-        "ko": "젤다의 전설 티어스 오브 더 킹덤"
-      },
-      "aliases": [
-        "totk",
-        "王國之淚",
-        "王国之泪"
-      ]
+      "names": { "zh-Hans": "塞尔达传说 王国之泪", "zh-Hant": "薩爾達傳說 王國之淚", "ja": "ゼルダの伝説 ティアーズ オブ ザ キングダム", "ko": "젤다의 전설 티어스 오브 더 킹덤" },
+      "aliases": ["totk", "王國之淚", "王国之泪"]
     },
     "The Legend of Zelda: Breath of the Wild": {
-      "names": {
-        "zh-Hans": "塞尔达传说 旷野之息",
-        "zh-Hant": "薩爾達傳說 曠野之息",
-        "ja": "ゼルダの伝説 ブレス オブ ザ ワイルド",
-        "ko": "젤다의 전설 브레스 오브 더 와일드"
-      },
-      "aliases": [
-        "botw",
-        "曠野之息"
-      ]
+      "names": { "zh-Hans": "塞尔达传说 旷野之息", "zh-Hant": "薩爾達傳說 曠野之息", "ja": "ゼルダの伝説 ブレス オブ ザ ワイルド", "ko": "젤다의 전설 브레스 오브 더 와일드" },
+      "aliases": ["botw", "曠野之息"]
     },
     "The Legend of Zelda: Skyward Sword HD": {
-      "names": {
-        "zh-Hans": "塞尔达传说 御天之剑 HD",
-        "zh-Hant": "薩爾達傳說 禦天之劍 HD",
-        "ja": "ゼルダの伝説 スカイウォードソード HD",
-        "ko": "젤다의 전설 스카이워드 소드 HD"
-      }
+      "names": { "zh-Hans": "塞尔达传说 御天之剑 HD", "zh-Hant": "薩爾達傳說 禦天之劍 HD", "ja": "ゼルダの伝説 スカイウォードソード HD", "ko": "젤다의 전설 스카이워드 소드 HD" }
     },
     "The Legend of Zelda: Link’s Awakening": {
-      "names": {
-        "zh-Hans": "塞尔达传说 织梦岛",
-        "zh-Hant": "薩爾達傳說 織夢島",
-        "ja": "ゼルダの伝説 夢をみる島",
-        "ko": "젤다의 전설 꿈꾸는 섬"
-      },
+      "names": { "zh-Hans": "塞尔达传说 织梦岛", "zh-Hant": "薩爾達傳說 織夢島", "ja": "ゼルダの伝説 夢をみる島", "ko": "젤다의 전설 꿈꾸는 섬" },
       "aliases": ["夢見島", "薩爾達傳說 夢見島"]
     },
     "Super Smash Bros. Ultimate": {
-      "names": {
-        "zh-Hans": "任天堂明星大乱斗 特别版",
-        "zh-Hant": "任天堂明星大亂鬥 特別版",
-        "ja": "大乱闘スマッシュブラザーズ SPECIAL",
-        "ko": "슈퍼 스매시브라더스 얼티밋"
-      },
-      "aliases": [
-        "smash",
-        "大乱斗",
-        "大亂鬥"
-      ]
+      "names": { "zh-Hans": "任天堂明星大乱斗 特别版", "zh-Hant": "任天堂明星大亂鬥 特別版", "ja": "大乱闘スマッシュブラザーズ SPECIAL", "ko": "슈퍼 스매시브라더스 얼티밋" },
+      "aliases": ["smash", "大乱斗", "大亂鬥"]
     },
     "Animal Crossing: New Horizons": {
-      "names": {
-        "zh-Hans": "集合啦！动物森友会",
-        "zh-Hant": "集合啦！動物森友會",
-        "ja": "あつまれ どうぶつの森",
-        "ko": "모여봐요 동물의 숲"
-      },
-      "aliases": [
-        "acnh"
-      ]
+      "names": { "zh-Hans": "集合啦！动物森友会", "zh-Hant": "集合啦！動物森友會", "ja": "あつまれ どうぶつの森", "ko": "모여봐요 동물의 숲" },
+      "aliases": ["acnh"]
     },
     "Animal Crossing: New Leaf": {
       "names": { "ja": "とびだせ どうぶつの森 amiibo+" },
       "aliases": ["ACNL", "动森新叶", "動森新葉", "走出户外 动物之森", "走出戶外 動物之森", "来吧 动物森友会", "來吧 動物森友會"]
     },
     "Mario Kart 8 Deluxe": {
-      "names": {
-        "zh-Hans": "马力欧卡丁车 8 豪华版",
-        "zh-Hant": "瑪利歐賽車8 豪華版",
-        "ja": "マリオカート8 デラックス",
-        "ko": "마리오 카트 8 디럭스"
-      },
-      "aliases": [
-        "mk8",
-        "马车",
-        "马里奥卡丁车"
-      ]
+      "names": { "zh-Hans": "马力欧卡丁车8 豪华版", "zh-Hant": "瑪利歐賽車8 豪華版", "ja": "マリオカート８ デラックス", "ko": "마리오 카트 8 디럭스" },
+      "aliases": ["mk8", "马车", "马里奥卡丁车", "马力欧卡丁车 8 豪华版", "マリオカート8 デラックス"]
     },
     "Super Mario Odyssey": {
-      "names": {
-        "zh-Hans": "超级马力欧 奥德赛",
-        "zh-Hant": "超級瑪利歐 奧德賽",
-        "ja": "スーパーマリオ オデッセイ",
-        "ko": "슈퍼 마리오 오디세이"
-      }
+      "names": { "zh-Hans": "超级马力欧 奥德赛", "zh-Hant": "超級瑪利歐 奧德賽", "ja": "スーパーマリオ オデッセイ", "ko": "슈퍼 마리오 오디세이" }
     },
     "Splatoon 3": {
-      "names": {
-        "zh-Hans": "斯普拉遁3",
-        "zh-Hant": "斯普拉遁 3",
-        "ja": "スプラトゥーン3",
-        "ko": "스플래툰 3"
-      },
-      "aliases": [
-        "斯普拉遁 3"
-      ]
+      "names": { "zh-Hans": "斯普拉遁3", "zh-Hant": "斯普拉遁 3", "ja": "スプラトゥーン3", "ko": "스플래툰 3" },
+      "aliases": ["斯普拉遁 3"]
     },
     "Splatoon 2": {
-      "names": {
-        "zh-Hans": "斯普拉遁 2",
-        "ja": "スプラトゥーン2",
-        "ko": "스플래툰 2"
-      }
+      "names": { "zh-Hans": "斯普拉遁 2", "ja": "スプラトゥーン2", "ko": "Splatoon 2" },
+      "aliases": ["스플래툰 2"]
     },
     "Monster Hunter Rise": {
-      "names": {
-        "zh-Hans": "怪物猎人 崛起"
-      }
+      "names": { "zh-Hans": "怪物猎人 崛起", "ja": "モンスターハンターライズ" }
     },
     "Monster Hunter Rise: Sunbreak": {
-      "names": {
-        "zh-Hans": "怪物猎人 崛起：曙光"
-      }
+      "names": { "zh-Hans": "怪物猎人 崛起：曙光" }
     },
     "The Legend of Zelda: Echoes of Wisdom": {
-      "names": {
-        "zh-Hans": "塞尔达传说 智慧的再现",
-        "zh-Hant": "薩爾達傳說 智慧的再現",
-        "ja": "ゼルダの伝説 知恵のかりもの",
-        "ko": "젤다의 전설 지혜의 투영"
-      },
+      "names": { "zh-Hans": "塞尔达传说 智慧的再现", "zh-Hant": "薩爾達傳說 智慧的再現", "ja": "ゼルダの伝説 知恵のかりもの", "ko": "젤다의 전설 지혜의 투영" },
       "aliases": ["智慧再现", "智慧再現", "EoW"]
     },
     "Kirby Air Riders": {
-      "names": {
-        "zh-Hans": "卡比的驭天飞行者",
-        "zh-Hant": "卡比的馭天飛行者",
-        "ja": "カービィのエアライダー"
-      },
+      "names": { "zh-Hans": "卡比的驭天飞行者", "zh-Hant": "卡比的馭天飛行者", "ja": "カービィのエアライダー" },
       "aliases": ["卡比驭天飞行者", "卡比馭天飛行者", "卡比赛车", "卡比賽車"]
     },
     "Kirby and the Forgotten Land": {
-      "names": {
-        "zh-Hans": "星之卡比 探索发现",
-        "zh-Hant": "星之卡比 探索發現",
-        "ja": "星のカービィ ディスカバリー",
-        "ko": "별의 커비 디스커버리"
-      }
+      "names": { "zh-Hans": "星之卡比 探索发现", "zh-Hant": "星之卡比 探索發現", "ja": "星のカービィ ディスカバリー", "ko": "별의 커비 디스커버리" }
     },
     "Super Mario 3D World + Bowser’s Fury": {
-      "names": {
-        "zh-Hant": "超級瑪利歐 3D世界 ＋ 狂怒世界",
-        "ja": "スーパーマリオ ３Ｄワールド ＋ フューリーワールド",
-        "ko": "슈퍼 마리오 3D 월드 + 퓨리 월드"
-      }
+      "names": { "zh-Hans": "超级马力欧3D世界 ＋ 狂怒世界", "zh-Hant": "超級瑪利歐 ３Ｄ世界 ＋ 狂怒世界", "ja": "スーパーマリオ ３Ｄワールド ＋ フューリーワールド", "ko": "슈퍼 마리오 3D 월드 + 퓨리 월드" },
+      "aliases": ["超級瑪利歐 3D世界 ＋ 狂怒世界"]
     },
     "Xenoblade Chronicles 3": {
-      "names": {
-        "zh-Hans": "异度神剑 3",
-        "zh-Hant": "異度神劍 3",
-        "ja": "ゼノブレイド3",
-        "ko": "제노블레이드 크로니클스 3"
-      },
-      "aliases": ["异度神剑3", "異度神劍3", "异度之刃3", "異度之刃3", "XB3"]
-    },
-    "Xenoblade Chronicles: Definitive Edition": {
-      "names": {
-        "zh-Hans": "异度神剑 终极版 Nintendo Switch 2 Edition",
-        "zh-Hant": "異度神劍 終極版 Nintendo Switch 2 Edition",
-        "ja": "ゼノブレイド ディフィニティブ・エディション Nintendo Switch 2 Edition"
-      },
-      "aliases": ["异度之刃终极版", "異度之刃終極版", "异度之刃决定版", "异度神剑终极版", "異度神劍終極版", "XBDE"]
+      "names": { "zh-Hans": "异度神剑 3", "zh-Hant": "異度神劍3", "ja": "Xenoblade3（ゼノブレイド3）", "ko": "Xenoblade Chronicles 3 (제노블레이드３)" },
+      "aliases": ["异度神剑3", "異度神劍3", "异度之刃3", "異度之刃3", "XB3", "異度神劍 3", "ゼノブレイド3", "제노블레이드 크로니클스 3"]
     },
     "Xenoblade Chronicles 3D": {
+      "names": { "ja": "ゼノブレイド" },
       "aliases": ["异度之刃3D", "異度之刃3D", "异度神剑3D", "異度神劍3D"]
     },
     "Fire Emblem Engage": {
-      "names": {
-        "zh-Hant": "Fire Emblem Engage",
-        "ja": "ファイアーエムブレム エンゲージ",
-        "ko": "파이어 엠블렘 Engage"
-      }
+      "names": { "zh-Hant": "Fire Emblem Engage", "ja": "ファイアーエムブレム エンゲージ", "ko": "파이어 엠블렘 Engage" }
     },
     "Fire Emblem: Three Houses": {
-      "names": {
-        "zh-Hans": "Fire Emblem 风花雪月",
-        "zh-Hant": "Fire Emblem 風花雪月",
-        "ja": "ファイアーエムブレム 風花雪月"
-      },
+      "names": { "zh-Hans": "Fire Emblem 风花雪月", "zh-Hant": "Fire Emblem 風花雪月", "ja": "ファイアーエムブレム 風花雪月", "ko": "파이어 엠블렘 풍화설월" },
       "aliases": ["fe3h"]
     },
     "Fire Emblem Warriors: Three Hopes": {
-      "names": {
-        "zh-Hans": "FIRE EMBLEM 无双 风花雪月",
-        "zh-Hant": "FIRE EMBLEM 無雙 風花雪月",
-        "ja": "ファイアーエムブレム無双 風花雪月"
-      },
+      "names": { "zh-Hans": "FIRE EMBLEM 无双 风花雪月", "zh-Hant": "FIRE EMBLEM 無雙 風花雪月", "ja": "ファイアーエムブレム無双 風花雪月" },
       "aliases": ["few3h"]
     },
     "Fire Emblem Warriors": {
-      "names": {
-        "zh-Hans": "Fire Emblem 无双",
-        "zh-Hant": "Fire Emblem 無雙",
-        "ja": "ファイアーエムブレム無双"
-      }
+      "names": { "zh-Hans": "FIRE EMBLEM 无双", "zh-Hant": "FIRE EMBLEM 無雙", "ja": "ファイアーエムブレム無双" },
+      "aliases": ["Fire Emblem 无双", "Fire Emblem 無雙"]
     },
     "Yoshi’s Crafted World": {
-      "names": {
-        "zh-Hans": "耀西的手工世界",
-        "zh-Hant": "耀西的手工世界",
-        "ja": "ヨッシークラフトワールド",
-        "ko": "요시 크래프트 월드"
-      },
+      "names": { "zh-Hans": "耀西的手工世界", "zh-Hant": "耀西的手工世界", "ja": "ヨッシークラフトワールド", "ko": "요시 크래프트 월드" },
       "aliases": ["耀西手工世界", "手工耀西", "手作耀西"]
     },
     "Yoshi and the Mysterious Book": {
-      "names": {
-        "zh-Hans": "耀西与不可思议的图鉴",
-        "zh-Hant": "耀西與不可思議的圖鑑",
-        "ja": "ヨッシーとフカシギの図鑑"
-      }
+      "names": { "zh-Hans": "耀西与不可思议的图鉴", "zh-Hant": "耀西與不可思議的圖鑑", "ja": "ヨッシーとフカシギの図鑑", "ko": "요시와 신기한 도감" }
     },
     "Yoshi’s Woolly World": {
-      "names": {
-        "ja": "ヨッシー ウールワールド"
-      },
+      "names": { "ja": "ヨッシー ウールワールド" },
       "aliases": ["耀西毛线世界", "毛线耀西", "毛線耀西"]
     },
     "Poochy & Yoshi’s Woolly World": {
-      "names": {
-        "ja": "ポチと！ ヨッシー ウールワールド"
-      },
-      "aliases": ["耀西毛线世界", "毛线耀西", "毛線耀西"]
+      "names": { "ja": "ポチと！ヨッシー ウールワールド" },
+      "aliases": ["耀西毛线世界", "毛线耀西", "毛線耀西", "ポチと！ ヨッシー ウールワールド"]
     },
     "Metroid Dread": {
-      "names": {
-        "zh-Hans": "密特罗德 生存恐惧",
-        "zh-Hant": "密特羅德 生存恐懼",
-        "ja": "メトロイド ドレッド",
-        "ko": "메트로이드 드레드"
-      },
+      "names": { "zh-Hans": "密特罗德 生存恐惧", "zh-Hant": "密特羅德 生存恐懼", "ja": "メトロイド ドレッド", "ko": "메트로이드 드레드" },
       "aliases": ["密特罗德生存恐惧", "银河战士生存恐惧", "銀河戰士生存恐懼"]
     },
     "Metroid Prime 4: Beyond": {
-      "names": {
-        "zh-Hans": "密特罗德 究极4 穿越未知",
-        "zh-Hant": "密特羅德 究極4 穿越未知",
-        "ja": "メトロイドプライム4 ビヨンド"
-      },
+      "names": { "zh-Hans": "密特罗德 究极4 穿越未知", "zh-Hant": "密特羅德 究極4 穿越未知", "ja": "メトロイドプライム4 ビヨンド", "ko": "메트로이드 프라임 4 비욘드" },
       "aliases": ["MP4", "密特罗德究极4", "密特羅德究極4", "银河战士4", "銀河戰士4", "银河战士Prime4"]
     },
     "Metroid: Samus Returns": {
@@ -340,23 +206,19 @@
       "aliases": ["萨姆斯归来", "萨姆斯回归", "薩姆斯歸來", "薩姆斯回歸"]
     },
     "Donkey Kong Bananza": {
-      "names": {
-        "zh-Hans": "咚奇刚 蕉力全开",
-        "zh-Hant": "咚奇剛 蕉力全開",
-        "ja": "ドンキーコング バナンザ"
-      },
+      "names": { "zh-Hans": "咚奇刚 蕉力全开", "zh-Hant": "咚奇剛 蕉力全開", "ja": "ドンキーコング バナンザ", "ko": "동키콩 바난자" },
       "aliases": ["大金刚", "大金剛", "森喜刚", "森喜剛", "咚奇刚", "咚奇剛", "蕉力全开", "蕉力全開"]
     },
     "Splatoon Raiders": {
-      "names": { "zh-Hans": "Splatoon Raiders（斯普拉遁 涂击队）" },
-      "aliases": ["涂击队", "塗擊隊", "喷喷涂击队", "噴噴塗擊隊"]
+      "names": { "zh-Hans": "Splatoon Raiders (斯普拉遁 涂击队)", "zh-Hant": "Splatoon Raiders (斯普拉遁 塗擊隊)", "ja": "スプラトゥーン レイダース", "ko": "스플래툰 레이더스" },
+      "aliases": ["涂击队", "塗擊隊", "喷喷涂击队", "噴噴塗擊隊", "Splatoon Raiders（斯普拉遁 涂击队）"]
     },
     "Super Mario Galaxy": {
-      "names": { "zh-Hans": "超级马力欧银河", "zh-Hant": "超級瑪利歐銀河", "ja": "スーパーマリオギャラクシー" },
+      "names": { "zh-Hans": "超级马力欧银河", "zh-Hant": "超級瑪利歐銀河", "ja": "スーパーマリオギャラクシー", "ko": "슈퍼 마리오 갤럭시" },
       "aliases": ["马里奥银河", "瑪里奧銀河", "马银"]
     },
     "Super Mario Galaxy 2": {
-      "names": { "zh-Hans": "超级马力欧银河 2", "zh-Hant": "超級瑪利歐銀河 2", "ja": "スーパーマリオギャラクシー 2" },
+      "names": { "zh-Hans": "超级马力欧银河 2", "zh-Hant": "超級瑪利歐銀河 2", "ja": "スーパーマリオギャラクシー 2", "ko": "슈퍼 마리오 갤럭시 2" },
       "aliases": ["马里奥银河2", "瑪里奧銀河2", "马力欧银河2", "瑪利歐銀河2", "马银2"]
     },
     "The Legend of Zelda: Twilight Princess HD": {
@@ -364,13 +226,15 @@
       "aliases": ["黄昏公主", "黃昏公主", "暮光公主", "曙光公主"]
     },
     "The Elder Scrolls V: Skyrim": {
+      "names": { "ja": "The Elder Scrolls V: Skyrim" },
       "aliases": ["上古卷轴5", "上古卷軸5", "上古卷轴 5", "上古卷軸 5", "天际", "天際", "老滚5", "老滾5"]
     },
     "The Elder Scrolls V: Skyrim Anniversary Edition": {
+      "names": { "ja": "The Elder Scrolls V: Skyrim Anniversary Edition" },
       "aliases": ["上古卷轴5周年版", "上古卷軸5週年版", "天际周年版", "天際週年版", "Skyrim AE"]
     },
     "Luigi’s Mansion": {
-      "names": { "ja": "ルイージマンション" },
+      "names": { "ja": "ルイージマンション", "ko": "루이지 맨션" },
       "aliases": ["路易吉洋楼", "路易吉洋樓", "路易吉洋馆", "路易吉鬼屋", "路易吉鬼屋3DS"]
     },
     "Bayonetta 2": {
@@ -378,12 +242,278 @@
       "aliases": ["猎天使魔女2", "獵天使魔女2", "猎天使魔女", "獵天使魔女", "蓓优妮塔2", "蓓優妮塔2", "贝优妮塔2"]
     },
     "Hey! Pikmin": {
-      "names": { "ja": "Hey! ピクミン" },
+      "names": { "ja": "Hey! ピクミン", "ko": "Hey! PIKMIN(헤이! 피크민)" },
       "aliases": ["嘿皮克敏", "嘿！皮克敏", "嘿皮克明", "皮克敏3DS"]
     },
     "Street Fighter 6": {
       "names": { "zh-Hans": "街头霸王 6", "zh-Hant": "快打旋風 6", "ja": "ストリートファイター6", "ko": "스트리트 파이터 6" },
       "aliases": ["街霸6", "街头霸王6", "快打旋風6", "SF6"]
+    },
+    "Xenoblade Chronicles: Definitive Edition – Nintendo Switch 2 Edition": {
+      "names": { "zh-Hans": "异度神剑 终极版 Nintendo Switch 2 Edition", "zh-Hant": "異度神劍 終極版 Nintendo Switch 2 Edition", "ja": "ゼノブレイド ディフィニティブ・エディション Nintendo Switch 2 Edition" },
+      "aliases": ["异度之刃终极版", "異度之刃終極版", "异度之刃决定版", "异度神剑终极版", "異度神劍終極版", "XBDE"]
+    },
+    "Animal Crossing: New Horizons – Nintendo Switch 2 Edition": {
+      "names": { "zh-Hans": "集合啦！动物森友会 Nintendo Switch 2 Edition", "zh-Hant": "集合啦！動物森友會 Nintendo Switch 2 Edition", "ja": "あつまれ どうぶつの森 Nintendo Switch 2 Edition", "ko": "모여봐요 동물의 숲 Nintendo Switch 2 Edition" },
+      "aliases": ["acnh"]
+    },
+    "Kirby: Planet Robobot": {
+      "names": { "ja": "星のカービィ ロボボプラネット", "ko": "별의 커비 로보보 플래닛" }
+    },
+    "Style Savvy: Styling Star": {
+      "names": { "ja": "Girls Mode 4 スター☆スタイリスト" }
+    },
+    "Animal Crossing: amiibo Festival": {
+      "names": { "ja": "どうぶつの森 amiiboフェスティバル" }
+    },
+    "Super Mario Maker": {
+      "names": { "ja": "スーパーマリオメーカー" }
+    },
+    "Taiko Drum Master: Atsumete Tomodachi Daisakusen": {
+      "names": { "ja": "太鼓の達人 あつめて★ともだち 大作戦！" }
+    },
+    "Animal Crossing: Happy Home Designer": {
+      "names": { "ja": "どうぶつの森 ハッピーホームデザイナー" }
+    },
+    "Style Savvy: Fashion Forward": {
+      "names": { "ja": "GIRLS MODE ３ キラキラ☆コーデ" }
+    },
+    "Mario & Sonic at the Rio 2016 Olympic Games": {
+      "names": { "ja": "マリオ＆ソニック AT リオオリンピック™", "ko": "마리오와 소닉 리우 올림픽™" }
+    },
+    "Mario Kart 8": {
+      "names": { "ja": "マリオカート８" }
+    },
+    "Super Smash Bros. for Wii U": {
+      "names": { "ja": "大乱闘スマッシュブラザーズ for Wii U" }
+    },
+    "Super Smash Bros. for Nintendo 3DS": {
+      "names": { "ja": "大乱闘スマッシュブラザーズ for Nintendo 3DS", "ko": "Super Smash Bros. for Nintendo 3DS" }
+    },
+    "Chibi-Robo! Zip Lash": {
+      "names": { "ja": "なげなわアクション！ ぐるぐる！ちびロボ！" }
+    },
+    "Super Mario Bros. Wonder – Nintendo Switch 2 Edition + Meetup in Bellabel Park": {
+      "names": { "zh-Hans": "超级马力欧兄弟 惊奇 Nintendo Switch 2 Edition + 同游铃铃公园", "zh-Hant": "超級瑪利歐兄弟 驚奇 Nintendo Switch 2 Edition + 同遊鈴鈴公園", "ja": "スーパーマリオブラザーズ ワンダー Nintendo Switch 2 Edition + みんなでリンリンパーク", "ko": "슈퍼 마리오브라더스 원더 Nintendo Switch 2 Edition + 다 함께 방울 파크" }
+    },
+    "Super Mario Bros. Wonder": {
+      "names": { "zh-Hans": "超级马力欧兄弟 惊奇", "zh-Hant": "超級瑪利歐兄弟 驚奇", "ja": "スーパーマリオブラザーズ ワンダー", "ko": "슈퍼 마리오브라더스 원더" }
+    },
+    "Mario Sports Superstars": {
+      "names": { "ja": "マリオスポーツ スーパースターズ", "ko": "마리오 스포츠 슈퍼스타즈" }
+    },
+    "Hyrule Warriors: Age of Imprisonment": {
+      "names": { "zh-Hans": "ZELDA无双 封印战记", "zh-Hant": "ZELDA無雙 封印戰記", "ja": "ゼルダ無双 封印戦記" }
+    },
+    "The Legend of Zelda: Tears of the Kingdom – Nintendo Switch 2 Edition": {
+      "names": { "zh-Hans": "塞尔达传说 王国之泪 Nintendo Switch 2 Edition", "zh-Hant": "薩爾達傳說 王國之淚 Nintendo Switch 2 Edition", "ja": "ゼルダの伝説 ティアーズ オブ ザ キングダム Nintendo Switch 2 Edition", "ko": "젤다의 전설 티어스 오브 더 킹덤 Nintendo Switch 2 Edition" },
+      "aliases": ["totk", "王國之淚", "王国之泪"]
+    },
+    "Hyrule Warriors: Age of Calamity": {
+      "names": { "zh-Hans": "ZELDA无双 灾厄启示录", "zh-Hant": "ZELDA無雙 災厄啟示錄", "ja": "ゼルダ無双 厄災の黙示録" }
+    },
+    "Hyrule Warriors: Definitive Edition": {
+      "names": { "zh-Hant": "ZELDA無雙 海拉魯全明星 豪華版", "ja": "ゼルダ無双 ハイラルオールスターズDX", "ko": "젤다무쌍 하이랄의 전설들 DX" }
+    },
+    "Miitopia": {
+      "names": { "zh-Hans": "迷托邦", "zh-Hant": "迷托邦", "ja": "Miitopia（ミートピア）", "ko": "미토피아" }
+    },
+    "Hyrule Warriors": {
+      "names": { "ja": "ゼルダ無双" }
+    },
+    "Ace Combat Assault Horizon Legacy+": {
+      "names": { "ja": "エースコンバット 3D クロスランブルプラス" }
+    },
+    "Hyrule Warriors Legends": {
+      "names": { "ja": "ゼルダ無双 ハイラルオールスターズ", "ko": "젤다무쌍 하이랄의 전설들" }
+    },
+    "WarioWare Gold": {
+      "names": { "ja": "メイド イン ワリオ ゴージャス" }
+    },
+    "Splatoon": {
+      "names": { "ja": "Splatoon（スプラトゥーン）" }
+    },
+    "Kirby and the Forgotten Land – Nintendo Switch 2 Edition + Star-Crossed World": {
+      "names": { "zh-Hans": "星之卡比 探索发现 Nintendo Switch 2 Edition + 星耀世界", "zh-Hant": "星之卡比 探索發現 Nintendo Switch 2 Edition + 星耀世界", "ja": "星のカービィ ディスカバリー Nintendo Switch 2 Edition ＋ スターリーワールド", "ko": "별의 커비 디스커버리 Nintendo Switch 2 Edition + 스타리 월드" }
+    },
+    "Kirby Star Allies": {
+      "names": { "zh-Hans": "星之卡比 新星同盟", "zh-Hant": "星之卡比 新星同盟", "ja": "星のカービィ スターアライズ", "ko": "별의 커비 스타 얼라이즈" }
+    },
+    "Kirby’s Return to Dream Land Deluxe": {
+      "names": { "zh-Hant": "星之卡比 Wii 豪華版", "ja": "星のカービィ Wii デラックス", "ko": "별의 커비 Wii 디럭스" }
+    },
+    "Super Kirby Clash": {
+      "names": { "zh-Hant": "超級卡比獵人隊", "ja": "スーパーカービィハンターズ" }
+    },
+    "BYE-BYE BOXBOY!": {
+      "names": { "ja": "さよなら！ハコボーイ！" }
+    },
+    "Kirby Battle Royale": {
+      "names": { "ja": "カービィ バトルデラックス!", "ko": "커비 배틀 디럭스!" }
+    },
+    "Team Kirby Clash Deluxe": {
+      "names": { "ja": "みんなで！カービィハンターズＺ" }
+    },
+    "Code Name: S.T.E.A.M.": {
+      "names": { "ja": "Code Name: S.T.E.A.M. リンカーンVSエイリアン", "ko": "Code Name : S.T.E.A.M." }
+    },
+    "Fire Emblem Echoes: Shadows of Valentia": {
+      "names": { "ja": "ファイアーエムブレム Echoes もうひとりの英雄王", "ko": "파이어 엠블렘 Echoes 또 하나의 영웅왕" }
+    },
+    "Fire Emblem Fates": {
+      "names": { "ja": "ファイアーエムブレムif 白夜王国／暗夜王国", "ko": "파이어 엠블렘 if" }
+    },
+    "The Legend of Zelda: Breath of the Wild – Nintendo Switch 2 Edition": {
+      "names": { "zh-Hans": "塞尔达传说 旷野之息 Nintendo Switch 2 Edition", "zh-Hant": "薩爾達傳說 曠野之息 Nintendo Switch 2 Edition", "ja": "ゼルダの伝説 ブレス オブ ザ ワイルド Nintendo Switch 2 Edition", "ko": "젤다의 전설 브레스 오브 더 와일드 Nintendo Switch 2 Edition" },
+      "aliases": ["botw", "曠野之息"]
+    },
+    "Mario Tennis Fever": {
+      "names": { "zh-Hans": "马力欧网球 狂热", "zh-Hant": "瑪利歐網球 狂熱", "ja": "マリオテニス フィーバー", "ko": "마리오 테니스 피버" }
+    },
+    "Mario + Rabbids: Kingdom Battle": {
+      "names": { "zh-Hant": "瑪利歐 + 瘋狂兔子 王國之戰", "ja": "マリオ＋ラビッツ キングダムバトル", "ko": "마리오 + 래비드 킹덤 배틀" }
+    },
+    "Super Mario Party": {
+      "names": { "zh-Hans": "超级马力欧派对", "ja": "スーパー マリオパーティ", "ko": "슈퍼 마리오 파티" }
+    },
+    "Mario & Luigi: Bowser’s Inside Story + Bowser Jr.’s Journey": {
+      "names": { "ja": "マリオ＆ルイージRPG3 DX" }
+    },
+    "Mario & Luigi: Superstar Saga + Bowser’s Minions": {
+      "names": { "ja": "マリオ＆ルイージRPG1 DX" }
+    },
+    "Mario Party: Star Rush": {
+      "names": { "ja": "マリオパーティ スターラッシュ", "ko": "마리오 파티 스타 러시" }
+    },
+    "Mario Party: The Top 100": {
+      "names": { "ja": "マリオパーティ１００ ミニゲームコレクション" }
+    },
+    "One Piece: Super Grand Battle! X": {
+      "names": { "ja": "ワンピース 超グランドバトル！Ｘ" }
+    },
+    "Picross 3D Round 2": {
+      "names": { "ja": "カタチ新発見！ 立体ピクロス２" }
+    },
+    "Jikkyou Powerful Pro Baseball": {
+      "names": { "ja": "実況パワフルプロ野球" }
+    },
+    "Monster Hunter Stories": {
+      "names": { "ja": "モンスターハンター ストーリーズ", "ko": "몬스터헌터 스토리즈" }
+    },
+    "Monster Hunter Stories 2: Wings of Ruin": {
+      "names": { "zh-Hans": "MONSTER HUNTER STORIES 2: 毁灭之翼", "zh-Hant": "Monster Hunter Stories 2: 破滅之翼", "ja": "モンスターハンターストーリーズ2 ～破滅の翼～", "ko": "몬스터헌터 스토리즈 2 파멸의 날개" }
+    },
+    "Monster Hunter Stories 3: Twisted Reflection": {
+      "names": { "zh-Hans": "Monster Hunter Stories 3: 命运双龙", "zh-Hant": "Monster Hunter Stories 3: 命運雙龍", "ja": "モンスターハンターストーリーズ3 ～運命の双竜～", "ko": "몬스터헌터 스토리즈 3 엇갈린 운명" }
+    },
+    "Pragmata": {
+      "names": { "ja": "PRAGMATA" }
+    },
+    "Resident Evil Requiem": {
+      "names": { "ja": "BIOHAZARD requiem" }
+    },
+    "Mega Man 11": {
+      "names": { "ja": "ロックマン11 運命の歯車!!" }
+    },
+    "Mega Man Legacy Collection": {
+      "names": { "ja": "ロックマン クラシックス コレクション" }
+    },
+    "Mega Man Legacy Collection 2": {
+      "names": { "ja": "ロックマン クラシックス コレクション 2" }
+    },
+    "Mario Party 10": {
+      "names": { "ja": "マリオパーティ１０" }
+    },
+    "Mario Tennis: Ultra Smash": {
+      "names": { "ja": "マリオテニス ウルトラスマッシュ" }
+    },
+    "Metroid Prime: Blast Ball": {
+      "names": { "ja": "メトロイドプライム ブラストボール" }
+    },
+    "Metroid Prime: Federation Force": {
+      "names": { "ja": "メトロイドプライム フェデレーションフォース" }
+    },
+    "Metroid Prime 4: Beyond – Nintendo Switch 2 Edition": {
+      "names": { "zh-Hans": "密特罗德 究极4 穿越未知 Nintendo Switch 2 Edition", "zh-Hant": "密特羅德 究極4 穿越未知 Nintendo Switch 2 Edition", "ja": "メトロイドプライム4 ビヨンド Nintendo Switch 2 Edition", "ko": "메트로이드 프라임 4 비욘드 Nintendo Switch 2 Edition" },
+      "aliases": ["MP4", "密特罗德究极4", "密特羅德究極4", "银河战士4", "銀河戰士4", "银河战士Prime4"]
+    },
+    "Mario & Luigi: Paper Jam": {
+      "names": { "ja": "マリオ＆ルイージRPG ペーパーマリオMIX", "ko": "마리오&루이지 RPG 페이퍼 마리오 MIX" }
+    },
+    "Detective Pikachu": {
+      "names": { "ja": "名探偵ピカチュウ" }
+    },
+    "Star Fox": {
+      "names": { "zh-Hans": "Star Fox (星际火狐)", "zh-Hant": "Star Fox (星際火狐)", "ja": "Star Fox", "ko": "스타폭스" }
+    },
+    "Star Fox Zero": {
+      "names": { "ja": "スターフォックス ゼロ" }
+    },
+    "Dark Souls: Remastered": {
+      "names": { "ja": "DARK SOULS REMASTERED" }
+    },
+    "Azure Striker Gunvolt: Striker Pack": {
+      "names": { "zh-Hant": "蒼藍雷霆GUNVOLT 強襲合輯", "ja": "蒼き雷霆ガンヴォルト ストライカーパック" }
+    },
+    "Cyber Shadow": {
+      "names": { "ja": "サイバーシャドウ" }
+    },
+    "Shovel Knight": {
+      "names": { "ja": "ショベルナイト" }
+    },
+    "Azure Striker Gunvolt 2": {
+      "names": { "ja": "蒼き雷霆 ガンヴォルト 爪" }
+    },
+    "Captain Toad: Treasure Tracker": {
+      "names": { "ja": "進め！キノピオ隊長" }
+    },
+    "Kirby and the Rainbow Curse": {
+      "names": { "ja": "タッチ！カービィ スーパーレインボー" }
+    },
+    "Kirby’s Blowout Blast": {
+      "names": { "ja": "カービィのすいこみ大作戦" }
+    },
+    "Kirby’s Extra Epic Yarn": {
+      "names": { "ja": "毛糸のカービィ プラス" }
+    },
+    "Star Fox Guard": {
+      "names": { "ja": "スターフォックス ガード" }
+    },
+    "Pokkén Tournament": {
+      "names": { "ja": "ポッ拳 POKKÉN TOURNAMENT" }
+    },
+    "Diablo III: Eternal Collection": {
+      "names": { "ja": "ディアブロ III エターナルコレクション" }
+    },
+    "Conga Master Party!": {
+      "names": { "ja": "Conga Master Cruisin" }
+    },
+    "Yu-Gi-Oh! RUSH DUEL: Dawn of the Battle Royale!!": {
+      "names": { "ja": "遊戯王ラッシュデュエル 最強バトルロイヤル!!" }
+    },
+    "Resident Evil Revelations": {
+      "names": { "ja": "バイオハザード リベレーションズ アンベールド エディション" }
+    },
+    "Resident Evil Revelations 2": {
+      "names": { "ja": "バイオハザード リベレーションズ2" }
+    },
+    "Hello, Mario!": {
+      "names": { "ja": "かおマリオ" }
+    },
+    "Hello, Yoshi!": {
+      "names": { "ja": "かおヨッシー" }
+    },
+    "Shovel Knight Showdown": {
+      "names": { "ja": "ショベルナイト ショウダウン" }
+    },
+    "Little Nightmares: Complete Edition": {
+      "names": { "ja": "LITTLE NIGHTMARES-リトルナイトメア- デラックスエディション" }
+    },
+    "Just Shapes & Beats": {
+      "names": { "ja": "Just Shapes & Beats" }
+    },
+    "niconico app": {
+      "names": { "ja": "ニコニコ" }
     }
   },
   "gameSeries": {

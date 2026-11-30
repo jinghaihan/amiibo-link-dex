@@ -98,7 +98,7 @@ const figures = amiibo.map((entry) => {
           name,
           platform,
           ...(gameSeries && { gameSeries }),
-          ...curated.games[base.replace(/'/g, '’')],
+          ...curated.games[name.replace(/'/g, '’')],
         })
       }
       const effects = game.amiiboUsage.flatMap(({ Usage, write }) => {

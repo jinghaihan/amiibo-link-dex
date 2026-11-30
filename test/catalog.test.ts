@@ -1,7 +1,7 @@
 import type { Catalog } from '../src/domain/catalog'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { disambiguateNames, figureName, gameSuggestions, searchFigures } from '../src/domain/catalog'
+import { disambiguateNames, figureName, gameName, gameSuggestions, searchFigures } from '../src/domain/catalog'
 import { newHorizons, newHorizonsRewards } from '../src/locales/acnh-rewards'
 import { figureRewards, rewardName } from '../src/locales/rewards'
 
@@ -33,6 +33,14 @@ describe('amiibo catalog', () => {
     const smash = results.find(figure => figure.id === '0100000000040002')
     expect(smash && figureName(smash, 'zh-Hans')).toBe('林克')
     expect(results.length).toBeLessThan(catalog.figures.length)
+  })
+
+  it('shows the edition on localized game details and keeps the original title searchable', () => {
+    const base = 'The Legend of Zelda: Tears of the Kingdom'
+    const edition = catalog.games.find(game => game.name === `${base} – Nintendo Switch 2 Edition`)!
+    expect(gameName(edition, 'zh-Hans')).toBe('塞尔达传说 王国之泪 Nintendo Switch 2 Edition')
+    expect(gameName(edition, 'ko')).toBe('젤다의 전설 티어스 오브 더 킹덤 Nintendo Switch 2 Edition')
+    expect(gameSuggestions(catalog, 'TOTK', 'zh-Hans')[0]?.label).toBe('塞尔达传说 王国之泪')
   })
 
   it('keeps preferred names in the catalog and uses alternate names for search', () => {
