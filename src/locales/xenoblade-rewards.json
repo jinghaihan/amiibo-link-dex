@@ -1,0 +1,124 @@
+{
+  "Xenoblade Chronicles 3": {
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/game/az3ha/index.html",
+    "entries": {
+      "22400000002b0002": ["Monado"],
+      "22410000041e0002": ["Aegis Sword: Pyra"],
+      "22420000041f0002": ["Aegis Sword: Mythra"],
+      "22430000043d1b02": ["N’s Consul Suit", "Jacketless outfits for Noah, Lanz, and Eunie"],
+      "22440000043e1b02": ["M’s Consul Suit", "Jacketless outfits for Mio, Sena, and Taion"]
+    },
+    "rewards": {
+      "Monado": {
+        "name": "Monado",
+        "note": "xenoSwordfighter",
+        "names": {
+          "zh-Hans": "蒙纳多",
+          "zh-Hant": "蒙納多",
+          "ja": "モナド",
+          "ko": "모나드"
+        }
+      },
+      "Aegis Sword: Pyra": {
+        "name": "Aegis Sword: Pyra",
+        "note": "xenoSwordfighter",
+        "names": {
+          "zh-Hans": "圣杯之剑：焰",
+          "zh-Hant": "聖杯之劍：焰",
+          "ja": "ホムラの聖杯の剣",
+          "ko": "성배의 검: 호무라"
+        }
+      },
+      "Aegis Sword: Mythra": {
+        "name": "Aegis Sword: Mythra",
+        "note": "xenoSwordfighter",
+        "names": {
+          "zh-Hans": "圣杯之剑：光",
+          "zh-Hant": "聖杯之劍：光",
+          "ja": "ヒカリの聖杯の剣",
+          "ko": "성배의 검: 히카리"
+        }
+      },
+      "N’s Consul Suit": {
+        "name": "N’s Consul Suit",
+        "note": "xenoNoah",
+        "names": {
+          "zh-Hans": "执政官 N 的服装",
+          "zh-Hant": "執政官 N 的服裝",
+          "ja": "ノアの衣装「エヌ」",
+          "ko": "집정관 N 의상"
+        }
+      },
+      "Jacketless outfits for Noah, Lanz, and Eunie": {
+        "name": "Jacketless outfits for Noah, Lanz, and Eunie",
+        "note": "xenoOutfits",
+        "names": {
+          "zh-Hans": "诺亚、兰兹、优妮的无外套服装",
+          "zh-Hant": "諾亞、蘭茲、優妮的無外套服裝",
+          "ja": "ノア・ランツ・ユーニのジャケットなし衣装",
+          "ko": "노아·란츠·유니의 재킷 없는 의상"
+        }
+      },
+      "M’s Consul Suit": {
+        "name": "M’s Consul Suit",
+        "note": "xenoMio",
+        "names": {
+          "zh-Hans": "执政官 M 的服装",
+          "zh-Hant": "執政官 M 的服裝",
+          "ja": "ミオの衣装「エム」",
+          "ko": "집정관 M 의상"
+        }
+      },
+      "Jacketless outfits for Mio, Sena, and Taion": {
+        "name": "Jacketless outfits for Mio, Sena, and Taion",
+        "note": "xenoOutfits",
+        "names": {
+          "zh-Hans": "弥央、圣奈、泰恩的无外套服装",
+          "zh-Hant": "彌央、聖奈、泰恩的無外套服裝",
+          "ja": "ミオ・セナ・タイオンのジャケットなし衣装",
+          "ko": "미오·세나·타이온의 재킷 없는 의상"
+        }
+      }
+    }
+  },
+  "Xenoblade Chronicles 3D": {
+    "url": "https://www.nintendo.com/en-za/Games/New-Nintendo-3DS/Xenoblade-Chronicles-3D-961136.html",
+    "entries": {
+      "22400000002b0002": ["3 Collection Mode tokens"]
+    },
+    "rewards": {
+      "3 Collection Mode tokens": {
+        "name": "3 Collection Mode tokens",
+        "note": "xenoTokenRaffle",
+        "names": {
+          "zh-Hans": "3 枚鉴赏模式代币",
+          "zh-Hant": "3 枚鑑賞模式代幣",
+          "ja": "コレクションモードのトークン3枚",
+          "ko": "컬렉션 모드 토큰 3개"
+        }
+      }
+    }
+  },
+  "Xenoblade Chronicles: Definitive Edition": {
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/game/aubqb/index.html",
+    "entries": {
+      "22420000041f0002": ["Special outfit, items, or EXP"],
+      "22400000002b0002": ["Special outfit, items, or EXP"],
+      "22410000041e0002": ["Special outfit, items, or EXP"],
+      "22430000043d1b02": ["Special outfit, items, or EXP"],
+      "22440000043e1b02": ["Special outfit, items, or EXP"]
+    },
+    "rewards": {
+      "Special outfit, items, or EXP": {
+        "name": "Special outfit, items, or EXP",
+        "note": "xenoDefinitiveDaily",
+        "names": {
+          "zh-Hans": "特殊服装、道具或经验值",
+          "zh-Hant": "特殊服裝、道具或經驗值",
+          "ja": "特別な衣装・アイテム・経験値",
+          "ko": "특별 의상, 아이템 또는 경험치"
+        }
+      }
+    }
+  }
+}
