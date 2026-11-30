@@ -145,6 +145,10 @@
         "acnh"
       ]
     },
+    "Animal Crossing: New Leaf": {
+      "names": { "ja": "とびだせ どうぶつの森 amiibo+" },
+      "aliases": ["ACNL", "动森新叶", "動森新葉", "走出户外 动物之森", "走出戶外 動物之森", "来吧 动物森友会", "來吧 動物森友會"]
+    },
     "Mario Kart 8 Deluxe": {
       "names": {
         "zh-Hans": "马力欧卡丁车 8 豪华版",
@@ -333,6 +337,28 @@
     "Super Mario Galaxy 2": {
       "names": { "zh-Hans": "超级马力欧银河 2", "zh-Hant": "超級瑪利歐銀河 2", "ja": "スーパーマリオギャラクシー 2" },
       "aliases": ["马里奥银河2", "瑪里奧銀河2", "马力欧银河2", "瑪利歐銀河2", "马银2"]
+    },
+    "The Legend of Zelda: Twilight Princess HD": {
+      "names": { "ja": "ゼルダの伝説 トワイライトプリンセス HD" },
+      "aliases": ["黄昏公主", "黃昏公主", "暮光公主", "曙光公主"]
+    },
+    "The Elder Scrolls V: Skyrim": {
+      "aliases": ["上古卷轴5", "上古卷軸5", "上古卷轴 5", "上古卷軸 5", "天际", "天際", "老滚5", "老滾5"]
+    },
+    "The Elder Scrolls V: Skyrim Anniversary Edition": {
+      "aliases": ["上古卷轴5周年版", "上古卷軸5週年版", "天际周年版", "天際週年版", "Skyrim AE"]
+    },
+    "Luigi’s Mansion": {
+      "names": { "ja": "ルイージマンション" },
+      "aliases": ["路易吉洋楼", "路易吉洋樓", "路易吉洋馆", "路易吉鬼屋", "路易吉鬼屋3DS"]
+    },
+    "Bayonetta 2": {
+      "names": { "zh-Hant": "蓓優妮塔 2", "ja": "ベヨネッタ2" },
+      "aliases": ["猎天使魔女2", "獵天使魔女2", "猎天使魔女", "獵天使魔女", "蓓优妮塔2", "蓓優妮塔2", "贝优妮塔2"]
+    },
+    "Hey! Pikmin": {
+      "names": { "ja": "Hey! ピクミン" },
+      "aliases": ["嘿皮克敏", "嘿！皮克敏", "嘿皮克明", "皮克敏3DS"]
     },
     "Street Fighter 6": {
       "names": { "zh-Hans": "街头霸王 6", "zh-Hant": "快打旋風 6", "ja": "ストリートファイター6", "ko": "스트리트 파이터 6" },

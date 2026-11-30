@@ -1,0 +1,672 @@
+{
+  "Animal Crossing: New Leaf": {
+    "url": "https://nookipedia.com/wiki/Campground#Scanned_amiibo_villagers",
+    "entries": {
+      "0101010000170002": ["Epona"],
+      "01000000034b0902": ["Epona"],
+      "0100000003540902": ["Epona"],
+      "01000000034c0902": ["Epona"],
+      "01020100001b0002": ["Ganon"],
+      "01000000034f0902": ["Ganon"],
+      "0140000003550902": ["Ganon"],
+      "01410000035c0902": ["Ganon"],
+      "01020100041a0902": ["Ganon"],
+      "0100010000160002": ["Medli"],
+      "0100010003500902": ["Medli"],
+      "0101000003520902": ["Medli"],
+      "0101000003560902": ["Medli"],
+      "0101030004140902": ["Medli"],
+      "0100000000040002": ["W. Link"],
+      "01010000000e0002": ["W. Link"],
+      "01030000024f0902": ["W. Link"],
+      "0100000003530902": ["W. Link"],
+      "01000000034e0902": ["W. Link"],
+      "01000000034d0902": ["W. Link"],
+      "01000000037c0002": ["W. Link"],
+      "0100000003990902": ["W. Link"],
+      "0100000004180902": ["W. Link"],
+      "0800010004150402": ["Inkwell"],
+      "0800010003820002": ["Inkwell"],
+      "08000100003e0402": ["Inkwell"],
+      "3502010002e40f02": ["Felyne"],
+      "08000200003f0402": ["Inkwell"],
+      "3500020002e20f02": ["Felyne"],
+      "3504010002e60f02": ["Felyne"],
+      "08010000025d0402": ["Cece"],
+      "0801000004360402": ["Cece"],
+      "08020000025e0402": ["Viché"],
+      "0802000004370402": ["Viché"],
+      "0800030000400402": ["Inkwell"],
+      "3500010002e10f02": ["Felyne"],
+      "0800030002610402": ["Inkwell"],
+      "3501000002e30f02": ["Felyne"],
+      "3503010002e50f02": ["Felyne"],
+      "0800020002600402": ["Inkwell"],
+      "08000300036b0402": ["Inkwell"],
+      "0800010003690402": ["Inkwell"],
+      "08000100025f0402": ["Inkwell"],
+      "08000200036a0402": ["Inkwell"],
+      "0180000000080002": ["Wisp"],
+      "0374010103190502": ["Rilla", "Hello Kitty bed", "Hello Kitty chair", "Hello Kitty clock", "Hello Kitty drawers", "Hello Kitty planter", "Hello Kitty table", "Hello Kitty outfit", "Hello Kitty hat", "Hello Kitty shoes", "Hello Kitty wall", "Hello Kitty floor"],
+      "028f0101031a0502": ["Marty", "Pompompurin bed", "Pompompurin chair", "Pompompurin pudding", "Pompompurin rack", "Pompompurin table", "Pompompurin TV", "Pompompurin outfit", "Pompompurin hat", "Pompompurin shoes", "Pompompurin wall", "Pompompurin floor"],
+      "04d30101031b0502": ["Étoile", "Kiki and Lala bed", "Kiki and Lala clock", "Kiki and Lala sofa", "Kiki and Lala table", "Cloud-making machine", "Kiki and Lala outfit", "Kiki and Lala pin", "Kiki and Lala shoes", "Kiki and Lala socks", "Kiki and Lala wall", "Kiki and Lala floor", "Kiki and Lala wand"],
+      "032e0101031c0502": ["Chai", "Cinnamoroll parasol", "Cinnamoroll sign", "Cinnamoroll sofa", "Cinnamoroll stool", "Cinnamoroll table", "Cinnamoroll tray", "Cinnamoroll jacket", "Cinnamoroll outfit", "Cinnamoroll hat", "Cinnamoroll shoes", "Cinnamoroll wall", "Cinnamoroll floor"],
+      "02e00101031d0502": ["Chelsea", "My Melody bed", "My Melody chair", "My Melody clock", "My Melody dresser", "My Melody table", "My Melody outfit", "My Melody hat", "My Melody shoes", "My Melody wall", "My Melody floor"],
+      "04a80101031e0502": ["Toby", "Kerokerokeroppi cake", "Kerokerokeroppi doll", "Kerokerokeroppi tray", "Shoji bench", "Stone lantern", "Tranquil bridge", "Kerokerokeroppi top", "Suspenders shirt", "Kerokerokeroppi pins", "Green loafers", "Red striped socks", "Kerokerokeroppi wall", "Gray patterned floor"]
+    },
+    "rewards": {
+      "Epona": {
+        "name": "Epona",
+        "note": "newLeafResidentRV",
+        "names": {
+          "zh-Hans": "伊波娜",
+          "zh-Hant": "伊波娜",
+          "ja": "エポナ",
+          "ko": "에포나"
+        }
+      },
+      "Ganon": {
+        "name": "Ganon",
+        "note": "newLeafResidentRV",
+        "names": {
+          "ja": "ガノン"
+        }
+      },
+      "Medli": {
+        "name": "Medli",
+        "note": "newLeafResidentRV",
+        "names": {
+          "ja": "メドリ"
+        }
+      },
+      "W. Link": {
+        "name": "W. Link",
+        "note": "newLeafResidentRV",
+        "names": {
+          "ja": "ウルフリンク"
+        }
+      },
+      "Inkwell": {
+        "name": "Inkwell",
+        "note": "newLeafResidentRV",
+        "names": {
+          "ja": "スミダクン"
+        }
+      },
+      "Felyne": {
+        "name": "Felyne",
+        "note": "newLeafResidentRV",
+        "names": {
+          "ja": "アイルー"
+        }
+      },
+      "Cece": {
+        "name": "Cece",
+        "note": "newLeafResidentRV",
+        "names": {
+          "ja": "なぎさ"
+        }
+      },
+      "Viché": {
+        "name": "Viché",
+        "note": "newLeafResidentRV",
+        "names": {
+          "ja": "みさき"
+        }
+      },
+      "Wisp": {
+        "name": "Wisp",
+        "note": "newLeafNPC",
+        "names": {
+          "ja": "ゆうたろう"
+        }
+      },
+      "Rilla": {
+        "name": "Rilla",
+        "note": "newLeafResidentRV",
+        "names": {
+          "zh-Hans": "莉拉",
+          "zh-Hant": "莉拉",
+          "ja": "リラ",
+          "ko": "릴라"
+        }
+      },
+      "Hello Kitty bed": {
+        "name": "Hello Kitty bed",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Hello Kitty床铺",
+          "zh-Hant": "Hello Kitty床鋪",
+          "ja": "ハローキティなベッド",
+          "ko": "헬로키티 침대"
+        }
+      },
+      "Hello Kitty chair": {
+        "name": "Hello Kitty chair",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Hello Kitty椅子",
+          "zh-Hant": "Hello Kitty椅子",
+          "ja": "ハローキティなイス",
+          "ko": "헬로키티 의자"
+        }
+      },
+      "Hello Kitty clock": {
+        "name": "Hello Kitty clock",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Hello Kitty时钟",
+          "zh-Hant": "Hello Kitty時鐘",
+          "ja": "ハローキティなとけい",
+          "ko": "헬로키티 시계"
+        }
+      },
+      "Hello Kitty drawers": {
+        "name": "Hello Kitty drawers",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Hello Kitty抽屉柜",
+          "zh-Hant": "Hello Kitty抽屜櫃",
+          "ja": "ハローキティなタンス",
+          "ko": "헬로키티 서랍장"
+        }
+      },
+      "Hello Kitty planter": {
+        "name": "Hello Kitty planter",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Hello Kitty盆栽",
+          "zh-Hant": "Hello Kitty盆栽",
+          "ja": "ハローキティなプランター",
+          "ko": "헬로키티 화분"
+        }
+      },
+      "Hello Kitty table": {
+        "name": "Hello Kitty table",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Hello Kitty桌",
+          "zh-Hant": "Hello Kitty桌",
+          "ja": "ハローキティなテーブル",
+          "ko": "헬로키티 테이블"
+        }
+      },
+      "Hello Kitty outfit": {
+        "name": "Hello Kitty outfit",
+        "note": "newLeafCoupons3"
+      },
+      "Hello Kitty hat": {
+        "name": "Hello Kitty hat",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Hello Kitty帽子",
+          "zh-Hant": "Hello Kitty帽子",
+          "ja": "ハローキティなぼうし",
+          "ko": "헬로키티 모자"
+        }
+      },
+      "Hello Kitty shoes": {
+        "name": "Hello Kitty shoes",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Hello Kitty鞋",
+          "zh-Hant": "Hello Kitty鞋",
+          "ja": "ハローキティなくつ",
+          "ko": "헬로키티 구두"
+        }
+      },
+      "Hello Kitty wall": {
+        "name": "Hello Kitty wall",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Hello Kitty墙",
+          "zh-Hant": "Hello Kitty牆",
+          "ja": "ハローキティなかべ",
+          "ko": "헬로키티 벽"
+        }
+      },
+      "Hello Kitty floor": {
+        "name": "Hello Kitty floor",
+        "note": "newLeafCoupons3"
+      },
+      "Marty": {
+        "name": "Marty",
+        "note": "newLeafResidentRV",
+        "names": {
+          "zh-Hans": "玛丁",
+          "zh-Hant": "瑪丁",
+          "ja": "マーティー",
+          "ko": "마티"
+        }
+      },
+      "Pompompurin bed": {
+        "name": "Pompompurin bed",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Pompompurin床铺",
+          "zh-Hant": "Pompompurin床鋪",
+          "ja": "ポムポムプリンなベッド",
+          "ko": "폼폼푸린 침대"
+        }
+      },
+      "Pompompurin chair": {
+        "name": "Pompompurin chair",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Pompompurin椅子",
+          "zh-Hant": "Pompompurin椅",
+          "ja": "ポムポムプリンなチェア",
+          "ko": "폼폼푸린 의자"
+        }
+      },
+      "Pompompurin pudding": {
+        "name": "Pompompurin pudding",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Pompompurin布丁",
+          "zh-Hant": "Pompompurin布丁",
+          "ja": "ポムポムプリンなプリン",
+          "ko": "폼폼푸린 푸딩"
+        }
+      },
+      "Pompompurin rack": {
+        "name": "Pompompurin rack",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Pompompurin架子",
+          "zh-Hant": "Pompompurin架子",
+          "ja": "ポムポムプリンなラック",
+          "ko": "폼폼푸린 수납 선반"
+        }
+      },
+      "Pompompurin table": {
+        "name": "Pompompurin table",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Pompompurin桌",
+          "zh-Hant": "Pompompurin桌",
+          "ja": "ポムポムプリンなテーブル",
+          "ko": "폼폼푸린 테이블"
+        }
+      },
+      "Pompompurin TV": {
+        "name": "Pompompurin TV",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Pompompurin电视",
+          "zh-Hant": "Pompompurin電視",
+          "ja": "ポムポムプリンなテレビ",
+          "ko": "폼폼푸린 TV"
+        }
+      },
+      "Pompompurin outfit": {
+        "name": "Pompompurin outfit",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Pompompurin套装",
+          "zh-Hant": "Pompompurin套裝",
+          "ja": "ポムポムプリンなセットアップ",
+          "ko": "폼폼푸린 의상"
+        }
+      },
+      "Pompompurin hat": {
+        "name": "Pompompurin hat",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Pompompurin头",
+          "zh-Hant": "Pompompurin頭",
+          "ja": "ポムポムプリンなあたま",
+          "ko": "폼폼푸린 머리"
+        }
+      },
+      "Pompompurin shoes": {
+        "name": "Pompompurin shoes",
+        "note": "newLeafCoupons3"
+      },
+      "Pompompurin wall": {
+        "name": "Pompompurin wall",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Pompompurin墙",
+          "zh-Hant": "Pompompurin牆",
+          "ja": "ポムポムプリンなかべ",
+          "ko": "폼폼푸린 벽"
+        }
+      },
+      "Pompompurin floor": {
+        "name": "Pompompurin floor",
+        "note": "newLeafCoupons3"
+      },
+      "Étoile": {
+        "name": "Étoile",
+        "note": "newLeafResidentRV",
+        "names": {
+          "zh-Hans": "彩星",
+          "zh-Hant": "彩星",
+          "ja": "エトワール",
+          "ko": "에뜨와르"
+        }
+      },
+      "Kiki and Lala bed": {
+        "name": "Kiki and Lala bed",
+        "note": "newLeafCoupons3"
+      },
+      "Kiki and Lala clock": {
+        "name": "Kiki and Lala clock",
+        "note": "newLeafCoupons3"
+      },
+      "Kiki and Lala sofa": {
+        "name": "Kiki and Lala sofa",
+        "note": "newLeafCoupons3"
+      },
+      "Kiki and Lala table": {
+        "name": "Kiki and Lala table",
+        "note": "newLeafCoupons3"
+      },
+      "Cloud-making machine": {
+        "name": "Cloud-making machine",
+        "note": "newLeafCoupons3"
+      },
+      "Kiki and Lala outfit": {
+        "name": "Kiki and Lala outfit",
+        "note": "newLeafCoupons3"
+      },
+      "Kiki and Lala pin": {
+        "name": "Kiki and Lala pin",
+        "note": "newLeafCoupons3"
+      },
+      "Kiki and Lala shoes": {
+        "name": "Kiki and Lala shoes",
+        "note": "newLeafCoupons3"
+      },
+      "Kiki and Lala socks": {
+        "name": "Kiki and Lala socks",
+        "note": "newLeafCoupons3"
+      },
+      "Kiki and Lala wall": {
+        "name": "Kiki and Lala wall",
+        "note": "newLeafCoupons3"
+      },
+      "Kiki and Lala floor": {
+        "name": "Kiki and Lala floor",
+        "note": "newLeafCoupons3"
+      },
+      "Kiki and Lala wand": {
+        "name": "Kiki and Lala wand",
+        "note": "newLeafCoupons3"
+      },
+      "Chai": {
+        "name": "Chai",
+        "note": "newLeafResidentRV",
+        "names": {
+          "zh-Hans": "啡卡",
+          "zh-Hant": "啡卡",
+          "ja": "フィーカ",
+          "ko": "피카"
+        }
+      },
+      "Cinnamoroll parasol": {
+        "name": "Cinnamoroll parasol",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Cinnamoroll伞",
+          "zh-Hant": "Cinnamoroll陽傘",
+          "ja": "シナモロールなパラソル",
+          "ko": "시나모롤 파라솔"
+        }
+      },
+      "Cinnamoroll sign": {
+        "name": "Cinnamoroll sign",
+        "note": "newLeafCoupons3"
+      },
+      "Cinnamoroll sofa": {
+        "name": "Cinnamoroll sofa",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Cinnamoroll沙发",
+          "zh-Hant": "Cinnamoroll沙發",
+          "ja": "シナモロールなソファ",
+          "ko": "시나모롤 소파"
+        }
+      },
+      "Cinnamoroll stool": {
+        "name": "Cinnamoroll stool",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Cinnamoroll凳子",
+          "zh-Hant": "Cinnamoroll凳子",
+          "ja": "シナモロールなスツール",
+          "ko": "시나모롤 스툴"
+        }
+      },
+      "Cinnamoroll table": {
+        "name": "Cinnamoroll table",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Cinnamoroll桌",
+          "zh-Hant": "Cinnamoroll桌",
+          "ja": "シナモロールなテーブル",
+          "ko": "시나모롤 테이블"
+        }
+      },
+      "Cinnamoroll tray": {
+        "name": "Cinnamoroll tray",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Cinnamoroll托盘",
+          "zh-Hant": "Cinnamoroll托盤",
+          "ja": "シナモロールなトレー",
+          "ko": "시나모롤 트레이"
+        }
+      },
+      "Cinnamoroll jacket": {
+        "name": "Cinnamoroll jacket",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Cinnamoroll外套",
+          "zh-Hant": "Cinnamoroll外套",
+          "ja": "シナモロールなジャケット",
+          "ko": "시나모롤 재킷"
+        }
+      },
+      "Cinnamoroll outfit": {
+        "name": "Cinnamoroll outfit",
+        "note": "newLeafCoupons3"
+      },
+      "Cinnamoroll hat": {
+        "name": "Cinnamoroll hat",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Cinnamoroll帽子",
+          "zh-Hant": "Cinnamoroll帽子",
+          "ja": "シナモロールなぼうし",
+          "ko": "시나모롤 모자"
+        }
+      },
+      "Cinnamoroll shoes": {
+        "name": "Cinnamoroll shoes",
+        "note": "newLeafCoupons3"
+      },
+      "Cinnamoroll wall": {
+        "name": "Cinnamoroll wall",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Cinnamoroll墙",
+          "zh-Hant": "Cinnamoroll牆",
+          "ja": "シナモロールなかべ",
+          "ko": "시나모롤 벽"
+        }
+      },
+      "Cinnamoroll floor": {
+        "name": "Cinnamoroll floor",
+        "note": "newLeafCoupons3"
+      },
+      "Chelsea": {
+        "name": "Chelsea",
+        "note": "newLeafResidentRV",
+        "names": {
+          "zh-Hans": "雀儿喜",
+          "zh-Hant": "雀兒喜",
+          "ja": "チェルシー",
+          "ko": "첼시"
+        }
+      },
+      "My Melody bed": {
+        "name": "My Melody bed",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "My Melody床铺",
+          "zh-Hant": "My Melody床鋪",
+          "ja": "マイメロディなベッド",
+          "ko": "마이멜로디 침대"
+        }
+      },
+      "My Melody chair": {
+        "name": "My Melody chair",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "My Melody椅子",
+          "zh-Hant": "My Melody椅子",
+          "ja": "マイメロディなイス",
+          "ko": "마이멜로디 의자"
+        }
+      },
+      "My Melody clock": {
+        "name": "My Melody clock",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "My Melody时钟",
+          "zh-Hant": "My Melody時鐘",
+          "ja": "マイメロディなとけい",
+          "ko": "마이멜로디 시계"
+        }
+      },
+      "My Melody dresser": {
+        "name": "My Melody dresser",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "My Melody梳妆台",
+          "zh-Hant": "My Melody梳妝台",
+          "ja": "マイメロディなドレッサー",
+          "ko": "마이멜로디 화장대"
+        }
+      },
+      "My Melody table": {
+        "name": "My Melody table",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "My Melody桌",
+          "zh-Hant": "My Melody桌",
+          "ja": "マイメロディなテーブル",
+          "ko": "마이멜로디 테이블"
+        }
+      },
+      "My Melody outfit": {
+        "name": "My Melody outfit",
+        "note": "newLeafCoupons3"
+      },
+      "My Melody hat": {
+        "name": "My Melody hat",
+        "note": "newLeafCoupons3"
+      },
+      "My Melody shoes": {
+        "name": "My Melody shoes",
+        "note": "newLeafCoupons3"
+      },
+      "My Melody wall": {
+        "name": "My Melody wall",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "My Melody墙",
+          "zh-Hant": "My Melody牆",
+          "ja": "マイメロディなかべ",
+          "ko": "마이멜로디 벽"
+        }
+      },
+      "My Melody floor": {
+        "name": "My Melody floor",
+        "note": "newLeafCoupons3"
+      },
+      "Toby": {
+        "name": "Toby",
+        "note": "newLeafResidentRV",
+        "names": {
+          "zh-Hans": "咚比",
+          "zh-Hant": "咚比",
+          "ja": "トビー",
+          "ko": "토비"
+        }
+      },
+      "Kerokerokeroppi cake": {
+        "name": "Kerokerokeroppi cake",
+        "note": "newLeafCoupons3"
+      },
+      "Kerokerokeroppi doll": {
+        "name": "Kerokerokeroppi doll",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "晴天娃娃",
+          "zh-Hant": "晴天娃娃",
+          "ja": "てるてるなにんぎょう",
+          "ko": "종이 인형"
+        }
+      },
+      "Kerokerokeroppi tray": {
+        "name": "Kerokerokeroppi tray",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Kerokerokeroppi饭桌",
+          "zh-Hant": "Kerokerokeroppi餐檯",
+          "ja": "けろけろけろっぴなおぜん",
+          "ko": "케로케로케로피 밥상"
+        }
+      },
+      "Shoji bench": {
+        "name": "Shoji bench",
+        "note": "newLeafCoupons3"
+      },
+      "Stone lantern": {
+        "name": "Stone lantern",
+        "note": "newLeafCoupons3"
+      },
+      "Tranquil bridge": {
+        "name": "Tranquil bridge",
+        "note": "newLeafCoupons3"
+      },
+      "Kerokerokeroppi top": {
+        "name": "Kerokerokeroppi top",
+        "note": "newLeafCoupons3"
+      },
+      "Suspenders shirt": {
+        "name": "Suspenders shirt",
+        "note": "newLeafCoupons3"
+      },
+      "Kerokerokeroppi pins": {
+        "name": "Kerokerokeroppi pins",
+        "note": "newLeafCoupons3"
+      },
+      "Green loafers": {
+        "name": "Green loafers",
+        "note": "newLeafCoupons3"
+      },
+      "Red striped socks": {
+        "name": "Red striped socks",
+        "note": "newLeafCoupons3"
+      },
+      "Kerokerokeroppi wall": {
+        "name": "Kerokerokeroppi wall",
+        "note": "newLeafCoupons3",
+        "names": {
+          "zh-Hans": "Kerokerokeroppi墙",
+          "zh-Hant": "Kerokerokeroppi牆",
+          "ja": "けろけろけろっぴなかべ",
+          "ko": "케로케로케로피 벽"
+        }
+      },
+      "Gray patterned floor": {
+        "name": "Gray patterned floor",
+        "note": "newLeafCoupons3"
+      }
+    }
+  }
+}

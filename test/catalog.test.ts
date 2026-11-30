@@ -74,12 +74,17 @@ describe('amiibo catalog', () => {
     expect(figureRewards(guardian, awakening)?.items[0]?.name).toBe('Great Fairy\'s Chamber')
   })
 
-  it('finds Epona by either language in the grid and suggestions', () => {
+  it('finds Epona by either language and separates the horse from the New Leaf villager', () => {
+    const [botw] = gameSuggestions(catalog, '旷野之息', 'zh-Hans')
+    const [newLeaf] = gameSuggestions(catalog, '动森新叶', 'zh-Hans')
     const links = ['0100000000040002', '01000000034d0902']
+    const crossover = ['01000000034b0902', '01000000034c0902', '0100000003540902', '0101010000170002']
     for (const query of ['Epona', '伊波娜']) {
-      const { figures, suggestions } = searchFigures(catalog, query, null)
+      const { figures, suggestions } = searchFigures(catalog, query, botw!.game!)
       expect(figures.map(figure => figure.id).sort()).toEqual(links)
       expect(suggestions.map(figure => figure.id).sort()).toEqual(links)
+      expect(searchFigures(catalog, query, newLeaf!.game!).figures.map(figure => figure.id).sort())
+        .toEqual(crossover)
     }
   })
 

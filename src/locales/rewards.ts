@@ -7,6 +7,7 @@ import marioExtrasData from './mario-extras-rewards.json'
 import marioKartData from './mario-kart-rewards.json'
 import metroidData from './metroid-rewards.json'
 import monsterHunterData from './monster-hunter-rewards.json'
+import newLeafData from './new-leaf-rewards.json'
 import pikminData from './pikmin-rewards.json'
 import splatoonData from './splatoon-rewards.json'
 import streetFighterData from './street-fighter-rewards.json'
@@ -41,6 +42,7 @@ const curatedGames: Record<string, {
   ...marioKartData,
   ...metroidData,
   ...monsterHunterData,
+  ...newLeafData,
   ...splatoonData,
   ...xenobladeData,
   ...yoshiData,
