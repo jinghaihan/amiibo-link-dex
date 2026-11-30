@@ -21,8 +21,8 @@ const file = shallowRef<LocalDump>()
 const input = ref<HTMLInputElement>()
 const error = ref('')
 const protocol = ref<Protocol>()
-const importing = ref(false)
 const loadingFile = ref(true)
+const disabled = computed(() => state.busy || loadingFile.value)
 
 onMounted(async () => {
   try {
@@ -44,15 +44,15 @@ async function importFile(event: Event) {
   if (!selected)
     return
   error.value = ''
-  importing.value = true
+  loadingFile.value = true
   try {
     const data = await selected.arrayBuffer()
-    const bytes = new Uint8Array(data)
-    if (!dumpIdentity(bytes)) {
+    const tag = dumpIdentity(new Uint8Array(data))
+    if (!tag) {
       error.value = 'invalidFile'
       return
     }
-    if (!matchesFigure(bytes, props.figure)) {
+    if (!matchesFigure(tag, props.figure)) {
       error.value = 'unsupportedFile'
       return
     }
@@ -64,7 +64,7 @@ async function importFile(event: Event) {
     error.value = 'importFailed'
   }
   finally {
-    importing.value = false
+    loadingFile.value = false
   }
 }
 
@@ -103,19 +103,19 @@ function transmit() {
       <p v-if="state.status === 'written'" class="success" role="status">
         {{ t('written') }}
       </p>
-      <p v-if="state.status === 'failed'" class="action-error" role="alert">
+      <p v-else-if="state.status === 'failed'" class="action-error" role="alert">
         {{ t('deviceFailed') }}
       </p>
-      <p v-if="state.status === 'unsupported'" class="action-error" role="alert">
+      <p v-else-if="state.status === 'unsupported'" class="action-error" role="alert">
         {{ t('unsupportedBluetooth') }}
       </p>
-      <p v-if="state.status === 'prepareFailed'" class="action-error" role="alert">
+      <p v-else-if="state.status === 'prepareFailed'" class="action-error" role="alert">
         {{ t('generationFailed') }}
       </p>
-      <p v-if="state.status === 'preparing'" role="status">
+      <p v-else-if="state.status === 'preparing'" role="status">
         {{ t('preparingTag') }}
       </p>
-      <p v-if="state.status === 'writing'" role="status">
+      <p v-else-if="state.status === 'writing'" role="status">
         {{ state.total ? t('progress', { done: state.progress, total: state.total }) : t('writing') }}
       </p>
       <fieldset v-if="pickingProtocol" class="protocol-choice">
@@ -131,15 +131,15 @@ function transmit() {
       <span class="i-lucide-file-check" aria-hidden="true" /> {{ file.filename }}
     </p>
     <div class="detail-buttons">
-      <button class="button" type="button" :disabled="state.busy || importing || loadingFile" @click="input?.click()">
+      <button class="button" type="button" :disabled="disabled" @click="input?.click()">
         <span class="i-lucide-upload" aria-hidden="true" /> {{ t('importFile') }}
       </button>
-      <button v-if="file" class="button file-download" type="button" :aria-label="t('saveFile')" :title="t('saveFile')" @click="download">
+      <button v-if="file" class="button" type="button" :aria-label="t('saveFile')" :title="t('saveFile')" @click="download">
         <span class="i-lucide-download" aria-hidden="true" />
       </button>
       <button
         class="button primary" type="button"
-        :disabled="state.busy || importing || loadingFile || (pickingProtocol && !protocol)" @click="transmit"
+        :disabled="disabled || (pickingProtocol && !protocol)" @click="transmit"
       >
         {{ pickingProtocol ? t('confirmProtocol') : t('write') }}
       </button>

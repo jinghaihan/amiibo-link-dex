@@ -6,9 +6,10 @@ describe('amiiboLink write', () => {
   it('keeps the card ID in the raw tag and only sends the 540-byte payload', () => {
     const file = new Uint8Array(572)
     file.set([1, 0, 0, 0, 0, 4, 0, 2, 0x12, 0x34, 0x56, 0x78], 0x54)
-    expect(dumpIdentity(file)).toEqual({ id: '0100000000040002', variant: '12345678' })
-    expect(matchesFigure(file, { id: '0100000000040002', variant: '87654321' })).toBe(false)
-    expect(matchesFigure(file, { id: '0100000000040002' })).toBe(true)
+    const tag = dumpIdentity(file)!
+    expect(tag).toEqual({ id: '0100000000040002', variant: '12345678' })
+    expect(matchesFigure(tag, { id: '0100000000040002', variant: '87654321' })).toBe(false)
+    expect(matchesFigure(tag, { id: '0100000000040002' })).toBe(true)
     expect(tagBytes(file)).toHaveLength(540)
     expect(dumpIdentity(new Uint8Array(10))).toBeNull()
   })

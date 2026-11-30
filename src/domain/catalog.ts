@@ -2,7 +2,7 @@ import type { Locale } from '../locales/languages'
 import { languages } from '../locales/languages'
 
 export type { Locale } from '../locales/languages'
-export type Platform = 'Switch 2' | 'Switch' | 'Wii U' | '3DS'
+type Platform = 'Switch 2' | 'Switch' | 'Wii U' | '3DS'
 type LocalizedNames = Partial<Record<Locale, string>>
 export interface Game { name: string, platform: Platform, names?: LocalizedNames, aliases?: string[] }
 export interface Figure {
@@ -40,16 +40,16 @@ export function figureName(figure: Figure, locale: Locale) {
   return figure.displayLabels?.[locale] ?? figure.names?.[locale] ?? figure.name
 }
 
-export function normalize(value: string) {
+function normalize(value: string) {
   return value.normalize('NFKD').toLowerCase().replace(/\p{Diacritic}/gu, '').trim()
 }
 
-export function hasTokens(value: string, query: string) {
+function hasTokens(value: string, query: string) {
   const text = normalize(value)
   return normalize(query).split(/\s+/).every(token => text.includes(token))
 }
 
-export function matchGame(game: Game, query: string) {
+function matchGame(game: Game, query: string) {
   return hasTokens([game.name, ...Object.values(game.names ?? {}), ...(game.aliases ?? [])].join(' '), query)
 }
 
@@ -58,6 +58,9 @@ export function matchFigure(figure: Figure, query: string) {
 }
 
 export function filterFigures(catalog: Catalog, query: string, gameIndex: number | null) {
+  if (gameIndex === null && !query.trim())
+    return catalog.figures
+
   const games = new Set<number>()
   if (gameIndex !== null) {
     const game = catalog.games[gameIndex]
@@ -67,7 +70,7 @@ export function filterFigures(catalog: Catalog, query: string, gameIndex: number
         games.add(index)
     }
   }
-  else if (query.trim()) {
+  else {
     for (const [index, game] of catalog.games.entries()) {
       if (matchGame(game, query))
         games.add(index)
