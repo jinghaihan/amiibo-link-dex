@@ -1,8 +1,46 @@
-# AmiiboLink Dex
+# amiibo-link-dex
 
 A local-first amiibo catalog and companion for compatible Bluetooth keychains.
+
+Search by game or figure, check the rewards a figure can unlock, then write a matching local amiibo file to your keychain. Imported files stay in the browser.
+
+<p align="center">
+  <img src="./assets/screenshot.png" alt="AmiiboLink Dex showing its dark catalog grid and full-width search">
+</p>
+
+[Search results](./assets/search.png) · [Game rewards and file import](./assets/detail.png)
+
+## Features
+
+- Browse the catalog with consistent AmiiboAPI product photos.
+- Search figures and compatible games from one field, with keyboard navigation and removable game filters.
+- See game-specific effects, including sourced item names and scan conditions for selected Zelda figures.
+- Import matching 540- or 572-byte NTAG215 files, keep them in IndexedDB, and download a local copy.
+- Send files over Web Bluetooth using the AmiiboLink V1 or V2 protocol, with progress based on device replies.
+- English and Simplified Chinese interface, with localized figure and game names where available.
+
+## Development
 
 ```sh
 pnpm install
 pnpm dev
+pnpm test
+pnpm typecheck
+pnpm lint
+pnpm build
 ```
+
+Connect a compatible device from Chrome or Edge on localhost or HTTPS. The first write to a device asks which protocol to use. The app remembers that choice after a successful transfer. The catalog and local imports work without a Bluetooth connection.
+
+Use `pnpm catalog` to rebuild the local catalog snapshot from its documented sources. Photos load from AmiiboAPI's image repository. Use `pnpm screenshots` with a local server on port 4175 to capture the UI in isolated Chromium. Set `DEX_BASE_URL` for another local port and `DEX_CHROMIUM` for a different installed headless Chromium executable.
+
+Write framing, failure handling, and V2 packet encoding are tested with synthetic data. Bluetooth compatibility with a physical keychain still needs verification.
+
+## Credits
+
+- [AmiiboAPI](https://github.com/8bitDream/AmiiboAPI) and [N3evin](https://github.com/N3evin/AmiiboAPI) for catalog metadata, game-effect records, and product image links.
+- [Pixl.js](https://github.com/solosky/pixl.js) for Simplified Chinese figure labels and the public AmiiboLink BLE protocol documentation.
+- [Zelda Wiki](https://zeldawiki.wiki/wiki/Amiibo_in_Tears_of_the_Kingdom) and [amiibo life](https://amiibo.life/games) for checking game-specific effects.
+- [Icônes](https://icones.js.org/) and [Geist](https://vercel.com/geist) for interaction and design references.
+
+Data provenance is recorded in [sources.json](./public/catalogs/sources.json) and [NOTICE](./public/catalogs/NOTICE.txt). Product imagery and game content belong to their respective rights holders. The repository contains no amiibo dump files.

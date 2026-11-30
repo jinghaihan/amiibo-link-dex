@@ -1,0 +1,80 @@
+import { Buffer } from 'node:buffer'
+import { existsSync } from 'node:fs'
+import { mkdir } from 'node:fs/promises'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import process from 'node:process'
+import { chromium } from 'playwright-core'
+
+const base = process.env.DEX_BASE_URL || 'http://127.0.0.1:4175/'
+const executablePath = process.env.DEX_CHROMIUM || [
+  join(homedir(), 'Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell'),
+  chromium.executablePath(),
+].find(path => existsSync(path))
+const destination = new URL('../assets/', import.meta.url)
+await mkdir(destination, { recursive: true })
+
+const browser = await chromium.launch({ executablePath, headless: true, timeout: 10_000 })
+try {
+  const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1512, height: 982 }, deviceScaleFactor: 1 })
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.setDefaultTimeout(12_000)
+  await page.goto(base, { timeout: 20_000, waitUntil: 'domcontentloaded' })
+  const cards = page.getByRole('button').filter({ has: page.locator('img') })
+  const search = page.getByRole('combobox')
+  const featured = page.locator('[data-figure="0100000000040002"]')
+  await featured.waitFor()
+
+  async function capture(name) {
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      if (document.documentElement.scrollWidth > window.innerWidth)
+        throw new Error('Horizontal overflow')
+      const field = document.querySelector('.search-field').getBoundingClientRect()
+      if (field.left > 28 || window.innerWidth - field.right > 28)
+        throw new Error('The search field does not span the viewport')
+    })
+    await page.waitForFunction(() => {
+      const images = [...document.querySelectorAll('[data-catalog] img, [data-detail] img')]
+        .filter(image => image.getBoundingClientRect().top < innerHeight)
+      return images.length >= 5 && images.every(image => image.complete && image.naturalWidth > 0)
+    }, null, { timeout: 25_000 })
+    await page.screenshot({ path: new URL(name, destination).pathname, timeout: 12_000, animations: 'disabled' })
+    console.log(name)
+  }
+
+  await capture('screenshot.png')
+  await search.fill('王国之泪')
+  await page.getByRole('option', { name: /王国之泪 Switch/ }).first().waitFor()
+  await capture('search.png')
+  await search.press('Enter')
+  await featured.click()
+  const detail = page.locator('[data-detail]')
+  await detail.getByText('阴影之镜的布料', { exact: true }).waitFor()
+  await capture('detail.png')
+
+  const raw = Buffer.alloc(540)
+  Buffer.from('0100000000040002', 'hex').copy(raw, 0x54)
+  await detail.locator('input[type=file]').setInputFiles({ name: 'fixture.bin', mimeType: 'application/octet-stream', buffer: raw })
+  await detail.getByText('fixture.bin', { exact: true }).waitFor()
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await featured.click()
+  await detail.getByText('fixture.bin', { exact: true }).waitFor()
+
+  const mobile = await context.newPage()
+  await mobile.setViewportSize({ width: 390, height: 844 })
+  mobile.on('pageerror', error => errors.push(error.message))
+  await mobile.goto(base, { timeout: 20_000, waitUntil: 'domcontentloaded' })
+  await mobile.locator('[data-figure="0100000000040002"]').click({ timeout: 12_000 })
+  await mobile.getByText('阴影之镜的布料', { exact: true }).waitFor({ timeout: 12_000 })
+  if (await mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
+    throw new Error('Horizontal overflow on mobile')
+  if (!(await cards.count()) || errors.length)
+    throw new Error(`Browser verification failed: ${errors.join('; ')}`)
+  console.log('Verified desktop and mobile layout, game lookup, reward detail, and local file persistence.')
+}
+finally {
+  await browser.close()
+}
