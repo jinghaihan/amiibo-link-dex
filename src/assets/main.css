@@ -37,10 +37,14 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .search-shell { position: sticky; top: 0; z-index: 4; padding: var(--gutter) 0 16px; background: var(--geist-background-100); }
 .search-field { width: 100%; min-height: 42px; display: flex; gap: 10px; align-items: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
 .search-field:focus-within { border-color: var(--geist-gray-600); }
+.search-brand { display: flex; flex: none; align-items: center; padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
+.search-brand img { display: block; width: 86px; height: auto; }
 .search-icon { color: var(--muted); flex: none; }
 .search-field input { flex: 1; width: 0; background: transparent; min-height: 40px; border: 0; padding: 0; outline: none; }
 .search-field input::placeholder { color: var(--muted); }
-.game-chip { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; max-width: 70%; font-size: 12px; padding: 4px 7px; border-radius: 5px; border: 1px solid var(--geist-gray-500); background: var(--geist-gray-300); }
+.game-chip { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; max-width: min(42%, 280px); font-size: 12px; padding: 4px 7px; border-radius: 5px; border: 1px solid var(--geist-gray-500); background: var(--geist-gray-300); }
+.game-chip-label { overflow: hidden; text-overflow: ellipsis; }
+.game-chip > .i-lucide-x { flex: none; }
 .game-chip:hover { background: var(--geist-gray-400); }
 .suggestions { position: absolute; top: calc(var(--gutter) + 46px); inset-inline: 0; list-style: none; margin: 0; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px #0009; overflow: auto; max-height: min(410px, 58vh); }
 .suggestion { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto 16px; align-items: center; gap: 10px; min-height: 35px; padding: 6px 9px; border-radius: 4px; cursor: pointer; }

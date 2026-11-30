@@ -27,15 +27,25 @@ try {
   const featured = page.locator('[data-figure="0100000000040002"]')
   await featured.waitFor()
 
-  async function capture(name) {
-    await page.evaluate(async () => {
+  async function verifySearchLayout(target) {
+    await target.evaluate(async () => {
       await document.fonts.ready
       if (document.documentElement.scrollWidth > window.innerWidth)
         throw new Error('Horizontal overflow')
-      const field = document.querySelector('.search-field').getBoundingClientRect()
-      if (field.left > 28 || window.innerWidth - field.right > 28)
+      const field = document.querySelector('.search-field')
+      const bounds = field.getBoundingClientRect()
+      if (bounds.left > 28 || window.innerWidth - bounds.right > 28)
         throw new Error('The search field does not span the viewport')
+      const logo = field.querySelector('img')
+      await logo.decode()
+      const input = field.querySelector('input').getBoundingClientRect()
+      if (logo.getBoundingClientRect().right >= input.left || input.width < 64)
+        throw new Error('The amiibo logo must leave the search input usable')
     })
+  }
+
+  async function capture(name) {
+    await verifySearchLayout(page)
     await page.waitForFunction(() => {
       const images = [...document.querySelectorAll('[data-catalog] img, [data-detail] img')]
         .filter(image => image.getBoundingClientRect().top < innerHeight)
@@ -79,12 +89,11 @@ try {
   const mobile = await browser.newPage({ locale: 'zh-CN', viewport: { width: 390, height: 844 } })
   mobile.on('pageerror', error => errors.push(error.message))
   await mobile.goto(base, { timeout: 20_000, waitUntil: 'domcontentloaded' })
+  await verifySearchLayout(mobile)
   await mobile.locator('[data-figure="0100000000040002"]').click({ timeout: 12_000 })
   const mobileDetail = mobile.locator('[data-detail]')
   await mobileDetail.getByText('阴影之镜的布料', { exact: true }).waitFor({ timeout: 12_000 })
   await verifyPrimaryAction(mobileDetail, '写入钥匙扣')
-  if (await mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
-    throw new Error('Horizontal overflow on mobile')
   if (!(await cards.count()) || errors.length)
     throw new Error(`Browser verification failed: ${errors.join('; ')}`)
   console.log('Verified desktop and mobile layout, game lookup, reward detail, and local file persistence.')

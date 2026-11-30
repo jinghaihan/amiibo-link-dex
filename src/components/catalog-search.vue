@@ -2,6 +2,7 @@
 import type { Suggestion } from '../domain/catalog'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import amiiboLogo from '../assets/amiibo-logo.svg'
 
 const props = defineProps<{ options: Suggestion[], activeGame?: string }>()
 const emit = defineEmits<{ select: [option: Suggestion], clearGame: [] }>()
@@ -46,9 +47,13 @@ function keydown(event: KeyboardEvent) {
 <template>
   <div class="search-shell">
     <div class="search-field" @click="input?.focus()">
+      <span class="search-brand">
+        <img :src="amiiboLogo" alt="amiibo" width="86" height="20">
+      </span>
       <span class="i-lucide-search search-icon" aria-hidden="true" />
-      <button v-if="activeGame" class="game-chip" type="button" :aria-label="t('clearGame')" @click.stop="emit('clearGame'); input?.focus()">
-        {{ activeGame }} <span class="i-lucide-x" aria-hidden="true" />
+      <button v-if="activeGame" class="game-chip" type="button" :aria-label="t('clearGame')" :title="activeGame" @click.stop="emit('clearGame'); input?.focus()">
+        <span class="game-chip-label">{{ activeGame }}</span>
+        <span class="i-lucide-x" aria-hidden="true" />
       </button>
       <input
         ref="input" v-model="query" :placeholder="t('search')" :aria-label="t('search')" role="combobox"
