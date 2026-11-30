@@ -1,0 +1,26 @@
+packages: []
+minimumReleaseAge: 0
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+catalogs:
+  frontend:
+    '@fontsource-variable/geist': ^5.2.6
+    '@iconify-json/lucide': ^1.2.114
+    '@noble/ciphers': ^2.1.1
+    dexie: ^4.4.7
+    reka-ui: ^2.11.0
+    unocss: ^66.7.3
+    vue: ^3.5.39
+    vue-i18n: ^11.4.6
+  dev:
+    '@octohash/eslint-config': ^0.4.1
+    '@octohash/vite-config': ^0.5.1
+    '@types/node': ^26.6.6
+    '@types/web-bluetooth': ^0.0.21
+    eslint: ^10.5.0
+    playwright-core: ^1.60.0
+    typescript: ^6.0.3
+    vite: ^8.1.0
+    vitest: ^4.1.9
+    vue-tsc: ^3.3.5
