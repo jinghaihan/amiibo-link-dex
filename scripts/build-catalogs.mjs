@@ -86,13 +86,16 @@ const figures = amiibo.map((entry) => {
     for (const game of [...upstreamGames, ...additionalGames]) {
       if (!game.amiiboUsage?.length || !game.gameName)
         continue
-      const key = `${platform}:${game.gameName}`
+      const name = platform === '3DS' && game.gameName === 'Yoshi\'s Woolly World'
+        ? 'Poochy & Yoshi\'s Woolly World'
+        : game.gameName
+      const key = `${platform}:${name}`
       if (!games.has(key)) {
-        const base = game.gameName.replace(/\s*[–—-]\s*Nintendo Switch 2 Edition$/i, '')
+        const base = name.replace(/\s*[–—-]\s*Nintendo Switch 2 Edition$/i, '')
         const gameSeries = seriesByGame.get(base)
         games.set(key, {
           index: games.size,
-          name: game.gameName,
+          name,
           platform,
           ...(gameSeries && { gameSeries }),
           ...curated.games[base.replace(/'/g, '’')],

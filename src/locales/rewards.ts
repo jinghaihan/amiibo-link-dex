@@ -7,6 +7,7 @@ import metroidData from './metroid-rewards.json'
 import monsterHunterData from './monster-hunter-rewards.json'
 import splatoonData from './splatoon-rewards.json'
 import xenobladeData from './xenoblade-rewards.json'
+import yoshiData from './yoshi-rewards.json'
 import zeldaExtrasData from './zelda-extras-rewards.json'
 import rewardData from './zelda-rewards.json'
 
@@ -38,6 +39,7 @@ const curatedGames: Record<string, {
   ...monsterHunterData,
   ...splatoonData,
   ...xenobladeData,
+  ...yoshiData,
   ...zeldaExtrasData,
 }
 

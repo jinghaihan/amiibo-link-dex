@@ -144,6 +144,15 @@ describe('amiibo catalog', () => {
     expect(figureRewards(poplin, park)?.items.map(item => item.name)).toEqual(['Super Flower Pot', 'Camp Central decorations'])
   })
 
+  it('keeps the 3DS Poochy Dash reward out of Wii U Woolly World', () => {
+    const poochy = '00800102035d0302'
+    const wiiU = 'Yoshi\'s Woolly World'
+    const threeDS = `Poochy & ${wiiU}`
+    expect(catalog.games).toContainEqual(expect.objectContaining({ name: threeDS, platform: '3DS' }))
+    expect(figureRewards(poochy, threeDS)?.items.map(item => item.name)).toEqual(['Call Poochy', 'Poochy Dash Time Attack'])
+    expect(figureRewards(poochy, wiiU)?.items.map(item => item.name)).toEqual(['Call Poochy'])
+  })
+
   it('distinguishes Kirby variants in Planet Robobot and includes the newer Air Riders pairs', () => {
     expect(figureRewards('1f00000002540c02', 'Kirby: Planet Robobot')?.items[0]?.name).toBe('UFO')
     expect(figureRewards('1f000000000a0002', 'Kirby: Planet Robobot')?.items[0]?.name).toBe('Smash Bros.')

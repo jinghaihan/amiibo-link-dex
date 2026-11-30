@@ -252,6 +252,33 @@
         "ja": "ファイアーエムブレム無双"
       }
     },
+    "Yoshi’s Crafted World": {
+      "names": {
+        "zh-Hans": "耀西的手工世界",
+        "zh-Hant": "耀西的手工世界",
+        "ja": "ヨッシークラフトワールド",
+        "ko": "요시 크래프트 월드"
+      }
+    },
+    "Yoshi and the Mysterious Book": {
+      "names": {
+        "zh-Hans": "耀西与不可思议的图鉴",
+        "zh-Hant": "耀西與不可思議的圖鑑",
+        "ja": "ヨッシーとフカシギの図鑑"
+      }
+    },
+    "Yoshi’s Woolly World": {
+      "names": {
+        "ja": "ヨッシー ウールワールド"
+      },
+      "aliases": ["耀西毛线世界", "毛线耀西", "毛線耀西"]
+    },
+    "Poochy & Yoshi’s Woolly World": {
+      "names": {
+        "ja": "ポチと！ ヨッシー ウールワールド"
+      },
+      "aliases": ["耀西毛线世界", "毛线耀西", "毛線耀西"]
+    },
     "Metroid Dread": {
       "names": {
         "zh-Hant": "密特羅德 生存恐懼",
