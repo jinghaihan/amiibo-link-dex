@@ -1,0 +1,240 @@
+{
+  "Metroid Dread": {
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/game/ayl8a/index.html",
+    "entries": {
+      "05c4000004131302": ["Missile+ Tank", "Missile refill"],
+      "05c0000000060002": ["Health refill"],
+      "05c00000043b1302": ["Health refill"],
+      "05c0000004121302": ["Energy Tank", "Health refill"],
+      "05c1000003661302": ["Missile refill"],
+      "05c00100001d0002": ["Health refill"],
+      "05c3000003800002": ["Missile refill"],
+      "05c20000037f0002": ["Missile refill"],
+      "05c0000003651302": ["Health refill"]
+    },
+    "rewards": {
+      "Missile+ Tank": {
+        "name": "Missile+ Tank",
+        "note": "metroidMissileTank",
+        "names": {
+          "zh-Hans": "导弹扩容罐",
+          "zh-Hant": "飛彈擴充槽",
+          "ja": "ミサイルプラスタンク",
+          "ko": "미사일 플러스 탱크"
+        }
+      },
+      "Missile refill": {
+        "name": "Missile refill",
+        "note": "metroidRandomDaily",
+        "names": {
+          "zh-Hans": "补充导弹",
+          "zh-Hant": "補充飛彈",
+          "ja": "ミサイル補給",
+          "ko": "미사일 보충"
+        }
+      },
+      "Health refill": {
+        "name": "Health refill",
+        "note": "metroidRandomDaily",
+        "names": {
+          "zh-Hans": "回复生命",
+          "zh-Hant": "回復生命",
+          "ja": "ライフエネルギー回復",
+          "ko": "체력 회복"
+        }
+      },
+      "Energy Tank": {
+        "name": "Energy Tank",
+        "note": "metroidHealthTank",
+        "names": {
+          "zh-Hans": "能量罐",
+          "zh-Hant": "能量槽",
+          "ja": "エネルギータンク",
+          "ko": "에너지 탱크"
+        }
+      }
+    }
+  },
+  "Metroid Prime 4: Beyond": {
+    "url": "https://www.nintendo.com/jp/topics/article/07fa7990-b9b0-488e-a869-bcdc77ee0924",
+    "entries": {
+      "05c4000004131302": ["Game sounds"],
+      "05c0000000060002": ["Game sounds"],
+      "05c00000043b1302": ["Vi-O-La radio", "Health Shield"],
+      "05c00000043a1302": ["Vi-O-La paint jobs", "Vi-O-La boost recharge"],
+      "05c50000043c1302": ["Full Sylux cutscene", "Sylux voice lines"],
+      "05c0000004121302": ["Game sounds"],
+      "05c1000003661302": ["Game sounds"],
+      "05c00100001d0002": ["Game sounds"],
+      "05c3000003800002": ["Game sounds"],
+      "05c20000037f0002": ["Game sounds"],
+      "05c0000003651302": ["Game sounds"]
+    },
+    "rewards": {
+      "Game sounds": {
+        "name": "Game sounds",
+        "note": "metroidRandomAudio",
+        "names": {
+          "zh-Hans": "游戏音效",
+          "zh-Hant": "遊戲音效",
+          "ja": "ゲームのサウンド",
+          "ko": "게임 사운드"
+        }
+      },
+      "Vi-O-La radio": {
+        "name": "Vi-O-La radio",
+        "note": "metroidRadio",
+        "names": {
+          "zh-Hans": "Vi-O-La 电台",
+          "zh-Hant": "Vi-O-La 電台",
+          "ja": "ヴァイオラのBGM",
+          "ko": "바이올라 라디오"
+        }
+      },
+      "Health Shield": {
+        "name": "Health Shield",
+        "note": "metroidShield",
+        "names": {
+          "zh-Hans": "生命护盾",
+          "zh-Hant": "生命護盾",
+          "ja": "シールド",
+          "ko": "체력 보호막"
+        }
+      },
+      "Vi-O-La paint jobs": {
+        "name": "Vi-O-La paint jobs",
+        "note": "metroidPaintMileage",
+        "names": {
+          "zh-Hans": "Vi-O-La 涂装",
+          "zh-Hant": "Vi-O-La 塗裝",
+          "ja": "ヴァイオラのカラー",
+          "ko": "바이올라 색상"
+        }
+      },
+      "Vi-O-La boost recharge": {
+        "name": "Vi-O-La boost recharge",
+        "note": "metroidDailyBoost",
+        "names": {
+          "zh-Hans": "Vi-O-La 加速充能",
+          "zh-Hant": "Vi-O-La 加速充能",
+          "ja": "ブーストエネルギー回復速度",
+          "ko": "바이올라 부스트 충전"
+        }
+      },
+      "Full Sylux cutscene": {
+        "name": "Full Sylux cutscene",
+        "note": "metroidSyluxCutscene",
+        "names": {
+          "zh-Hans": "Sylux 完整过场动画",
+          "zh-Hant": "Sylux 完整過場動畫",
+          "ja": "サイラックスのフルムービー",
+          "ko": "사일럭스 전체 영상"
+        }
+      },
+      "Sylux voice lines": {
+        "name": "Sylux voice lines",
+        "note": "metroidRandomAudio",
+        "names": {
+          "zh-Hans": "Sylux 语音",
+          "zh-Hant": "Sylux 語音",
+          "ja": "サイラックスのセリフ",
+          "ko": "사일럭스 대사"
+        }
+      }
+    }
+  },
+  "Metroid: Samus Returns": {
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/game/a9aj/index.html",
+    "entries": {
+      "05c0000000060002": ["Missile Reserve Tank", "Concept Art"],
+      "05c00000043b1302": ["Missile Reserve Tank", "Concept Art"],
+      "05c00000043a1302": ["Missile Reserve Tank", "Concept Art"],
+      "05c0000004121302": ["Missile Reserve Tank", "Concept Art"],
+      "05c1000003661302": ["Fusion Mode", "Metroid Marker"],
+      "05c00100001d0002": ["Energy Reserve Tank", "Sound Test"],
+      "05c0000003651302": ["Aeion Reserve Tank", "Metroid II Art"]
+    },
+    "rewards": {
+      "Missile Reserve Tank": {
+        "name": "Missile Reserve Tank",
+        "note": "metroidMissileReserve",
+        "names": {
+          "zh-Hans": "导弹储备罐",
+          "zh-Hant": "飛彈儲備槽",
+          "ja": "ミサイルリザーブタンク",
+          "ko": "미사일 리저브 탱크"
+        }
+      },
+      "Concept Art": {
+        "name": "Concept Art",
+        "note": "metroidGallery",
+        "names": {
+          "zh-Hans": "概念原画",
+          "zh-Hant": "概念原畫",
+          "ja": "コンセプトアート",
+          "ko": "콘셉트 아트"
+        }
+      },
+      "Fusion Mode": {
+        "name": "Fusion Mode",
+        "note": "metroidFusion",
+        "names": {
+          "zh-Hans": "融合模式",
+          "zh-Hant": "融合模式",
+          "ja": "FUSION",
+          "ko": "퓨전 모드"
+        }
+      },
+      "Metroid Marker": {
+        "name": "Metroid Marker",
+        "note": "metroidMarker",
+        "names": {
+          "zh-Hans": "密特罗德标记",
+          "zh-Hant": "密特羅德標記",
+          "ja": "メトロイドマーカー",
+          "ko": "메트로이드 마커"
+        }
+      },
+      "Energy Reserve Tank": {
+        "name": "Energy Reserve Tank",
+        "note": "metroidEnergyReserve",
+        "names": {
+          "zh-Hans": "能量储备罐",
+          "zh-Hant": "能量儲備槽",
+          "ja": "エネルギーリザーブタンク",
+          "ko": "에너지 리저브 탱크"
+        }
+      },
+      "Sound Test": {
+        "name": "Sound Test",
+        "note": "metroidGallery",
+        "names": {
+          "zh-Hans": "音乐鉴赏",
+          "zh-Hant": "音樂鑑賞",
+          "ja": "サウンドテスト",
+          "ko": "사운드 테스트"
+        }
+      },
+      "Aeion Reserve Tank": {
+        "name": "Aeion Reserve Tank",
+        "note": "metroidAeionReserve",
+        "names": {
+          "zh-Hans": "艾翁能量储备罐",
+          "zh-Hant": "艾翁能量儲備槽",
+          "ja": "エイオンリザーブタンク",
+          "ko": "에이온 리저브 탱크"
+        }
+      },
+      "Metroid II Art": {
+        "name": "Metroid II Art",
+        "note": "metroidGallery",
+        "names": {
+          "zh-Hans": "密特罗德 II 原画",
+          "zh-Hant": "密特羅德 II 原畫",
+          "ja": "メトロイドII アート",
+          "ko": "메트로이드 II 아트"
+        }
+      }
+    }
+  }
+}

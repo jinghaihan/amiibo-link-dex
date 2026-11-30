@@ -8,6 +8,16 @@ import { figureRewards, rewardName } from '../src/locales/rewards'
 const catalog: Catalog = JSON.parse(readFileSync(new URL('../public/catalogs/catalog.json', import.meta.url), 'utf8'))
 
 describe('amiibo catalog', () => {
+  it('distinguishes the Dread and Prime 4 Samus scan rewards', () => {
+    const dread = 'Metroid Dread'
+    const prime = 'Metroid Prime 4: Beyond'
+    expect(figureRewards('05c0000004121302', dread)?.items[0]?.name).toBe('Energy Tank')
+    expect(figureRewards('05c00000043b1302', dread)?.items.map(item => item.name)).toEqual(['Health refill'])
+    expect(figureRewards('05c00000043b1302', prime)?.items[0]?.name).toBe('Vi-O-La radio')
+    const game = catalog.games.findIndex(game => game.name === dread)
+    expect(searchFigures(catalog, 'Missile+ Tank', game).figures.map(figure => figure.id)).toEqual(['05c4000004131302'])
+  })
+
   it('uses one image source and unique model/variant keys', () => {
     const ids = new Set(catalog.figures.map(figure => `${figure.id}:${figure.variant ?? ''}`))
     expect(ids.size).toBe(catalog.figures.length)

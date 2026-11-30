@@ -4,6 +4,7 @@ import kirbyData from './kirby-rewards.json'
 import marioKartData from './mario-kart-rewards.json'
 import monsterHunterData from './monster-hunter-rewards.json'
 import splatoonData from './splatoon-rewards.json'
+import metroidData from './metroid-rewards.json'
 import rewardData from './zelda-rewards.json'
 
 type LocalizedNames = Partial<Record<Locale, string>>
@@ -25,7 +26,7 @@ const curatedGames: Record<string, {
   entries: Record<string, string[]>
   shared?: string[]
   rewards: Record<string, Reward>
-}> = { ...fireEmblemData, ...splatoonData, ...marioKartData, ...kirbyData, ...monsterHunterData }
+}> = { ...fireEmblemData, ...splatoonData, ...marioKartData, ...kirbyData, ...monsterHunterData, ...metroidData }
 
 export function figureRewards(id: string, game: string) {
   const curated = curatedGames[game]
