@@ -43,8 +43,11 @@ for (const { displayName } of fighters) {
     .map(name => name?.replace(/<br\s*\/?>/gi, ' ').trim().split(/\s*\/\s*/) ?? [])
   if (names.some(column => column.length !== names[0].length))
     continue
+  const simplified = displayName.SC?.replace(/<br\s*\/?>/gi, ' ').trim().split(/\s*\/\s*/)
   for (const [index, english] of names[0].entries()) {
+    const chinese = simplified?.length === names[0].length ? simplified[index] : undefined
     localizedFighters.set(fighterKey(english), {
+      ...(chinese && /\p{Script=Han}/u.test(chinese) ? { 'zh-Hans': chinese } : {}),
       'zh-Hant': names[1][index],
       'ja': names[2][index],
       'ko': names[3][index],

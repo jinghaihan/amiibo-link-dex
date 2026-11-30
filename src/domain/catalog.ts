@@ -46,7 +46,7 @@ export function figureName(figure: Figure, locale: Locale) {
     return label
   const name = figureNames[figure.id]
   if (locale === 'zh-Hans')
-    return name?.[1] ?? figure.zh ?? figure.name
+    return name?.[1] ?? figure.names?.[locale] ?? figure.zh ?? figure.name
   return officialFigureNames[figure.id]?.[locale] ?? figure.names?.[locale] ?? name?.[0] ?? figure.name
 }
 
@@ -64,7 +64,7 @@ export function matchGame(game: Game, query: string) {
 }
 
 export function matchFigure(figure: Figure, query: string) {
-  return hasTokens([figure.name, figure.character, figure.series, ...catalogLocales.map(locale => figureName(figure, locale))].join(' '), query)
+  return hasTokens([figure.name, figure.character, figure.series, figure.zh, ...catalogLocales.map(locale => figureName(figure, locale))].join(' '), query)
 }
 
 export function filterFigures(catalog: Catalog, query: string, gameIndex: number | null) {

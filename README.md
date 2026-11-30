@@ -43,7 +43,7 @@ Write framing, failure handling, and V2 packet encoding are tested with syntheti
 ## Credits
 
 - [AmiiboAPI](https://github.com/8bitDream/AmiiboAPI) and [N3evin](https://github.com/N3evin/AmiiboAPI) for catalog metadata, game-effect records, and product image links.
-- [Pixl.js](https://github.com/solosky/pixl.js) for Simplified Chinese figure labels and the public AmiiboLink BLE protocol documentation.
+- [Pixl.js](https://github.com/solosky/pixl.js) for the Simplified Chinese names used where an official name has not been matched, and the public AmiiboLink BLE protocol documentation.
 - [Super Smash Bros. Ultimate fighter data](https://www.smashbros.com/assets_v2/data/fighter.json) and the Nintendo [Traditional Chinese](https://www.nintendo.com/tw/amiibo/lineup), [Japanese](https://www.nintendo.com/jp/hardware/amiibo/lineup/series.html), and [Korean](https://www.nintendo.com/kr/amiibo/lineup) product listings for localized names.
 - [amiitool](https://github.com/socram8888/amiitool) and [amiitool-rs](https://github.com/TheDrawingCoder-Gamer/amiitool-rs) for the NFC layout, authentication, and blank tag template. See the [MIT notices](./third-party-licenses/amiitool.txt).
 - [Zelda Wiki](https://zeldawiki.wiki/wiki/Amiibo_in_Tears_of_the_Kingdom) and [amiibo life](https://amiibo.life/games) for checking game-specific effects.
