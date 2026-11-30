@@ -1,7 +1,7 @@
 import type { Catalog } from '../src/domain/catalog'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { disambiguateNames, figureName, filterFigures, gameSuggestions } from '../src/domain/catalog'
+import { disambiguateNames, figureName, filterFigures, gameSuggestions, matchFigure } from '../src/domain/catalog'
 import { rewards } from '../src/locales/rewards'
 
 const catalog: Catalog = JSON.parse(readFileSync(new URL('../public/catalogs/catalog.json', import.meta.url), 'utf8'))
@@ -17,10 +17,22 @@ describe('amiibo catalog', () => {
   it('looks up the Chinese game alias and filters by compatibility rather than figure series', () => {
     const [option] = gameSuggestions(catalog, '王国之泪', 'zh-Hans')
     expect(option?.game).toBeDefined()
+    expect(option?.label).toBe('塞尔达传说 王国之泪')
     const results = filterFigures(catalog, '林克', option!.game!)
     const smash = results.find(figure => figure.id === '0100000000040002')
-    expect(smash && figureName(smash, 'zh-Hans')).toBe('林克（大乱斗）')
+    expect(smash && figureName(smash, 'zh-Hans')).toBe('林克')
     expect(results.length).toBeLessThan(catalog.figures.length)
+  })
+
+  it('keeps preferred names in the catalog and uses alternate names for search', () => {
+    const knight = catalog.figures.find(figure => figure.id === '1f01000000270002')!
+    const cloud = catalog.figures.find(figure => figure.id === '3600000002590002')!
+    const link = catalog.figures.find(figure => figure.id === '01000000034d0902')!
+
+    expect(figureName(knight, 'zh-Hans')).toBe('魅塔骑士')
+    expect(matchFigure(knight, '梅塔骑士')).toBe(true)
+    expect(figureName(cloud, 'zh-Hans')).toBe('克劳德')
+    expect(figureName(link, 'ko')).toBe(link.name)
   })
 
   it('only qualifies identical names in a flat catalog', () => {

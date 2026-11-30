@@ -19,7 +19,7 @@ Search by game or figure, check the rewards a figure can unlock, then generate a
 - Import matching 540- or 572-byte NTAG215 files as an alternative, keep them in IndexedDB, and download a local copy.
 - Send files over Web Bluetooth using the AmiiboLink V1 or V2 protocol, with progress based on device replies.
 - English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interface. The app detects the browser’s preferred language and remembers manual selection.
-- Localized catalog names are shown where a match is verified. Other figures, games, and reward descriptions fall back to English.
+- Catalog names are resolved when generating the data. Official translations take priority over community translations, with the original AmiiboAPI name used when a translation is unavailable.
 
 ## Development
 

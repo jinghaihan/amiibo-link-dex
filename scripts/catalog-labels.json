@@ -1,0 +1,261 @@
+{
+  "figures": {
+    "0100000000040002": {
+      "fallback": {
+        "zh-Hans": "林克（大乱斗）"
+      },
+      "aliases": [
+        "Link (Smash Bros.)",
+        "林克（大乱斗）"
+      ]
+    },
+    "01000000034d0902": {
+      "fallback": {
+        "zh-Hans": "林克（黄昏公主）"
+      },
+      "aliases": [
+        "Link (Twilight Princess)",
+        "林克（黄昏公主）"
+      ]
+    },
+    "0100000003530902": {
+      "fallback": {
+        "zh-Hans": "林克（弓箭手）"
+      },
+      "aliases": [
+        "Link (Archer)",
+        "林克（弓箭手）"
+      ]
+    },
+    "0100000003540902": {
+      "fallback": {
+        "zh-Hans": "林克（骑马）"
+      },
+      "aliases": [
+        "Link (Rider)",
+        "林克（骑马）"
+      ]
+    },
+    "0100000004180902": {
+      "fallback": {
+        "zh-Hans": "林克（王国之泪）"
+      },
+      "names": {
+        "zh-Hant": "林克〖王國之淚〗",
+        "ja": "リンク〖ティアーズ オブ ザ キングダム〗",
+        "ko": "링크〖티어스 오브 더 킹덤〗"
+      },
+      "aliases": [
+        "Link (Tears of the Kingdom)",
+        "林克（王国之泪）"
+      ]
+    },
+    "0101000004190902": {
+      "fallback": {
+        "zh-Hans": "塞尔达（王国之泪）"
+      },
+      "names": {
+        "zh-Hant": "薩爾達〖王國之淚〗",
+        "ja": "ゼルダ〖ティアーズ オブ ザ キングダム〗",
+        "ko": "젤다〖티어스 오브 더 킹덤〗"
+      },
+      "aliases": [
+        "Zelda (Tears of the Kingdom)",
+        "塞尔达（王国之泪）"
+      ]
+    },
+    "01020100041a0902": {
+      "fallback": {
+        "zh-Hans": "加侬多夫（王国之泪）"
+      },
+      "names": {
+        "zh-Hant": "加儂多夫〖王國之淚〗",
+        "ja": "ガノンドロフ〖ティアーズ オブ ザ キングダム〗",
+        "ko": "가논돌프〖티어스 오브 더 킹덤〗"
+      },
+      "aliases": [
+        "Ganondorf (Tears of the Kingdom)",
+        "加侬多夫（王国之泪）"
+      ]
+    }
+  },
+  "games": {
+    "The Legend of Zelda: Tears of the Kingdom": {
+      "names": {
+        "zh-Hans": "塞尔达传说 王国之泪",
+        "zh-Hant": "薩爾達傳說 王國之淚",
+        "ja": "ゼルダの伝説 ティアーズ オブ ザ キングダム",
+        "ko": "젤다의 전설 티어스 오브 더 킹덤"
+      },
+      "aliases": [
+        "totk",
+        "王國之淚",
+        "王国之泪"
+      ]
+    },
+    "The Legend of Zelda: Breath of the Wild": {
+      "names": {
+        "zh-Hans": "旷野之息",
+        "zh-Hant": "薩爾達傳說 曠野之息",
+        "ja": "ゼルダの伝説 ブレス オブ ザ ワイルド",
+        "ko": "젤다의 전설 브레스 오브 더 와일드"
+      },
+      "aliases": [
+        "botw",
+        "曠野之息"
+      ]
+    },
+    "The Legend of Zelda: Skyward Sword HD": {
+      "names": {
+        "zh-Hans": "御天之剑 HD",
+        "zh-Hant": "薩爾達傳說 禦天之劍 HD",
+        "ja": "ゼルダの伝説 スカイウォードソード HD",
+        "ko": "젤다의 전설 스카이워드 소드 HD"
+      }
+    },
+    "The Legend of Zelda: Link’s Awakening": {
+      "names": {
+        "zh-Hans": "织梦岛",
+        "zh-Hant": "薩爾達傳說 夢見島",
+        "ja": "ゼルダの伝説 夢をみる島",
+        "ko": "젤다의 전설 꿈꾸는 섬"
+      }
+    },
+    "Super Smash Bros. Ultimate": {
+      "names": {
+        "zh-Hans": "任天堂明星大乱斗 特别版",
+        "zh-Hant": "任天堂明星大亂鬥 特別版",
+        "ja": "大乱闘スマッシュブラザーズ SPECIAL",
+        "ko": "슈퍼 스매시브라더스 얼티밋"
+      },
+      "aliases": [
+        "smash",
+        "大乱斗",
+        "大亂鬥"
+      ]
+    },
+    "Animal Crossing: New Horizons": {
+      "names": {
+        "zh-Hans": "集合啦！动物森友会",
+        "zh-Hant": "集合啦！動物森友會",
+        "ja": "あつまれ どうぶつの森",
+        "ko": "모여봐요 동물의 숲"
+      },
+      "aliases": [
+        "acnh",
+        "动森",
+        "動森"
+      ]
+    },
+    "Mario Kart 8 Deluxe": {
+      "names": {
+        "zh-Hans": "马力欧卡丁车 8 豪华版",
+        "zh-Hant": "瑪利歐賽車8 豪華版",
+        "ja": "マリオカート8 デラックス",
+        "ko": "마리오 카트 8 디럭스"
+      },
+      "aliases": [
+        "mk8",
+        "马车"
+      ]
+    },
+    "Super Mario Odyssey": {
+      "names": {
+        "zh-Hans": "超级马力欧 奥德赛",
+        "zh-Hant": "超級瑪利歐 奧德賽",
+        "ja": "スーパーマリオ オデッセイ",
+        "ko": "슈퍼 마리오 오디세이"
+      }
+    },
+    "Splatoon 3": {
+      "names": {
+        "zh-Hans": "斯普拉遁3",
+        "zh-Hant": "斯普拉遁 3",
+        "ja": "スプラトゥーン3",
+        "ko": "스플래툰 3"
+      },
+      "aliases": [
+        "斯普拉遁 3"
+      ]
+    },
+    "Splatoon 2": {
+      "names": {
+        "zh-Hans": "斯普拉遁 2",
+        "ja": "スプラトゥーン2",
+        "ko": "스플래툰 2"
+      }
+    },
+    "Monster Hunter Rise": {
+      "names": {
+        "zh-Hans": "怪物猎人 崛起"
+      }
+    },
+    "Monster Hunter Rise: Sunbreak": {
+      "names": {
+        "zh-Hans": "怪物猎人 崛起：曙光"
+      }
+    },
+    "The Legend of Zelda: Echoes of Wisdom": {
+      "names": {
+        "zh-Hant": "薩爾達傳說 智慧的再現",
+        "ja": "ゼルダの伝説 知恵のかりもの",
+        "ko": "젤다의 전설 지혜의 투영"
+      }
+    },
+    "Kirby and the Forgotten Land": {
+      "names": {
+        "zh-Hant": "星之卡比 探索發現",
+        "ja": "星のカービィ ディスカバリー",
+        "ko": "별의 커비 디스커버리"
+      }
+    },
+    "Super Mario 3D World + Bowser’s Fury": {
+      "names": {
+        "zh-Hant": "超級瑪利歐 3D世界 ＋ 狂怒世界",
+        "ja": "スーパーマリオ ３Ｄワールド ＋ フューリーワールド",
+        "ko": "슈퍼 마리오 3D 월드 + 퓨리 월드"
+      }
+    },
+    "Xenoblade Chronicles 3": {
+      "names": {
+        "zh-Hant": "異度神劍 3",
+        "ja": "ゼノブレイド3",
+        "ko": "제노블레이드 크로니클스 3"
+      }
+    },
+    "Fire Emblem Engage": {
+      "names": {
+        "zh-Hant": "Fire Emblem Engage",
+        "ja": "ファイアーエムブレム エンゲージ",
+        "ko": "파이어 엠블렘 Engage"
+      }
+    },
+    "Metroid Dread": {
+      "names": {
+        "zh-Hant": "密特羅德 生存恐懼",
+        "ja": "メトロイド ドレッド",
+        "ko": "메트로이드 드레드"
+      }
+    }
+  },
+  "series": {
+    "Super Smash Bros.": {
+      "zh-Hans": "大乱斗",
+      "zh-Hant": "大亂鬥",
+      "ja": "スマブラ",
+      "ko": "슈퍼 스매시브라더스"
+    },
+    "Legend Of Zelda": {
+      "zh-Hans": "塞尔达传说",
+      "zh-Hant": "薩爾達傳說",
+      "ja": "ゼルダの伝説",
+      "ko": "젤다의 전설"
+    },
+    "Super Mario Bros.": {
+      "zh-Hans": "超级马力欧",
+      "zh-Hant": "超級瑪利歐",
+      "ja": "スーパーマリオ",
+      "ko": "슈퍼 마리오"
+    }
+  }
+}

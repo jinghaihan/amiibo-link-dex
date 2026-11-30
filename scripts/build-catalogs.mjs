@@ -25,6 +25,7 @@ async function download(name, url) {
 const inputs = Object.fromEntries(await Promise.all(
   Object.entries(sources).map(async ([name, url]) => [name, await download(name, url)]),
 ))
+const curated = JSON.parse(await readFile(new URL('./catalog-labels.json', import.meta.url), 'utf8'))
 const labels = Object.fromEntries(inputs.labels.split(/\r?\n/).flatMap((line) => {
   const fields = Array.from(line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g), match => (match[1] ?? match[2]).replaceAll('""', '"'))
   const [id, , zh] = fields
@@ -58,14 +59,30 @@ for (const { displayName } of fighters) {
 const figures = amiibo.map((entry) => {
   const id = (entry.head + entry.tail).toLowerCase()
   const variant = entry.variant?.toLowerCase()
+  const key = fighterKey(entry.name)
+  const curatedLabels = curated.figures[id]
+  // Match the full name so themed figures retain their own names.
+  const fighterNames = entry.type === 'Figure' && (entry.amiiboSeries === 'Super Smash Bros.' || fighterKey(entry.character) === key)
+    ? localizedFighters.get(key)
+    : undefined
+  const names = {
+    ...(labels[id] && { 'zh-Hans': labels[id] }),
+    ...curatedLabels?.fallback,
+    ...fighterNames,
+    ...curatedLabels?.names,
+  }
+  const aliases = [...new Set([...(curatedLabels?.aliases ?? []), labels[id]])]
+    .filter(alias => alias && !Object.values(names).includes(alias))
   const relations = []
   for (const [field, platform] of Object.entries(platforms)) {
     for (const game of usages[`0x${id}`]?.[field] ?? []) {
       if (!game.amiiboUsage?.length || !game.gameName)
         continue
       const key = `${platform}:${game.gameName}`
-      if (!games.has(key))
-        games.set(key, { index: games.size, name: game.gameName, platform })
+      if (!games.has(key)) {
+        const base = game.gameName.replace(/\s*[–—-]\s*Nintendo Switch 2 Edition$/i, '').replace(/'/g, '’')
+        games.set(key, { index: games.size, name: game.gameName, platform, ...curated.games[base] })
+      }
       const effects = game.amiiboUsage.flatMap(({ Usage, write }) => {
         const text = Usage?.trim()
         if (!text)
@@ -86,7 +103,8 @@ const figures = amiibo.map((entry) => {
     series: entry.amiiboSeries,
     type: entry.type,
     image: entry.imgwebp || entry.image,
-    ...(labels[id] ? { zh: labels[id] } : {}),
+    ...(Object.keys(names).length ? { names } : {}),
+    ...(aliases.length ? { aliases } : {}),
     ...(relations.length ? { games: relations } : {}),
   }
 })
@@ -97,17 +115,8 @@ await writeFile(new URL('catalog.json', folder), `${JSON.stringify({
   figures,
   games: Array.from(games.values(), ({ index, ...game }) => game),
   descriptions: Array.from(descriptions.keys()),
+  seriesNames: curated.series,
 })}\n`)
-const fighterNames = Object.fromEntries(figures.flatMap((figure) => {
-  const key = fighterKey(figure.name)
-  const names = localizedFighters.get(key)
-  // A fighter name can label a figure of the same character, including outside the Smash series.
-  // Match the full name so themed figures and alternate costumes retain their own names.
-  return figure.type === 'Figure' && names && (figure.series === 'Super Smash Bros.' || fighterKey(figure.character) === key)
-    ? [[figure.id, names]]
-    : []
-}))
-await writeFile(new URL('fighter-names.json', folder), `${JSON.stringify(fighterNames, null, 2)}\n`)
 await writeFile(new URL('sources.json', folder), `${JSON.stringify(Object.fromEntries(
   Object.entries(sources).map(([name, url]) => [name, { url, sha256: createHash('sha256').update(inputs[name]).digest('hex') }]),
 ), null, 2)}\n`)
