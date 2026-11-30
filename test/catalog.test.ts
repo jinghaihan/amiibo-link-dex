@@ -2,7 +2,7 @@ import type { Catalog } from '../src/domain/catalog'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { disambiguateNames, figureName, filterFigures, gameSuggestions, matchFigure } from '../src/domain/catalog'
-import { rewards } from '../src/locales/rewards'
+import { figureRewards, rewardName } from '../src/locales/rewards'
 
 const catalog: Catalog = JSON.parse(readFileSync(new URL('../public/catalogs/catalog.json', import.meta.url), 'utf8'))
 
@@ -47,6 +47,22 @@ describe('amiibo catalog', () => {
   })
 
   it('finds the named reward on the compatible figure', () => {
-    expect(rewards['0100000000040002']?.['The Legend of Zelda: Tears of the Kingdom']?.items.map(item => item.zh)).toContain('阴影之镜的布料')
+    const rewards = figureRewards('0100000000040002', 'The Legend of Zelda: Tears of the Kingdom')
+    expect(rewards?.items.map(item => rewardName(item, 'zh-Hans'))).toContain('阴影之镜的布料')
+  })
+
+  it('keeps Guardian rewards and progression conditions specific to each game', () => {
+    const id = '0140000003550902'
+    const breathOfTheWild = figureRewards(id, 'The Legend of Zelda: Breath of the Wild')
+    const tearsOfTheKingdom = figureRewards(id, 'The Legend of Zelda: Tears of the Kingdom')
+
+    expect(breathOfTheWild?.items).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: 'Ancient Core', note: 'rare' }),
+      expect.objectContaining({ name: 'Ancient Arrow', note: 'rareParaglider' }),
+    ]))
+    expect(tearsOfTheKingdom?.items).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: 'Ancient-Sheikah Fabric', note: 'rare' }),
+      expect.objectContaining({ name: 'Ancient Blade', note: 'commonDepths' }),
+    ]))
   })
 })

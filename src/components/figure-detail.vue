@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
 import { figureName, gameBase, gameName } from '../domain/catalog'
-import { rewardName, rewardNote, rewards } from '../locales/rewards'
+import { figureRewards, rewardName } from '../locales/rewards'
 
 const props = defineProps<{ figure: Figure, catalog: Catalog, gameIndex: number | null }>()
 defineEmits<{ close: [] }>()
@@ -19,7 +19,7 @@ const records = computed(() => {
   const games = (props.figure.games ?? []).map(([index, ids]) => {
     const game = props.catalog.games[index]!
     const base = gameBase(game)
-    const verified = rewards[props.figure.id]?.[base]
+    const verified = figureRewards(props.figure.id, base)
     const effects = ids.flatMap(([description, write]) => {
       const text = props.catalog.descriptions[description]
       return text ? [{ text, write }] : []
@@ -34,7 +34,7 @@ const records = computed(() => {
   return games.filter(({ base, verified, effects }) => {
     if (!verified && !effects.length)
       return false
-    const key = JSON.stringify([base, effects])
+    const key = verified ? base : JSON.stringify([base, effects])
     if (seen.has(key))
       return false
     seen.add(key)
@@ -70,9 +70,9 @@ const records = computed(() => {
           <span class="i-lucide-chevron-down game-chevron" aria-hidden="true" />
         </summary>
         <ul v-if="record.verified" class="reward-list">
-          <li v-for="item in record.verified.items" :key="item.en">
+          <li v-for="item in record.verified.items" :key="item.name">
             <span class="reward-name">{{ rewardName(item, language) }}</span>
-            <span v-if="item.enNote" class="reward-note">{{ rewardNote(item, language) }}</span>
+            <span class="reward-note">{{ t(`rewardNotes.${item.note}`) }}</span>
           </li>
         </ul>
         <ul v-else class="reward-list">
