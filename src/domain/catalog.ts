@@ -1,6 +1,7 @@
 import type { Locale } from '../locales/languages'
-import { newHorizonsFigureNames } from '../locales/acnh-rewards'
+import { newHorizons, newHorizonsFigureNames, newHorizonsRewards } from '../locales/acnh-rewards'
 import { languages } from '../locales/languages'
+import { figureRewards } from '../locales/rewards'
 
 export type { Locale } from '../locales/languages'
 type Platform = 'Switch 2' | 'Switch' | 'Wii U' | '3DS'
@@ -45,53 +46,118 @@ function normalize(value: string) {
   return value.normalize('NFKD').toLowerCase().replace(/\p{Diacritic}/gu, '').trim()
 }
 
-function hasTokens(value: string, query: string) {
-  const text = normalize(value)
-  return normalize(query).split(/\s+/).every(token => text.includes(token))
+function includesWords(text: string, words: string[]) {
+  return words.every(word => text.includes(word))
 }
 
-function matchGame(game: Game, query: string) {
-  return hasTokens([game.name, ...Object.values(game.names ?? {}), ...(game.aliases ?? [])].join(' '), query)
+function matchGame(game: Game, words: string[]) {
+  const text = normalize([game.name, ...Object.values(game.names ?? {}), ...(game.aliases ?? [])].join(' '))
+  return includesWords(text, words)
 }
 
-export function matchFigure(figure: Figure, query: string) {
-  return hasTokens([figure.name, figure.character, figure.series, ...Object.values(figure.names ?? {}), ...Object.values(figure.displayLabels ?? {}), ...(figure.aliases ?? [])].join(' '), query)
+interface SearchEntry {
+  text: string
+  rewards: Map<string, string[]>
 }
 
-export function filterFigures(catalog: Catalog, query: string, gameIndex: number | null) {
-  if (gameIndex === null && !query.trim())
-    return catalog.figures
+const searchIndexes = new WeakMap<Catalog, Map<Figure, SearchEntry>>()
 
+function searchIndex(catalog: Catalog) {
+  const cached = searchIndexes.get(catalog)
+  if (cached)
+    return cached
+
+  const index = new Map<Figure, SearchEntry>()
+  const normalized = new Map<string, string>()
+  const gameTitles = catalog.games.map(gameBase)
+  for (const figure of catalog.figures) {
+    const byGame = new Map<string, string[]>()
+    for (const [gameIndex] of figure.games ?? []) {
+      const game = gameTitles[gameIndex]
+      if (!game || byGame.has(game))
+        continue
+      const rewards = figureRewards(figure.id, game)
+      const horizons = game === newHorizons ? newHorizonsRewards(figure.id) : undefined
+      const names = rewards?.items.flatMap(item => [item.name, ...Object.values(item.names ?? {})])
+        ?? (horizons && [
+          ...horizons.residents,
+          ...horizons.posters.map(item => item.names),
+          ...(horizons.shop?.map(item => item.names) ?? []),
+        ].flatMap(Object.values))
+      if (!names?.length)
+        continue
+      byGame.set(game, [...new Set(names.map((name) => {
+        const cachedName = normalized.get(name)
+        if (cachedName !== undefined)
+          return cachedName
+        const text = normalize(name)
+        normalized.set(name, text)
+        return text
+      }))])
+    }
+    const text = normalize([
+      figure.name,
+      figure.character,
+      figure.series,
+      ...Object.values(figure.names ?? {}),
+      ...Object.values(figure.displayLabels ?? {}),
+      ...(figure.aliases ?? []),
+    ].join(' '))
+    index.set(figure, { text, rewards: byGame })
+  }
+  searchIndexes.set(catalog, index)
+  return index
+}
+
+export function searchFigures(catalog: Catalog, query: string, gameIndex: number | null) {
+  const text = normalize(query)
+  if (gameIndex === null && !text)
+    return { figures: catalog.figures, suggestions: [] }
+
+  const selected = gameIndex === null ? undefined : catalog.games[gameIndex]
+  const title = selected && gameBase(selected)
+  const words = text.split(/\s+/)
   const games = new Set<number>()
-  if (gameIndex !== null) {
-    const game = catalog.games[gameIndex]
-    const title = game && gameBase(game)
-    for (const [index, entry] of catalog.games.entries()) {
-      if (gameBase(entry) === title)
-        games.add(index)
-    }
-  }
-  else {
-    for (const [index, game] of catalog.games.entries()) {
-      if (matchGame(game, query))
-        games.add(index)
-    }
+  for (const [index, game] of catalog.games.entries()) {
+    if (gameIndex === null ? matchGame(game, words) : gameBase(game) === title)
+      games.add(index)
   }
 
-  return catalog.figures.filter((figure) => {
+  const index = text ? searchIndex(catalog) : undefined
+  const figures: Figure[] = []
+  const nameMatches: Figure[] = []
+  const rewardMatches: Figure[] = []
+  for (const figure of catalog.figures) {
     const related = figure.games?.some(([index]) => games.has(index)) ?? false
-    return gameIndex === null ? related || matchFigure(figure, query) : related && matchFigure(figure, query)
-  })
+    if (gameIndex !== null && !related)
+      continue
+
+    const entry = index?.get(figure)
+    const nameMatch = entry && includesWords(entry.text, words)
+    const rewardNames = title ? [entry?.rewards.get(title) ?? []] : entry?.rewards.values()
+    const rewardMatch = !nameMatch && rewardNames && Array.from(rewardNames).some(names =>
+      names.some(name => includesWords(name, words)),
+    )
+
+    if (nameMatch)
+      nameMatches.push(figure)
+    if (rewardMatch)
+      rewardMatches.push(figure)
+    if (nameMatch || rewardMatch || (related && (gameIndex === null || !text)))
+      figures.push(figure)
+  }
+  return { figures, suggestions: [...nameMatches, ...rewardMatches].slice(0, 5) }
 }
 
 export function gameSuggestions(catalog: Catalog, query: string, locale: Locale): Suggestion[] {
   const names = new Set<string>()
+  const words = normalize(query).split(/\s+/)
   return catalog.games
     .map((game, index) => ({ game, index }))
     .sort((left, right) => Number(right.game.platform === 'Switch') - Number(left.game.platform === 'Switch'))
     .filter(({ game }) => {
       const title = gameBase(game)
-      if (names.has(title) || !matchGame(game, query))
+      if (names.has(title) || !matchGame(game, words))
         return false
       names.add(title)
       return true

@@ -1,7 +1,7 @@
 import type { Catalog } from '../src/domain/catalog'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { disambiguateNames, figureName, filterFigures, gameSuggestions, matchFigure } from '../src/domain/catalog'
+import { disambiguateNames, figureName, gameSuggestions, searchFigures } from '../src/domain/catalog'
 import { newHorizons, newHorizonsRewards } from '../src/locales/acnh-rewards'
 import { figureRewards, rewardName } from '../src/locales/rewards'
 
@@ -19,7 +19,7 @@ describe('amiibo catalog', () => {
     const [option] = gameSuggestions(catalog, '王国之泪', 'zh-Hans')
     expect(option?.game).toBeDefined()
     expect(option?.label).toBe('塞尔达传说 王国之泪')
-    const results = filterFigures(catalog, '林克', option!.game!)
+    const { figures: results } = searchFigures(catalog, '林克', option!.game!)
     const smash = results.find(figure => figure.id === '0100000000040002')
     expect(smash && figureName(smash, 'zh-Hans')).toBe('林克')
     expect(results.length).toBeLessThan(catalog.figures.length)
@@ -31,7 +31,7 @@ describe('amiibo catalog', () => {
     const link = catalog.figures.find(figure => figure.id === '01000000034d0902')!
 
     expect(figureName(knight, 'zh-Hans')).toBe('魅塔骑士')
-    expect(matchFigure(knight, '梅塔骑士')).toBe(true)
+    expect(searchFigures(catalog, '梅塔骑士', null).figures).toContain(knight)
     expect(figureName(cloud, 'zh-Hans')).toBe('克劳德')
     expect(figureName(link, 'ko')).toBe(link.name)
   })
@@ -52,6 +52,25 @@ describe('amiibo catalog', () => {
     expect(rewards?.items.map(item => rewardName(item, 'zh-Hans'))).toContain('阴影之镜的布料')
   })
 
+  it('finds Epona by either language in the grid and suggestions', () => {
+    const links = ['0100000000040002', '01000000034d0902']
+    for (const query of ['Epona', '伊波娜']) {
+      const { figures, suggestions } = searchFigures(catalog, query, null)
+      expect(figures.map(figure => figure.id).sort()).toEqual(links)
+      expect(suggestions.map(figure => figure.id).sort()).toEqual(links)
+    }
+  })
+
+  it('matches named rewards only within the selected game', () => {
+    const [botw] = gameSuggestions(catalog, '旷野之息', 'zh-Hans')
+    const [totk] = gameSuggestions(catalog, '王国之泪', 'zh-Hans')
+    const [acnh] = gameSuggestions(catalog, newHorizons, 'en')
+    expect(searchFigures(catalog, '伊波娜', botw!.game!).figures).toHaveLength(2)
+    expect(searchFigures(catalog, 'Ancient Core', totk!.game!).figures).toEqual([])
+    expect(searchFigures(catalog, '伊波娜', acnh!.game!).figures).toEqual([])
+    expect(searchFigures(catalog, '左纳乌认证纹', acnh!.game!).figures.map(figure => figure.id)).toContain('0100000003540902')
+  })
+
   it('keeps Guardian rewards and progression conditions specific to each game', () => {
     const id = '0140000003550902'
     const breathOfTheWild = figureRewards(id, 'The Legend of Zelda: Breath of the Wild')
@@ -69,7 +88,7 @@ describe('amiibo catalog', () => {
 
   it('provides New Horizons effects for both catalog editions', () => {
     const [game] = gameSuggestions(catalog, newHorizons, 'en')
-    const figures = filterFigures(catalog, '', game!.game!)
+    const { figures } = searchFigures(catalog, '', game!.game!)
     expect(figures.length).toBeGreaterThan(500)
     expect(figures.filter(figure => !newHorizonsRewards(figure.id))).toEqual([])
   })

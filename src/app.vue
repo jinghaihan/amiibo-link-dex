@@ -6,7 +6,7 @@ import CatalogSearch from './components/catalog-search.vue'
 import DeviceManager from './components/device-manager.vue'
 import FigureActions from './components/figure-actions.vue'
 import FigureDetail from './components/figure-detail.vue'
-import { figureKey, figureName, filterFigures, gameName, gameSuggestions, loadCatalog, matchFigure } from './domain/catalog'
+import { figureKey, figureName, gameName, gameSuggestions, loadCatalog, searchFigures } from './domain/catalog'
 import { languages } from './locales/languages'
 
 const { locale, t } = useI18n()
@@ -20,13 +20,14 @@ const shown = ref(72)
 const trigger = ref<HTMLElement>()
 const more = ref<HTMLElement>()
 const currentGame = computed(() => game.value === null ? undefined : catalog.value?.games[game.value])
-const results = computed(() => catalog.value ? filterFigures(catalog.value, query.value, game.value) : [])
+const search = computed(() => catalog.value ? searchFigures(catalog.value, query.value, game.value) : undefined)
+const results = computed(() => search.value?.figures ?? [])
 const suggestions = computed<Suggestion[]>(() => {
   if (!catalog.value || !query.value.trim())
     return []
   return [
     ...(game.value === null ? gameSuggestions(catalog.value, query.value, language.value) : []),
-    ...results.value.filter(figure => matchFigure(figure, query.value)).slice(0, 5).map(figure => ({
+    ...(search.value?.suggestions ?? []).map(figure => ({
       key: `figure:${figureKey(figure)}`,
       kind: 'figure' as const,
       label: figureName(figure, language.value),

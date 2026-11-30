@@ -1,6 +1,6 @@
 export const messages = {
   'en': {
-    search: 'Search games or amiibo…',
+    search: 'Search games, amiibo, or rewards…',
     games: 'Games',
     figures: 'amiibo',
     clearGame: 'Clear game filter',
@@ -84,7 +84,7 @@ export const messages = {
     deviceFailed: 'Could not complete the transfer. Reconnect the keychain and try again.',
   },
   'zh-Hans': {
-    search: '搜索游戏或 amiibo…',
+    search: '搜索游戏、amiibo 或奖励…',
     games: '游戏',
     figures: 'amiibo',
     clearGame: '清除游戏筛选',
@@ -168,7 +168,7 @@ export const messages = {
     deviceFailed: '写入未完成。请重新连接钥匙扣后再试。',
   },
   'zh-Hant': {
-    search: '搜尋遊戲或 amiibo…',
+    search: '搜尋遊戲、amiibo 或獎勵…',
     games: '遊戲',
     figures: 'amiibo',
     clearGame: '清除遊戲篩選',
@@ -252,7 +252,7 @@ export const messages = {
     deviceFailed: '寫入未完成。請重新連線鑰匙圈後再試。',
   },
   'ja': {
-    search: 'ゲームやamiiboを検索…',
+    search: 'ゲーム・amiibo・特典を検索…',
     games: 'ゲーム',
     figures: 'amiibo',
     clearGame: 'ゲームの絞り込みを解除',
@@ -336,7 +336,7 @@ export const messages = {
     deviceFailed: '書き込めませんでした。キーホルダーを再接続して再試行してください。',
   },
   'ko': {
-    search: '게임 또는 amiibo 검색…',
+    search: '게임, amiibo 또는 보상 검색…',
     games: '게임',
     figures: 'amiibo',
     clearGame: '게임 필터 해제',
