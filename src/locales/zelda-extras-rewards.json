@@ -1,4 +1,241 @@
 {
+  "The Legend of Zelda: Skyward Sword HD": {
+    "url": "https://www.nintendo.com/us/store/products/zelda-loftwing-the-legend-of-zelda-skyward-sword-hd-amiibo/",
+    "entries": {
+      "0101030004140902": ["Travel between the sky and surface"]
+    },
+    "rewards": {
+      "Travel between the sky and surface": {
+        "name": "Travel between the sky and surface",
+        "note": "skywardCheckpoint",
+        "names": {
+          "zh-Hans": "往返天空与地面",
+          "zh-Hant": "往返天空與地面",
+          "ja": "空と大地の行き来",
+          "ko": "하늘과 대지 오가기"
+        }
+      }
+    }
+  },
+  "The Legend of Zelda: Twilight Princess HD": {
+    "url": "https://zeldawiki.wiki/wiki/Twilight_Princess_HD#amiibo_Support",
+    "entries": {
+      "0101030004140902": ["Heart refill"],
+      "0100000000040002": ["Arrow refill"],
+      "0100000003530902": ["Arrow refill"],
+      "01000000034f0902": ["Arrow refill"],
+      "0100000003540902": ["Arrow refill"],
+      "0100010003500902": ["Arrow refill"],
+      "0101000003560902": ["Heart refill"],
+      "01000000037c0002": ["Arrow refill"],
+      "01030000024f0902": ["Cave of Shadows", "Saved hearts", "Colossal Wallet"],
+      "0101000003520902": ["Heart refill"],
+      "01000000034d0902": ["Arrow refill"],
+      "01020100041a0902": ["Double damage taken"],
+      "01000000034b0902": ["Arrow refill"],
+      "01000000034c0902": ["Arrow refill"],
+      "0100000003990902": ["Arrow refill"],
+      "0101000004190902": ["Heart refill"],
+      "0100000004180902": ["Arrow refill"],
+      "0100010000160002": ["Arrow refill"],
+      "01000000034e0902": ["Arrow refill"],
+      "0101010000170002": ["Heart refill"],
+      "01020100001b0002": ["Double damage taken"],
+      "01010000000e0002": ["Heart refill"]
+    },
+    "rewards": {
+      "Heart refill": {
+        "name": "Heart refill",
+        "note": "twilightRefill",
+        "names": {
+          "zh-Hans": "回复全部生命",
+          "zh-Hant": "回復全部生命",
+          "ja": "ハート全回復",
+          "ko": "하트 전부 회복"
+        }
+      },
+      "Arrow refill": {
+        "name": "Arrow refill",
+        "note": "twilightRefill",
+        "names": {
+          "zh-Hans": "补满弓箭",
+          "zh-Hant": "補滿弓箭",
+          "ja": "弓矢の補充",
+          "ko": "화살 보충"
+        }
+      },
+      "Cave of Shadows": {
+        "name": "Cave of Shadows",
+        "note": "twilightCave",
+        "names": {
+          "zh-Hans": "影之洞窟",
+          "zh-Hant": "影之洞窟",
+          "ja": "試練の洞窟",
+          "ko": "그림자의 동굴"
+        }
+      },
+      "Saved hearts": {
+        "name": "Saved hearts",
+        "note": "twilightSave",
+        "names": {
+          "zh-Hans": "保存生命",
+          "zh-Hant": "儲存生命",
+          "ja": "ハートを書き込む",
+          "ko": "하트 저장"
+        }
+      },
+      "Colossal Wallet": {
+        "name": "Colossal Wallet",
+        "note": "twilightWallet",
+        "names": {
+          "zh-Hans": "巨型钱包",
+          "zh-Hant": "巨型錢包",
+          "ja": "最大のサイフ",
+          "ko": "초대형 지갑"
+        }
+      },
+      "Double damage taken": {
+        "name": "Double damage taken",
+        "note": "twilightDamage",
+        "names": {
+          "zh-Hans": "受到双倍伤害",
+          "zh-Hant": "受到雙倍傷害",
+          "ja": "受けるダメージが2倍",
+          "ko": "받는 피해 2배"
+        }
+      }
+    }
+  },
+  "The Elder Scrolls V: Skyrim": {
+    "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Elder-Scrolls-V-Skyrim--1177455.html",
+    "entries": {
+      "0101030004140902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0140000003550902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100000000040002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100000003530902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000034f0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100000003540902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100010003500902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0101000003560902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000037c0002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01030000024f0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0105000003580902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01070000035a0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01080000035b0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0101000003520902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000034d0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01020100041a0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000034b0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000034c0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01410000035c0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0106000003590902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100000003990902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0101000004190902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100000004180902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100010000160002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000034e0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0101010000170002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01020100001b0002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01010000000e0002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"]
+    },
+    "rewards": {
+      "Master Sword": {
+        "name": "Master Sword",
+        "note": "skyrimRare",
+        "names": {
+          "zh-Hans": "大师之剑",
+          "zh-Hant": "大師之劍",
+          "ja": "マスターソード",
+          "ko": "마스터 소드"
+        }
+      },
+      "Hylian Shield": {
+        "name": "Hylian Shield",
+        "note": "skyrimRare",
+        "names": {
+          "zh-Hans": "海利亚盾",
+          "zh-Hant": "海利亞盾",
+          "ja": "ハイリアの盾",
+          "ko": "하일리아의 방패"
+        }
+      },
+      "Champion’s Tunic": {
+        "name": "Champion’s Tunic",
+        "note": "skyrimRare",
+        "names": {
+          "zh-Hans": "英杰服",
+          "zh-Hant": "英傑服",
+          "ja": "英傑の服",
+          "ko": "영걸의 옷"
+        }
+      }
+    }
+  },
+  "The Elder Scrolls V: Skyrim Anniversary Edition": {
+    "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Elder-Scrolls-V-Skyrim--1177455.html",
+    "entries": {
+      "0101030004140902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0140000003550902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100000000040002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100000003530902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000034f0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100000003540902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100010003500902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0101000003560902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000037c0002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01030000024f0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0105000003580902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01070000035a0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01080000035b0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0101000003520902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000034d0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01020100041a0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000034b0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000034c0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01410000035c0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0106000003590902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100000003990902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0101000004190902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100000004180902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0100010000160002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01000000034e0902": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "0101010000170002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01020100001b0002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"],
+      "01010000000e0002": ["Master Sword", "Hylian Shield", "Champion’s Tunic"]
+    },
+    "rewards": {
+      "Master Sword": {
+        "name": "Master Sword",
+        "note": "skyrimRare",
+        "names": {
+          "zh-Hans": "大师之剑",
+          "zh-Hant": "大師之劍",
+          "ja": "マスターソード",
+          "ko": "마스터 소드"
+        }
+      },
+      "Hylian Shield": {
+        "name": "Hylian Shield",
+        "note": "skyrimRare",
+        "names": {
+          "zh-Hans": "海利亚盾",
+          "zh-Hant": "海利亞盾",
+          "ja": "ハイリアの盾",
+          "ko": "하일리아의 방패"
+        }
+      },
+      "Champion’s Tunic": {
+        "name": "Champion’s Tunic",
+        "note": "skyrimRare",
+        "names": {
+          "zh-Hans": "英杰服",
+          "zh-Hant": "英傑服",
+          "ja": "英傑の服",
+          "ko": "영걸의 옷"
+        }
+      }
+    }
+  },
   "The Legend of Zelda: Echoes of Wisdom": {
     "url": "https://zeldawiki.wiki/wiki/Amiibo_in_Echoes_of_Wisdom",
     "entries": {
