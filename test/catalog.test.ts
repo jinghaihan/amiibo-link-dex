@@ -64,6 +64,7 @@ describe('amiibo catalog', () => {
 
   it('finds Echoes of Wisdom outfits and keeps Dreaming Island Link’s bonus separate', () => {
     const echoes = catalog.games.findIndex(game => game.name === 'The Legend of Zelda: Echoes of Wisdom')
+    expect(gameSuggestions(catalog, '智慧的再现', 'zh-Hans')[0]?.game).toBe(echoes)
     const awakening = 'The Legend of Zelda: Link\'s Awakening'
     const link = '0100000003990902'
     const guardian = '0140000003550902'

@@ -200,13 +200,24 @@
     },
     "The Legend of Zelda: Echoes of Wisdom": {
       "names": {
+        "zh-Hans": "塞尔达传说 智慧的再现",
         "zh-Hant": "薩爾達傳說 智慧的再現",
         "ja": "ゼルダの伝説 知恵のかりもの",
         "ko": "젤다의 전설 지혜의 투영"
-      }
+      },
+      "aliases": ["智慧再现", "智慧再現", "EoW"]
+    },
+    "Kirby Air Riders": {
+      "names": {
+        "zh-Hans": "卡比的驭天飞行者",
+        "zh-Hant": "卡比的馭天飛行者",
+        "ja": "カービィのエアライダー"
+      },
+      "aliases": ["卡比驭天飞行者", "卡比馭天飛行者", "卡比赛车", "卡比賽車"]
     },
     "Kirby and the Forgotten Land": {
       "names": {
+        "zh-Hans": "星之卡比 探索发现",
         "zh-Hant": "星之卡比 探索發現",
         "ja": "星のカービィ ディスカバリー",
         "ko": "별의 커비 디스커버리"
