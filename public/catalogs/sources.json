@@ -10,5 +10,9 @@
   "labels": {
     "url": "https://raw.githubusercontent.com/solosky/pixl.js/main/fw/data/amiidb_amiibo.csv",
     "sha256": "812e714420c5e4a08419490d176bb6892d0262dd5246a473a42fd8c78ed3e407"
+  },
+  "fighters": {
+    "url": "https://www.smashbros.com/assets_v2/data/fighter.json",
+    "sha256": "ea1d86dcbd304f3f6fd41746ad9516518bb9a97779dcbb04d3ceabe9f2972868"
   }
 }

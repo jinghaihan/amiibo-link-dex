@@ -1,12 +1,12 @@
 import { createI18n } from 'vue-i18n'
+import { preferredLocale } from '../locales/languages'
 import { messages } from '../locales/messages'
 
 const stored = localStorage.getItem('dex.locale')
-const preferred = navigator.language.toLowerCase().startsWith('zh') ? 'zh-Hans' : 'en'
 
 export const i18n = createI18n({
   legacy: false,
-  locale: stored === 'en' || stored === 'zh-Hans' ? stored : preferred,
+  locale: preferredLocale(stored, navigator.languages.length ? navigator.languages : [navigator.language]),
   fallbackLocale: 'en',
   messages,
 })

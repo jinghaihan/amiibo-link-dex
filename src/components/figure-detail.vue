@@ -3,7 +3,7 @@ import type { Catalog, Figure, Locale } from '../domain/catalog'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { figureName, gameBase, gameName } from '../domain/catalog'
-import { rewards } from '../locales/rewards'
+import { rewardName, rewardNote, rewards } from '../locales/rewards'
 
 const props = defineProps<{ figure: Figure, catalog: Catalog, gameIndex: number | null }>()
 defineEmits<{ close: [] }>()
@@ -61,8 +61,8 @@ const records = computed(() => {
         </summary>
         <ul v-if="record.verified" class="reward-list">
           <li v-for="item in record.verified.items" :key="item.en">
-            <span class="reward-name">{{ language === 'zh-Hans' ? item.zh : item.en }}</span>
-            <span v-if="item.enNote" class="reward-note">{{ language === 'zh-Hans' ? item.zhNote : item.enNote }}</span>
+            <span class="reward-name">{{ rewardName(item, language) }}</span>
+            <span v-if="item.enNote" class="reward-note">{{ rewardNote(item, language) }}</span>
           </li>
         </ul>
         <ul v-else-if="record.informative.length" class="reward-list">

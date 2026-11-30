@@ -6,6 +6,7 @@ import CatalogSearch from './components/catalog-search.vue'
 import FigureActions from './components/figure-actions.vue'
 import FigureDetail from './components/figure-detail.vue'
 import { figureKey, figureName, filterFigures, gameName, gameSuggestions, loadCatalog, matchFigure } from './domain/catalog'
+import { languages } from './locales/languages'
 
 const { locale, t } = useI18n()
 const language = computed(() => locale.value as Locale)
@@ -122,8 +123,11 @@ async function closeDetail() {
         <FigureActions :key="figureKey(selected)" :figure="selected" />
       </FigureDetail>
     </div>
-    <button class="locale-button" type="button" :aria-label="t('language')" @click="locale = language === 'en' ? 'zh-Hans' : 'en'">
-      <span class="i-lucide-languages" aria-hidden="true" /> {{ language === 'en' ? '简体中文' : 'English' }}
-    </button>
+    <label class="locale-button">
+      <span class="i-lucide-languages" aria-hidden="true" />
+      <select v-model="locale" :aria-label="t('language')">
+        <option v-for="(name, code) in languages" :key="code" :value="code" :lang="code">{{ name }}</option>
+      </select>
+    </label>
   </main>
 </template>

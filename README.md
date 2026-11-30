@@ -18,7 +18,8 @@ Search by game or figure, check the rewards a figure can unlock, then generate a
 - Generate standard NTAG215 amiibo data on demand using Web Crypto.
 - Import matching 540- or 572-byte NTAG215 files as an alternative, keep them in IndexedDB, and download a local copy.
 - Send files over Web Bluetooth using the AmiiboLink V1 or V2 protocol, with progress based on device replies.
-- English and Simplified Chinese interface, with localized figure and game names where available.
+- English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interface. The app detects the browser’s preferred language and remembers manual selection.
+- Localized catalog names are shown where a match is verified. Other figures, games, and reward descriptions fall back to English.
 
 ## Development
 
@@ -43,6 +44,7 @@ Write framing, failure handling, and V2 packet encoding are tested with syntheti
 
 - [AmiiboAPI](https://github.com/8bitDream/AmiiboAPI) and [N3evin](https://github.com/N3evin/AmiiboAPI) for catalog metadata, game-effect records, and product image links.
 - [Pixl.js](https://github.com/solosky/pixl.js) for Simplified Chinese figure labels and the public AmiiboLink BLE protocol documentation.
+- [Super Smash Bros. Ultimate fighter data](https://www.smashbros.com/assets_v2/data/fighter.json) and the Nintendo [Traditional Chinese](https://www.nintendo.com/tw/amiibo/lineup), [Japanese](https://www.nintendo.com/jp/hardware/amiibo/lineup/series.html), and [Korean](https://www.nintendo.com/kr/amiibo/lineup) product listings for localized names.
 - [amiitool](https://github.com/socram8888/amiitool) and [amiitool-rs](https://github.com/TheDrawingCoder-Gamer/amiitool-rs) for the NFC layout, authentication, and blank tag template. See the [MIT notices](./third-party-licenses/amiitool.txt).
 - [Zelda Wiki](https://zeldawiki.wiki/wiki/Amiibo_in_Tears_of_the_Kingdom) and [amiibo life](https://amiibo.life/games) for checking game-specific effects.
 - [Icônes](https://icones.js.org/) and [Geist](https://vercel.com/geist) for interaction and design references.

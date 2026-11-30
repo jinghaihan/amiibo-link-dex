@@ -7,6 +7,7 @@ const sources = {
   catalog: 'https://www.amiiboapi.org/api/amiibo/',
   games: 'https://raw.githubusercontent.com/8bitDream/AmiiboAPI/master/database/games_info.json',
   labels: 'https://raw.githubusercontent.com/solosky/pixl.js/main/fw/data/amiidb_amiibo.csv',
+  fighters: 'https://www.smashbros.com/assets_v2/data/fighter.json',
 }
 const folder = new URL('../public/catalogs/', import.meta.url)
 const platforms = { gamesSwitch2: 'Switch 2', gamesSwitch: 'Switch', gamesWiiU: 'Wii U', games3DS: '3DS' }
@@ -31,8 +32,25 @@ const labels = Object.fromEntries(inputs.labels.split(/\r?\n/).flatMap((line) =>
 }))
 const { amiibo } = JSON.parse(inputs.catalog)
 const { amiibos: usages } = JSON.parse(inputs.games)
+const { fighters } = JSON.parse(inputs.fighters)
 const games = new Map()
 const descriptions = new Map()
+
+const fighterKey = name => name.replace(/<br\s*\/?>/gi, ' ').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '')
+const localizedFighters = new Map()
+for (const { displayName } of fighters) {
+  const names = [displayName.en_US, displayName.TC, displayName.ja_JP, displayName.ko_KR]
+    .map(name => name?.replace(/<br\s*\/?>/gi, ' ').trim().split(/\s*\/\s*/) ?? [])
+  if (names.some(column => column.length !== names[0].length))
+    continue
+  for (const [index, english] of names[0].entries()) {
+    localizedFighters.set(fighterKey(english), {
+      'zh-Hant': names[1][index],
+      'ja': names[2][index],
+      'ko': names[3][index],
+    })
+  }
+}
 
 const figures = amiibo.map((entry) => {
   const id = (entry.head + entry.tail).toLowerCase()
@@ -77,6 +95,16 @@ await writeFile(new URL('catalog.json', folder), `${JSON.stringify({
   games: Array.from(games.values(), ({ index, ...game }) => game),
   descriptions: Array.from(descriptions.keys()),
 })}\n`)
+const fighterNames = Object.fromEntries(figures.flatMap((figure) => {
+  const key = fighterKey(figure.name)
+  const names = localizedFighters.get(key)
+  // A fighter name can label a figure of the same character, including outside the Smash series.
+  // Match the full name so themed figures and alternate costumes retain their own names.
+  return figure.type === 'Figure' && names && (figure.series === 'Super Smash Bros.' || fighterKey(figure.character) === key)
+    ? [[figure.id, names]]
+    : []
+}))
+await writeFile(new URL('fighter-names.json', folder), `${JSON.stringify(fighterNames, null, 2)}\n`)
 await writeFile(new URL('sources.json', folder), `${JSON.stringify(Object.fromEntries(
   Object.entries(sources).map(([name, url]) => [name, { url, sha256: createHash('sha256').update(inputs[name]).digest('hex') }]),
 ), null, 2)}\n`)
