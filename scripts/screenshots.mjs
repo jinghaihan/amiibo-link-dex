@@ -30,9 +30,9 @@ try {
   const featured = page.locator('[data-figure="0100000000040002"]')
   await featured.waitFor()
 
-  async function verifySearchLayout(target) {
+  async function verifySearchLayout(target, showBrand = true) {
     await target.locator('.search-field').waitFor()
-    await target.evaluate(async () => {
+    await target.evaluate(async (showBrand) => {
       await document.fonts.ready
       if (document.documentElement.scrollWidth > window.innerWidth)
         throw new Error('Horizontal overflow')
@@ -41,11 +41,17 @@ try {
       if (bounds.left > 28 || window.innerWidth - bounds.right > 28)
         throw new Error('The search field does not span the viewport')
       const logo = field.querySelector('img')
-      await logo.decode()
       const input = field.querySelector('input').getBoundingClientRect()
-      if (logo.getBoundingClientRect().right >= input.left || input.width < 64)
-        throw new Error('The amiibo logo must leave the search input usable')
-    })
+      if (input.width < 64)
+        throw new Error('The search input must be usable')
+      if (Boolean(logo.getClientRects().length) !== showBrand)
+        throw new Error('The amiibo logo should be visible on desktop only')
+      if (showBrand) {
+        await logo.decode()
+        if (logo.getBoundingClientRect().right >= input.left)
+          throw new Error('The amiibo logo must leave room for the search input')
+      }
+    }, showBrand)
   }
 
   async function captureDetails() {
@@ -137,7 +143,7 @@ try {
   const mobile = await browser.newPage({ locale: 'en-US', viewport: { width: 390, height: 844 } })
   mobile.on('pageerror', error => errors.push(error.message))
   await mobile.goto(base, { timeout: 20_000, waitUntil: 'domcontentloaded' })
-  await verifySearchLayout(mobile)
+  await verifySearchLayout(mobile, false)
   await mobile.locator('[data-figure="0100000000040002"]').click({ timeout: 12_000 })
   const mobileDetail = mobile.locator('[data-detail]')
   await mobileDetail.getByText('Mirror of Twilight Fabric', { exact: true }).waitFor({ timeout: 12_000 })
