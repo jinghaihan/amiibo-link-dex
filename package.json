@@ -1,7 +1,7 @@
 {
   "name": "amiibo-link-dex",
   "type": "module",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "description": "Browse amiibo rewards by game and write files to Bluetooth keychains.",
