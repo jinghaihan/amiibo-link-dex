@@ -23,7 +23,7 @@ try {
   page.setDefaultTimeout(12_000)
   await page.goto(base, { timeout: 20_000, waitUntil: 'domcontentloaded' })
   const cards = page.getByRole('button').filter({ has: page.locator('img') })
-  const search = page.getByRole('combobox')
+  const search = page.locator('.search-field input')
   const featured = page.locator('[data-figure="0100000000040002"]')
   await featured.waitFor()
 
@@ -51,6 +51,12 @@ try {
         .filter(image => image.getBoundingClientRect().top < innerHeight)
       return images.length >= 5 && images.every(image => image.complete && image.naturalWidth > 0)
     }, null, { timeout: 25_000 })
+    await page.evaluate(async () => {
+      const images = [...document.querySelectorAll('[data-catalog] img, [data-detail] img')]
+        .filter(image => image.getBoundingClientRect().top < innerHeight)
+      await Promise.all(images.map(image => image.decode()))
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    })
     await page.screenshot({ path: new URL(name, destination).pathname, timeout: 12_000, animations: 'disabled' })
     console.log(name)
   }
