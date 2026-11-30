@@ -22,6 +22,10 @@ export interface Keychain extends SavedKeychain {
   identify: (preferred?: Protocol) => Promise<{ protocol: Protocol, mode?: DeviceMode }>
 }
 
+export function supportsWebBluetooth() {
+  return globalThis.isSecureContext && typeof navigator.bluetooth?.requestDevice === 'function'
+}
+
 export async function connectKeychain(onDisconnect: () => void, saved?: SavedKeychain): Promise<Keychain> {
   const remembered = saved && authorizedDevices.get(saved.id)
   const device = remembered ?? await navigator.bluetooth.requestDevice({

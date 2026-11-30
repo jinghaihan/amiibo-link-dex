@@ -1,7 +1,7 @@
 import type { Keychain, SavedKeychain } from '../bluetooth/keychain'
 import type { DeviceMode, Protocol } from '../bluetooth/protocol'
 import { computed, reactive, shallowRef } from 'vue'
-import { connectKeychain } from '../bluetooth/keychain'
+import { connectKeychain, supportsWebBluetooth } from '../bluetooth/keychain'
 import { writePixlDump } from '../bluetooth/pixl-transfer'
 import { resetKeychain, setDeviceMode, writeTag } from '../bluetooth/protocol'
 import { TAG_2K_BYTES } from '../domain/dump'
@@ -109,7 +109,7 @@ async function selectDevice(saved?: SavedKeychain) {
   if (state.busy)
     return
   managerError.value = ''
-  if (!navigator.bluetooth) {
+  if (!supportsWebBluetooth()) {
     managerError.value = 'unsupportedBluetooth'
     return
   }
@@ -188,7 +188,7 @@ async function write(key: string, prepare: Uint8Array | (() => Promise<Uint8Arra
   if (state.busy)
     return
   Object.assign(state, { figureKey: key, deviceFile: '', progress: 0, total: 0, status: '' })
-  if (!navigator.bluetooth) {
+  if (!supportsWebBluetooth()) {
     state.status = 'unsupported'
     return
   }

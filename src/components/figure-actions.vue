@@ -2,6 +2,7 @@
 import type { Figure } from '../domain/catalog'
 import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { supportsWebBluetooth } from '../bluetooth/keychain'
 import { useKeychain } from '../composables/keychain-connection'
 import { figureKey } from '../domain/catalog'
 import { dumpIdentity, matchesFigure } from '../domain/dump'
@@ -32,8 +33,12 @@ const label = computed(() => {
 function transmit() {
   if (reading.value || state.busy)
     return
-  const figure = props.figure
   error.value = ''
+  if (!supportsWebBluetooth()) {
+    error.value = 'unsupportedBluetooth'
+    return
+  }
+  const figure = props.figure
   if (generates.value && figure)
     void write(key.value, () => generateDump(figure))
   else if (continuing.value && file.value)
