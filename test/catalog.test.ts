@@ -104,6 +104,16 @@ describe('amiibo catalog', () => {
     expect(figureRewards(raidersBigMan, 'Splatoon Raiders')?.items[0]?.name).toBe('Manta Fighting Gear')
   })
 
+  it('finds localized Mario Kart suits across the amiibo franchises', () => {
+    const game = 'Mario Kart 8 Deluxe'
+    const kart = catalog.games.findIndex(entry => entry.name === game)
+    const link = '0100000000040002'
+    const shiver = '0807000004330402'
+    expect(searchFigures(catalog, '海拉鲁赛手服', kart).figures.map(figure => figure.id)).toContain(link)
+    expect(figureRewards(shiver, game)?.items[0]?.name).toBe('Inkling Suit')
+    expect(figureRewards('0013000002660102', game)?.items[0]?.note).toBe('kartDaisySuit')
+  })
+
   it('finds Fire Emblem characters by Chinese series aliases across amiibo lines', () => {
     for (const query of ['火焰纹章', '火焰之纹章', '火纹', '火紋']) {
       const { figures } = searchFigures(catalog, query, null)
