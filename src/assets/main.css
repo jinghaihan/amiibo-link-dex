@@ -90,6 +90,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .reward-sources { display: flex; flex-wrap: wrap; gap: 0 12px; padding-top: 6px; }
 .reward-list { list-style: none; margin: 0; padding: 0; }
 .reward-list li { display: grid; gap: 3px; padding: 9px 0; border-top: 1px solid var(--line); }
+.reward-copy { display: grid; gap: 3px; }
+.reward-list .reward-row:has(.reward-thumbnail) { grid-template-columns: minmax(0, 1fr) 44px; align-items: center; column-gap: 10px; }
+.reward-thumbnail { width: 44px; height: 44px; object-fit: contain; visibility: hidden; }
+.reward-thumbnail[data-loaded] { visibility: visible; }
 .reward-name { font-weight: 520; }
 .reward-note { font-size: 12px; color: var(--muted); line-height: 1.5; }
 .source-link { width: max-content; margin: 2px 0 11px; color: var(--muted); text-decoration: none; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }

@@ -6,7 +6,9 @@ import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
 import { figureName, gameBase, gameName } from '../domain/catalog'
 import { newHorizons, newHorizonsRewards } from '../locales/acnh-rewards'
+import rewardImages from '../locales/reward-images.json'
 import { figureRewards, rewardName } from '../locales/rewards'
+import RewardRow from './reward-row.vue'
 
 const props = defineProps<{ figure: Figure, catalog: Catalog, gameIndex: number | null }>()
 defineEmits<{ close: [] }>()
@@ -14,6 +16,7 @@ const { locale, t } = useI18n()
 const language = computed(() => locale.value as Locale)
 const orList = computed(() => new Intl.ListFormat(language.value, { type: 'disjunction' }))
 const bellFormat = computed(() => new Intl.NumberFormat(language.value))
+const images: Record<string, Record<string, string>> = rewardImages
 const platformLogos = { 'Switch': switchLogo, 'Switch 2': switch2Logo, 'Wii U': undefined, '3DS': undefined }
 const records = computed(() => {
   const selected = props.gameIndex === null ? undefined : props.catalog.games[props.gameIndex]
@@ -28,7 +31,7 @@ const records = computed(() => {
       const text = props.catalog.descriptions[description]
       return text ? [{ text, write }] : []
     })
-    return { index, game, base, verified, animalCrossing, effects, platformLogo: platformLogos[game.platform] }
+    return { index, game, base, verified, animalCrossing, effects, images: images[base], platformLogo: platformLogos[game.platform] }
   })
   games.sort((left, right) =>
     Number(right.base === selectedBase) - Number(left.base === selectedBase)
@@ -104,10 +107,12 @@ const records = computed(() => {
               <span class="i-lucide-chevron-down game-chevron" aria-hidden="true" />
             </summary>
             <ul class="reward-list">
-              <li v-for="item in record.animalCrossing.shop" :key="item.names.en">
-                <span class="reward-name">{{ item.names[language] ?? item.names.en }}</span>
-                <span class="reward-note">{{ t('acnh.bells', { price: bellFormat.format(item.price) }) }}</span>
-              </li>
+              <RewardRow
+                v-for="item in record.animalCrossing.shop" :key="item.names.en"
+                :name="item.names[language] ?? item.names.en"
+                :note="t('acnh.bells', { price: bellFormat.format(item.price) })"
+                :image="record.images?.[item.names.en]"
+              />
             </ul>
           </details>
           <div class="reward-sources">
@@ -116,10 +121,12 @@ const records = computed(() => {
           </div>
         </template>
         <ul v-else-if="record.verified" class="reward-list">
-          <li v-for="item in record.verified.items" :key="item.name">
-            <span class="reward-name">{{ rewardName(item, language) }}</span>
-            <span class="reward-note">{{ t(`rewardNotes.${item.note}`) }}</span>
-          </li>
+          <RewardRow
+            v-for="item in record.verified.items" :key="item.name"
+            :name="rewardName(item, language)"
+            :note="t(`rewardNotes.${item.note}`)"
+            :image="record.images?.[item.name]"
+          />
         </ul>
         <ul v-else class="reward-list">
           <li v-for="effect in record.effects" :key="effect.text" lang="en">
