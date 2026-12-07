@@ -9,6 +9,7 @@ import FieldSelect from './field-select.vue'
 const { t } = useI18n()
 const {
   device,
+  connectedDevice,
   state,
   savedKeychains,
   deviceProtocol,
@@ -16,9 +17,7 @@ const {
   changingMode,
   managerError,
   selectDevice,
-  disconnect,
   removeDevice,
-  refreshMode,
   changeMode,
   canResetDevice,
   resettingDevice,
@@ -40,14 +39,9 @@ const modeLabels = {
   infiniteAuto: 'modeInfiniteAuto',
 } as const
 
-const modes = computed<DeviceMode[]>(() => deviceProtocol.value === 'v2'
-  ? ['readWrite', 'sequential', 'infiniteManual', 'infiniteAuto']
-  : ['readWrite', 'sequential', 'infiniteManual'])
-function onOpen(event: ToggleEvent) {
-  if (event.newState === 'open')
-    void refreshMode()
-}
-
+const modes = computed<DeviceMode[]>(() => deviceProtocol.value === 'v1'
+  ? ['readWrite', 'sequential', 'infiniteManual']
+  : ['readWrite', 'sequential', 'infiniteManual', 'infiniteAuto'])
 function selectMode(mode: DeviceMode | '') {
   if (!mode || mode === currentMode.value || !modes.value.includes(mode))
     return
@@ -59,7 +53,7 @@ function selectMode(mode: DeviceMode | '') {
 
 async function applyMode() {
   const mode = pendingMode.value
-  if (!mode || currentMode.value || state.busy || !deviceProtocol.value)
+  if (!mode || currentMode.value || state.busy)
     return
   await changeMode(mode)
   pendingMode.value = undefined
@@ -92,7 +86,7 @@ function cancelReset(event: Event) {
     <span class="i-lucide-bluetooth" aria-hidden="true" />
     <span class="footer-tool-label">{{ t('manageDevices') }}</span>
   </button>
-  <section id="device-manager" class="device-manager" popover aria-labelledby="device-manager-title" @toggle="onOpen" @keydown.esc.stop>
+  <section id="device-manager" class="device-manager" popover aria-labelledby="device-manager-title" @keydown.esc.stop>
     <header class="device-manager-header">
       <h2 id="device-manager-title">
         {{ t('manageDevices') }}
@@ -107,27 +101,21 @@ function cancelReset(event: Event) {
         {{ t('noDevices') }}
       </p>
       <ul v-else class="device-list">
-        <li v-for="saved in savedKeychains" :key="saved.id" class="device-row" :class="{ 'device-row-connected': device?.id === saved.id }">
+        <li v-for="saved in savedKeychains" :key="saved.id" class="device-row" :class="{ 'device-row-connected': connectedDevice?.id === saved.id }">
           <div class="device-row-main">
             <div class="device-identity">
               <strong :title="saved.name">{{ saved.name || 'AmiiboLink' }}</strong>
               <span class="device-meta">
                 <span class="device-dot" aria-hidden="true" />
-                {{ t(device?.id === saved.id ? 'deviceConnected' : 'deviceDisconnected') }}
+                {{ t(connectedDevice?.id === saved.id ? 'deviceConnected' : device?.id === saved.id ? 'deviceSelected' : 'deviceSaved') }}
                 <span :title="saved.id" class="device-id">{{ saved.id.slice(-6) }}</span>
               </span>
             </div>
             <button
-              v-if="device?.id === saved.id" class="icon-button" type="button" :disabled="state.busy"
-              :aria-label="t('disconnectDevice')" :title="t('disconnectDevice')" @click="disconnect"
+              class="icon-button" type="button" :disabled="state.busy"
+              :aria-pressed="device?.id === saved.id" :aria-label="t('selectDevice')" :title="t('selectDevice')" @click="selectDevice(saved)"
             >
-              <span class="i-lucide-unplug" aria-hidden="true" />
-            </button>
-            <button
-              v-else class="icon-button" type="button" :disabled="state.busy"
-              :aria-label="t('connectDevice')" :title="t('connectDevice')" @click="selectDevice(saved)"
-            >
-              <span class="i-lucide-plug" aria-hidden="true" />
+              <span :class="device?.id === saved.id ? 'i-lucide-check' : 'i-lucide-plug'" aria-hidden="true" />
             </button>
             <button class="icon-button device-remove" type="button" :disabled="state.busy" :title="t('removeDevice')" :aria-label="t('removeDevice')" @click="removeDevice(saved.id)">
               <span class="i-lucide-trash-2" aria-hidden="true" />
@@ -138,7 +126,7 @@ function cancelReset(event: Event) {
             <div class="device-mode-controls">
               <FieldSelect
                 id="device-work-mode" :model-value="currentMode ?? pendingMode ?? ''"
-                :disabled="state.busy || !deviceProtocol" :loading="changingMode && Boolean(currentMode)" @update:model-value="selectMode"
+                :disabled="state.busy" :loading="changingMode && Boolean(currentMode)" @update:model-value="selectMode"
               >
                 <option value="" disabled>
                   {{ t('deviceModeUnknown') }}
@@ -148,7 +136,7 @@ function cancelReset(event: Event) {
                 </option>
               </FieldSelect>
               <button
-                v-if="deviceProtocol && !currentMode" class="button device-mode-apply" type="button"
+                v-if="!currentMode" class="button device-mode-apply" type="button"
                 :disabled="state.busy || !pendingMode" :aria-busy="changingMode || undefined"
                 :aria-label="t('applyMode')" :title="t('applyMode')" @click="applyMode"
               >

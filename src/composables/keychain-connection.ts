@@ -1,7 +1,7 @@
 import type { Keychain, SavedKeychain } from '../bluetooth/keychain'
 import type { DeviceMode, Protocol } from '../bluetooth/protocol'
 import { computed, reactive, shallowRef } from 'vue'
-import { connectKeychain, supportsWebBluetooth } from '../bluetooth/keychain'
+import { connectKeychain, selectKeychain, supportsFactoryReset, supportsWebBluetooth } from '../bluetooth/keychain'
 import { writePixlDump } from '../bluetooth/pixl-transfer'
 import { resetKeychain, setDeviceMode, writeTag } from '../bluetooth/protocol'
 import { TAG_2K_BYTES } from '../domain/dump'
@@ -22,9 +22,10 @@ function getSavedKeychains(): SavedKeychain[] {
 }
 
 const savedKeychains = shallowRef(getSavedKeychains())
-const device = shallowRef<Keychain>()
+const device = shallowRef<SavedKeychain>()
+const connectedDevice = shallowRef<Keychain>()
 const deviceProtocol = shallowRef<Protocol>()
-const canResetDevice = computed(() => deviceProtocol.value === 'v2' && device.value?.supportsFactoryReset === true)
+const canResetDevice = computed(() => device.value !== undefined && deviceProtocol.value !== 'v1' && supportsFactoryReset(device.value))
 const currentMode = shallowRef<DeviceMode>()
 const changingMode = shallowRef(false)
 const resettingDevice = shallowRef(false)
@@ -43,66 +44,48 @@ function saveList(devices: SavedKeychain[]) {
   localStorage.setItem(storageKey, JSON.stringify(devices))
 }
 
-function clearConnection() {
-  device.value = undefined
-  deviceProtocol.value = undefined
-  currentMode.value = undefined
-}
-
 function disconnect() {
-  const connected = device.value
-  clearConnection()
+  const connected = connectedDevice.value
+  connectedDevice.value = undefined
   connected?.disconnect()
 }
 
 async function connect(saved?: SavedKeychain) {
   const connected: Keychain = await connectKeychain(() => {
-    if (device.value === connected)
-      clearConnection()
+    if (connectedDevice.value === connected)
+      connectedDevice.value = undefined
   }, saved)
-  const previous = device.value
-  if (previous?.id !== connected.id)
-    previous?.disconnect()
-  device.value = connected
-  currentMode.value = undefined
-  const rememberedProtocol = localStorage.getItem(protocolKey(connected.id))
+  disconnect()
+  connectedDevice.value = connected
+  rememberDevice(connected, saved)
+  return connected
+}
+
+function rememberDevice(selected: SavedKeychain, saved?: SavedKeychain) {
+  const rememberedProtocol = localStorage.getItem(protocolKey(selected.id))
     ?? (saved && localStorage.getItem(protocolKey(saved.id)))
-  deviceProtocol.value = undefined
-  const { id, name } = connected
+  if (device.value?.id !== selected.id) {
+    device.value = { id: selected.id, name: selected.name }
+    currentMode.value = undefined
+    deviceProtocol.value = rememberedProtocol === 'v1' || rememberedProtocol === 'v2' ? rememberedProtocol : undefined
+  }
+  const { id, name } = selected
   if (saved && saved.id !== id && rememberedProtocol) {
     localStorage.setItem(protocolKey(id), rememberedProtocol)
     localStorage.removeItem(protocolKey(saved.id))
   }
   saveList([{ id, name }, ...savedKeychains.value.filter(item => item.id !== id && item.id !== saved?.id)])
-  return connected
 }
 
 async function identify(connected: Keychain) {
   const saved = localStorage.getItem(protocolKey(connected.id))
   const info = await connected.identify(saved === 'v1' || saved === 'v2' ? saved : undefined)
-  if (device.value !== connected)
+  if (connectedDevice.value !== connected)
     throw new Error('Keychain disconnected')
   deviceProtocol.value = info.protocol
   currentMode.value = info.mode
   localStorage.setItem(protocolKey(connected.id), info.protocol)
   return info.protocol
-}
-
-async function refreshMode() {
-  const connected = device.value
-  if (!connected || state.busy || currentMode.value)
-    return
-  state.busy = true
-  managerError.value = ''
-  try {
-    await identify(connected)
-  }
-  catch {
-    managerError.value = 'modeUnavailable'
-  }
-  finally {
-    state.busy = false
-  }
 }
 
 async function selectDevice(saved?: SavedKeychain) {
@@ -115,16 +98,14 @@ async function selectDevice(saved?: SavedKeychain) {
   }
   state.busy = true
   try {
-    const connected = await connect(saved)
-    await identify(connected).catch(() => {
-      managerError.value = 'modeUnavailable'
-    })
+    rememberDevice(await selectKeychain(saved), saved)
   }
   catch (error) {
     if (!(error instanceof DOMException && error.name === 'NotFoundError'))
       managerError.value = 'connectionFailed'
   }
   finally {
+    disconnect()
     state.busy = false
   }
 }
@@ -132,43 +113,54 @@ async function selectDevice(saved?: SavedKeychain) {
 function removeDevice(id: string) {
   if (state.busy)
     return
-  if (device.value?.id === id)
+  if (device.value?.id === id) {
     disconnect()
+    device.value = undefined
+    deviceProtocol.value = undefined
+    currentMode.value = undefined
+  }
   localStorage.removeItem(protocolKey(id))
   saveList(savedKeychains.value.filter(item => item.id !== id))
 }
 
 async function changeMode(mode: DeviceMode) {
-  const connected = device.value
-  const protocol = deviceProtocol.value
-  if (state.busy || !connected || !protocol)
+  const selected = device.value
+  const previousMode = currentMode.value
+  if (state.busy || !selected)
     return
   managerError.value = ''
   changingMode.value = true
   state.busy = true
   try {
+    const connected = await connect(selected)
+    const protocol = await identify(connected)
+    if (mode === 'infiniteAuto' && protocol !== 'v2')
+      throw new Error('Unsupported device mode')
     await setDeviceMode(mode, connected.send(protocol))
-    if (device.value === connected) {
-      currentMode.value = mode
-    }
+    currentMode.value = mode
   }
   catch {
+    currentMode.value = previousMode
     managerError.value = 'modeFailed'
   }
   finally {
+    disconnect()
     changingMode.value = false
     state.busy = false
   }
 }
 
 async function factoryReset(id: string) {
-  const connected = device.value
-  if (state.busy || !canResetDevice.value || connected?.id !== id)
+  const selected = device.value
+  if (state.busy || !canResetDevice.value || selected?.id !== id)
     return false
   state.busy = true
   resettingDevice.value = true
   managerError.value = ''
   try {
+    const connected = await connect(selected)
+    if (await identify(connected) !== 'v2')
+      throw new Error('Unsupported reset protocol')
     await resetKeychain(connected.send('v2'))
     return true
   }
@@ -177,8 +169,8 @@ async function factoryReset(id: string) {
   }
   finally {
     // Read the mode on the next connection, even if the reset was not acknowledged.
-    if (device.value === connected)
-      disconnect()
+    disconnect()
+    currentMode.value = undefined
     resettingDevice.value = false
     state.busy = false
   }
@@ -195,7 +187,7 @@ async function write(key: string, prepare: Uint8Array | (() => Promise<Uint8Arra
   const fileTransfer = prepare instanceof Uint8Array && prepare.length === TAG_2K_BYTES
   state.busy = true
   try {
-    const connected = device.value ?? await connect()
+    const connected = await connect(device.value)
     const progress = (done: number, total: number) => {
       state.progress = done
       state.total = total
@@ -206,12 +198,12 @@ async function write(key: string, prepare: Uint8Array | (() => Promise<Uint8Arra
       state.status = 'written'
       return
     }
-    state.status = 'detecting'
-    const selected = deviceProtocol.value ?? await identify(connected)
     state.status = 'preparing'
     const payload = typeof prepare === 'function' ? await prepare() : prepare
+    state.status = 'detecting'
+    const selected = await identify(connected)
     state.status = 'writing'
-    if (device.value !== connected)
+    if (connectedDevice.value !== connected)
       throw new Error('Keychain disconnected')
     await writeTag(payload, connected.send(selected), progress)
     state.status = 'written'
@@ -223,14 +215,13 @@ async function write(key: string, prepare: Uint8Array | (() => Promise<Uint8Arra
     else if (state.status === 'preparing') {
       state.status = 'prepareFailed'
     }
-    else if (!device.value && error instanceof DOMException && error.name === 'NotFoundError') {
+    else if (error instanceof DOMException && error.name === 'NotFoundError') {
       state.status = ''
     }
-    else if (!device.value && error instanceof DOMException && error.name === 'SecurityError') {
+    else if (error instanceof DOMException && error.name === 'SecurityError') {
       state.status = 'connect'
     }
     else if (fileTransfer) {
-      disconnect()
       state.status = 'fileFailed'
     }
     else {
@@ -239,10 +230,13 @@ async function write(key: string, prepare: Uint8Array | (() => Promise<Uint8Arra
     }
   }
   finally {
+    disconnect()
     state.busy = false
   }
 }
 
+window.addEventListener('pagehide', disconnect)
+
 export function useKeychain() {
-  return { device, state, write, savedKeychains, deviceProtocol, currentMode, changingMode, managerError, selectDevice, disconnect, removeDevice, refreshMode, changeMode, canResetDevice, resettingDevice, factoryReset }
+  return { device, connectedDevice, state, write, savedKeychains, deviceProtocol, currentMode, changingMode, managerError, selectDevice, disconnect, removeDevice, changeMode, canResetDevice, resettingDevice, factoryReset }
 }

@@ -93,8 +93,8 @@ async function loadKey() {
   if (retailKey)
     return retailKey
   const url = new URL('key_retail.bin', new URL(import.meta.env.BASE_URL, document.baseURI))
-  const response = await fetch(url)
-  if (!response.ok)
+  const response = await fetch(url, { signal: AbortSignal.timeout(15_000) })
+  if (!response.ok || response.headers.get('content-type')?.includes('text/html'))
     throw new Error('The amiibo key file is unavailable')
   const bytes = new Uint8Array(await response.arrayBuffer())
   if (bytes.length !== 160)

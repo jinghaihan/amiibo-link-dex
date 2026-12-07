@@ -1,0 +1,247 @@
+import assert from 'node:assert/strict'
+import { Buffer } from 'node:buffer'
+import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
+import { mkdir } from 'node:fs/promises'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import process from 'node:process'
+import { chromium } from 'playwright-core'
+import { createServer } from 'vite'
+
+// An isolated headless browser and a simulated GATT device; never requests real Bluetooth access.
+const server = process.env.DEX_BASE_URL ? undefined : await createServer({ server: { host: '127.0.0.1', port: 0 } })
+await server?.listen()
+const base = process.env.DEX_BASE_URL ?? server.resolvedUrls.local[0]
+const executablePath = process.env.DEX_CHROMIUM || [
+  join(homedir(), 'Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell'),
+  chromium.executablePath(),
+].find(path => existsSync(path))
+const browser = await chromium.launch({ executablePath, headless: true })
+try {
+  const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1200, height: 850 } })
+  await context.addInitScript(() => {
+    const ble = window.__ble = { connects: 0, disconnects: 0, choices: 0, connected: false, packets: [], payload: [], mode: 3, fail: '', pending: false, earlyDisconnect: false }
+    const device = Object.assign(new EventTarget(), { id: 'test-keychain', name: 'omllbolink' })
+    const reader = Object.assign(new EventTarget(), { startNotifications: async () => {} })
+    const respond = (bytes) => {
+      const send = () => {
+        ble.pending = false
+        const payload = ble.encode ? ble.encode(Uint8Array.from(bytes)) : Uint8Array.from(bytes)
+        reader.value = new DataView(payload.buffer, payload.byteOffset, payload.byteLength)
+        reader.dispatchEvent(new Event('characteristicvaluechanged'))
+      }
+      ble.pending = true
+      setTimeout(send, 30)
+    }
+    const writer = {
+      properties: { write: true },
+      async writeValueWithResponse(packet) {
+        if (!ble.connected)
+          throw new Error('Device is not connected')
+        ble.packets.push(Array.from(packet))
+        if (ble.decode) {
+          packet = ble.decode(packet)
+          if (!packet)
+            throw new Error('Unsupported probe protocol')
+        }
+        const command = (packet[0] << 8) | packet[1]
+        if (ble.fail === 'write' && command === 0xDDAA)
+          throw new Error('Simulated write rejection')
+        if (ble.fail === 'mode' && command === 0xA1B1)
+          throw new Error('Simulated mode rejection')
+        if (ble.fail === 'probe' && (command === 0xA2B2 || command === 0xA0B0))
+          throw new Error('Simulated probe rejection')
+        if (ble.fail === 'reset' && command === 0xA3B3)
+          throw new Error('Simulated reset rejection')
+        if (packet[0] === 0x12 || packet[0] === 0x15 || packet[0] === 0x13) {
+          if (ble.fail === 'file')
+            throw new Error('Simulated file transfer rejection')
+          respond([packet[0], 0, 0, 0, 1])
+          return
+        }
+        const replies = { 0xA3B3: [0xA3, 0xB3], 0xA0B0: [0xB0, 0xA0], 0xACAC: [0xCA, 0xCA], 0xABAB: [0xBA, 0xBA], 0xDDAA: [0xAA, 0xDD], 0xBCBC: [0xCB, 0xCB], 0xCCDD: [0xDD, 0xCC] }
+        if (command === 0xA2B2) {
+          respond([0xA2, 0xB2, 0, 1, ble.mode])
+        }
+        else if (command === 0xA1B1) {
+          ble.mode = packet[2]
+          respond([0xB1, 0xA1])
+        }
+        else if (replies[command]) {
+          if (command === 0xABAB)
+            ble.payload = []
+          if (command === 0xDDAA)
+            ble.payload.push(...packet.slice(4, 4 + packet[3]))
+          respond(replies[command])
+        }
+      },
+    }
+    device.gatt = {
+      get connected() { return ble.connected },
+      async connect() {
+        ble.connects++
+        if (ble.fail === 'connect')
+          throw new DOMException('Simulated connection failure', 'NetworkError')
+        ble.connected = true
+        return this
+      },
+      disconnect() {
+        ble.earlyDisconnect ||= ble.pending
+        ble.connected = false
+        ble.disconnects++
+        device.dispatchEvent(new Event('gattserverdisconnected'))
+      },
+      async getPrimaryService() {
+        return { getCharacteristic: async uuid => uuid.startsWith('6e400002') ? writer : reader }
+      },
+    }
+    Object.defineProperty(navigator, 'bluetooth', {
+      value: { requestDevice: async () => {
+        ble.choices++
+        if (ble.fail === 'cancel')
+          throw new DOMException('Cancelled', 'NotFoundError')
+        return device
+      } },
+    })
+    localStorage.setItem('dex.locale', 'en')
+  })
+  const page = await context.newPage()
+  page.setDefaultTimeout(10_000)
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto(base)
+  await page.locator('[data-figure="0100000000040002"]').click()
+  const detail = page.locator('[data-detail]')
+  const write = detail.getByRole('button', { name: 'Write to keychain', exact: true })
+  await page.getByRole('button', { name: 'Device management', exact: true }).click()
+  const manager = page.locator('#device-manager')
+  await manager.getByRole('button', { name: 'Add device', exact: true }).click()
+  await manager.getByRole('button', { name: 'Select device', exact: true }).waitFor()
+  const added = await page.evaluate(() => window.__ble)
+  assert.equal(added.connects, 0, 'Adding a device must not open GATT')
+  assert.equal(added.packets.length, 0, 'Adding a device must not send probes')
+  assert.equal(await manager.locator('select').inputValue(), '')
+  await manager.locator('select').selectOption('readWrite')
+  assert.equal(await page.evaluate(() => window.__ble.connects), 0, 'Choosing a mode must wait for Apply when the current mode is unknown')
+  await manager.getByRole('button', { name: 'Apply', exact: true }).click()
+  await page.waitForFunction(() => window.__ble.disconnects === 1)
+  await idle()
+  await manager.getByRole('button', { name: 'Close device management', exact: true }).click()
+  console.log('PASS: adding stores a record without any connection; Apply temporarily connects and disconnects')
+  const keyResponse = await context.request.get(new URL('key_retail.bin', base).href)
+  assert.equal(keyResponse.status(), 200)
+  assert.equal(createHash('sha256').update(await keyResponse.body()).digest('hex'), '7f9283654ec1097fbdff31de946651ae60c2854afb544abe8963d389639c710e')
+
+  async function idle() {
+    await page.waitForFunction(() => !window.__ble.connected)
+    assert.equal((await page.evaluate(() => window.__ble)).earlyDisconnect, false)
+    await write.waitFor({ state: 'visible' })
+    await page.waitForFunction(() => !document.querySelector('[data-detail] .detail-actions button')?.disabled)
+  }
+
+  await write.click()
+  await detail.locator('.success').waitFor()
+  await idle()
+  const first = await page.evaluate(() => window.__ble)
+  assert.equal(first.payload.length, 540)
+  assert.equal(Buffer.from(first.payload.slice(0x54, 0x5C)).toString('hex'), '0100000000040002')
+  assert.equal(first.disconnects, 2)
+  await write.click()
+  await page.waitForFunction(() => window.__ble.disconnects === 3)
+  await idle()
+  const second = await page.evaluate(() => window.__ble)
+  assert.equal(second.choices, 1, 'A remembered device must reconnect without another chooser')
+  assert.notDeepEqual(second.payload, first.payload, 'A new tag should get a new UID and authentication data')
+  console.log('PASS: actual browser generation, 540-byte identity, repeat write, final acknowledgment before disconnect')
+
+  await page.evaluate(() => {
+    window.__ble.fail = 'write'
+  })
+  await write.click()
+  await detail.getByRole('alert').waitFor()
+  await idle()
+  await page.evaluate(() => {
+    window.__ble.fail = ''
+  })
+  await write.click()
+  await detail.locator('.success').waitFor()
+  await idle()
+  console.log('PASS: transfer failure disconnects and a retry reconnects')
+
+  await page.getByRole('button', { name: 'Device management', exact: true }).click()
+  assert.match(await manager.locator('.device-meta').textContent(), /Selected/)
+  await manager.getByRole('button', { name: 'Select device', exact: true }).click()
+  await page.waitForFunction(() => !document.querySelector('#device-manager [aria-pressed]')?.disabled)
+  await idle()
+  const beforeMode = await page.evaluate(() => window.__ble.disconnects)
+  await manager.locator('select').selectOption('sequential')
+  await page.waitForFunction(before => window.__ble.disconnects > before, beforeMode)
+  await idle()
+  assert.equal(await manager.locator('select').inputValue(), 'sequential')
+  await mkdir(new URL('../.local/write-qa/fixed/', import.meta.url), { recursive: true })
+  await page.screenshot({ path: new URL('../.local/write-qa/fixed/device-manager.png', import.meta.url).pathname })
+  await page.evaluate(() => {
+    window.__ble.fail = 'mode'
+  })
+  await manager.locator('select').selectOption('readWrite')
+  await manager.getByRole('alert').waitFor()
+  await idle()
+  assert.equal(await manager.locator('select').inputValue(), 'sequential')
+  await page.evaluate(() => {
+    window.__ble.fail = ''
+  })
+  await manager.getByRole('button', { name: 'Close device management', exact: true }).click()
+  console.log('PASS: selection does not hold a connection; mode changes reconnect, disconnect, and roll back on failure')
+
+  // A fresh page has no in-memory key cache. Reproduce the deployed HTML fallback.
+  const broken = await context.newPage()
+  await broken.route('**/key_retail.bin', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><html>SPA fallback</html>' }))
+  await broken.goto(base)
+  await broken.locator('[data-figure="0100000000040002"]').click()
+  await broken.locator('[data-detail]').getByRole('button', { name: 'Write to keychain', exact: true }).click()
+  await broken.locator('[data-detail]').getByRole('alert').waitFor()
+  assert.equal(await broken.evaluate(() => window.__ble.connected), false)
+  assert.equal(await broken.evaluate(() => window.__ble.packets.length), 0, 'Generation failure must not send transfer commands')
+  await broken.close()
+  console.log('PASS: missing generation asset produces a recoverable error and releases Bluetooth')
+
+  if (server) {
+    // Exercise the 2K failure and connection cancellation paths in the same real browser runtime.
+    const result = await page.evaluate(async () => {
+      const { useKeychain } = await import('/src/composables/keychain-connection.ts')
+      const api = useKeychain()
+      const file = new Uint8Array(2048)
+      file.set([0x1F, 3, 1, 0, 4, 0xC9, 0x1E, 3], 0x54)
+      await api.write('2k', file)
+      const success = api.state.status === 'written' && !window.__ble.connected
+      window.__ble.fail = 'file'
+      await api.write('2k', file)
+      const failure = api.state.status === 'fileFailed' && !window.__ble.connected
+      const { encodePacket, decodePacket } = await import('/src/bluetooth/protocol.ts')
+      window.__ble.fail = ''
+      window.__ble.encode = packet => encodePacket(packet, 'v2')
+      window.__ble.decode = packet => decodePacket(packet, 'v2')
+      localStorage.setItem('dex.protocol:test-keychain', 'v2')
+      await api.selectDevice(api.device.value)
+      await api.write('v2', new Uint8Array(540))
+      const resetSuccess = await api.factoryReset(api.device.value.id) && !window.__ble.connected
+      window.__ble.fail = 'reset'
+      const resetFailure = !await api.factoryReset(api.device.value.id) && !window.__ble.connected
+      window.__ble.fail = 'connect'
+      await api.write('failed', new Uint8Array(540))
+      const connectFailure = !api.state.busy && !window.__ble.connected
+      api.removeDevice(api.device.value.id)
+      window.__ble.fail = 'cancel'
+      await api.write('cancelled', new Uint8Array(540))
+      return { success, failure, resetSuccess, resetFailure, connectFailure, cancelled: api.state.status === '' && !api.state.busy }
+    })
+    assert.deepEqual(result, { success: true, failure: true, resetSuccess: true, resetFailure: true, connectFailure: true, cancelled: true })
+    console.log('PASS: 2K success/failure, reset success/failure, failed connection, and cancelled chooser all leave the device disconnected')
+  }
+  assert.deepEqual(errors, [])
+}
+finally {
+  await browser.close()
+  await server?.close()
+}

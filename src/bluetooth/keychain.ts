@@ -26,7 +26,21 @@ export function supportsWebBluetooth() {
   return globalThis.isSecureContext && typeof navigator.bluetooth?.requestDevice === 'function'
 }
 
+export async function selectKeychain(saved?: SavedKeychain): Promise<SavedKeychain> {
+  const device = await chooseDevice(saved)
+  return { id: device.id, name: device.name ?? '' }
+}
+
+export function supportsFactoryReset(device: SavedKeychain) {
+  return namePrefixes.includes(device.name.toLowerCase())
+}
+
 export async function connectKeychain(onDisconnect: () => void, saved?: SavedKeychain): Promise<Keychain> {
+  const device = await chooseDevice(saved)
+  return openKeychain(device, onDisconnect)
+}
+
+async function chooseDevice(saved?: SavedKeychain) {
   const remembered = saved && authorizedDevices.get(saved.id)
   const device = remembered ?? await navigator.bluetooth.requestDevice({
     filters: saved?.name
@@ -34,16 +48,8 @@ export async function connectKeychain(onDisconnect: () => void, saved?: SavedKey
       : [{ services: [SERVICE] }, ...namePrefixes.map(namePrefix => ({ namePrefix }))],
     optionalServices: [SERVICE],
   })
-  try {
-    const connected = await openKeychain(device, onDisconnect)
-    authorizedDevices.set(device.id, device)
-    return connected
-  }
-  catch (error) {
-    if (remembered)
-      authorizedDevices.delete(remembered.id)
-    throw error
-  }
+  authorizedDevices.set(device.id, device)
+  return device
 }
 
 async function openKeychain(device: BluetoothDevice, onDisconnect: () => void): Promise<Keychain> {
@@ -102,7 +108,7 @@ async function openKeychain(device: BluetoothDevice, onDisconnect: () => void): 
     return {
       id: device.id,
       name: device.name ?? '',
-      supportsFactoryReset: namePrefixes.includes(device.name?.toLowerCase() ?? ''),
+      supportsFactoryReset: supportsFactoryReset({ id: device.id, name: device.name ?? '' }),
       disconnect: () => gatt.disconnect(),
       send: protocol => async (data, expected) => {
         await command(protocol, data, expected)

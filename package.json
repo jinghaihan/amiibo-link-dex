@@ -7,10 +7,11 @@
   "description": "Browse amiibo rewards by game and write files to Bluetooth keychains.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/check-generation-key.mjs && vite build",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
+    "test:writing": "node scripts/check-writing.mjs",
     "lint": "eslint .",
     "catalog": "node scripts/build-catalogs.mjs",
     "screenshots": "node scripts/screenshots.mjs"
