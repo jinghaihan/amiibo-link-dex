@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Catalog, Figure, Locale, Suggestion } from './domain/catalog'
-import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CatalogSearch from './components/catalog-search.vue'
 import DeviceManager from './components/device-manager.vue'
@@ -17,6 +17,7 @@ const query = ref('')
 const game = ref<number | null>(null)
 const selected = ref<Figure>()
 const shown = ref(72)
+const scrolled = ref(false)
 const trigger = ref<HTMLElement>()
 const more = ref<HTMLElement>()
 const currentGame = computed(() => game.value === null ? undefined : catalog.value?.games[game.value])
@@ -53,7 +54,17 @@ async function load() {
     failed.value = true
   }
 }
-onMounted(load)
+function onScroll() {
+  scrolled.value = window.scrollY > 4
+}
+onMounted(() => {
+  void load()
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+})
 
 watch(more, (element, _, cleanup) => {
   if (!element)
@@ -91,6 +102,7 @@ async function closeDetail() {
   <main class="app" @keydown.esc="selected && closeDetail()">
     <CatalogSearch
       v-model="query" :options="suggestions" :active-game="currentGame && gameName(currentGame, language)"
+      :count="catalog ? results.length : undefined" :scrolled="scrolled"
       @select="select" @submit="selected = undefined" @clear-game="game = null"
     />
     <p v-if="failed" class="empty-state">

@@ -4,10 +4,11 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import amiiboLogo from '../assets/amiibo-logo.svg'
 
-const props = defineProps<{ options: Suggestion[], activeGame?: string }>()
+const props = defineProps<{ options: Suggestion[], activeGame?: string, count?: number, scrolled?: boolean }>()
 const emit = defineEmits<{ select: [option: Suggestion], submit: [], clearGame: [] }>()
 const query = defineModel<string>({ required: true })
-const { t } = useI18n()
+const { locale, t } = useI18n()
+const numberFormat = computed(() => new Intl.NumberFormat(locale.value))
 const showSuggestions = ref(false)
 const activeKey = ref<string>()
 const activeIndex = computed(() => props.options.findIndex(option => option.key === activeKey.value))
@@ -28,10 +29,22 @@ function select(option: Suggestion) {
   emit('select', option)
 }
 
+function clearQuery() {
+  query.value = ''
+  dismissSuggestions()
+  input.value?.focus()
+}
+
 async function keydown(event: KeyboardEvent) {
   // Safari can report the IME confirmation keydown with isComposing set to false.
   if (event.isComposing || event.keyCode === 229)
     return
+
+  if (event.key === 'Backspace' && !query.value && props.activeGame) {
+    event.preventDefault()
+    emit('clearGame')
+    return
+  }
 
   if (event.key === 'Escape' && expanded.value) {
     dismissSuggestions()
@@ -71,7 +84,7 @@ async function keydown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div class="search-shell">
+  <div class="search-shell" :class="{ 'search-shell-scrolled': scrolled }">
     <div class="search-field" @click="input?.focus()">
       <span class="search-brand">
         <img :src="amiiboLogo" alt="amiibo" width="86" height="20">
@@ -88,6 +101,10 @@ async function keydown(event: KeyboardEvent) {
         :aria-activedescendant="expanded && activeIndex >= 0 ? `suggestion-${activeIndex}` : undefined"
         @focus="showSuggestions = true" @blur="dismissSuggestions" @input="showSuggestions = true" @keydown="keydown"
       >
+      <button v-if="query" type="button" class="icon-button search-clear" :aria-label="t('clearSearch')" :title="t('clearSearch')" @click.stop="clearQuery">
+        <span class="i-lucide-x" aria-hidden="true" />
+      </button>
+      <span v-if="count !== undefined" class="search-count muted">{{ numberFormat.format(count) }}</span>
     </div>
     <ul v-show="expanded" id="suggestions" class="suggestions" role="listbox" :aria-label="t('search')">
       <li
