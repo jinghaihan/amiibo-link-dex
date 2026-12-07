@@ -46,6 +46,8 @@ watch([error, () => active.value ? state.status : ''], ([nextError, nextStatus])
 
 const continuing = computed(() => active.value && (state.status === 'connect' || state.status === 'fileFailed' || state.status === 'detectionFailed') && file.value)
 const label = computed(() => {
+  if (state.status === 'connect' && (generates.value || continuing.value))
+    return 'reselectDevice'
   if (continuing.value)
     return 'write'
   return generates.value ? 'write' : 'importFile'
@@ -140,6 +142,9 @@ async function importFile(event: Event) {
         </p>
         <p v-else-if="state.status === 'failed'" class="action-error" role="alert">
           {{ t('deviceFailed') }}
+        </p>
+        <p v-else-if="state.status === 'connect'" class="action-error" role="alert">
+          {{ t('writeConnectionFailed') }}
         </p>
         <p v-else-if="state.status === 'fileFailed'" class="action-error" role="alert">
           {{ t('fileTransferFailed') }}

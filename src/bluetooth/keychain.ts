@@ -9,6 +9,8 @@ const namePrefixes = ['amiibolink', 'omllbolink', 'amiibobox', 'nfcbox']
 const failures = new Set([0xCBBC, 0xCBA1, 0xDDBC])
 const authorizedDevices = new Map<string, BluetoothDevice>()
 
+export class DeviceSelectionCancelled extends Error {}
+
 export interface SavedKeychain {
   id: string
   name: string
@@ -52,12 +54,22 @@ export async function connectKeychain(onDisconnect: () => void, saved?: SavedKey
 
 async function chooseDevice(saved?: SavedKeychain) {
   const remembered = saved && authorizedDevices.get(saved.id)
-  const device = remembered ?? await navigator.bluetooth.requestDevice({
-    filters: saved?.name
-      ? [{ name: saved.name }]
-      : [{ services: [SERVICE] }, ...namePrefixes.map(namePrefix => ({ namePrefix }))],
-    optionalServices: [SERVICE],
-  })
+  if (remembered)
+    return remembered
+  let device: BluetoothDevice
+  try {
+    device = await navigator.bluetooth.requestDevice({
+      filters: saved?.name
+        ? [{ name: saved.name }]
+        : [{ services: [SERVICE] }, ...namePrefixes.map(namePrefix => ({ namePrefix }))],
+      optionalServices: [SERVICE],
+    })
+  }
+  catch (error) {
+    if (error instanceof DOMException && error.name === 'NotFoundError')
+      throw new DeviceSelectionCancelled('Device selection cancelled', { cause: error })
+    throw error
+  }
   authorizedDevices.set(device.id, device)
   return device
 }

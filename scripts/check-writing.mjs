@@ -21,7 +21,10 @@ const browser = await chromium.launch({ executablePath, headless: true })
 try {
   const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1200, height: 850 } })
   await context.addInitScript(() => {
-    const ble = window.__ble = { connects: 0, disconnects: 0, choices: 0, connected: false, packets: [], payload: [], mode: 3, fail: '', pending: false, earlyDisconnect: false, serialDiscovery: false }
+    const ble = window.__ble = { connects: 0, disconnects: 0, choices: 0, connected: false, packets: [], payload: [], mode: 3, fail: '', pending: false, earlyDisconnect: false, serialDiscovery: false, activation: false, recoverOnChoice: false }
+    Object.defineProperty(navigator, 'userActivation', { value: {
+      get isActive() { return ble.activation },
+    } })
     const device = Object.assign(new EventTarget(), { id: 'test-keychain', name: 'omllbolink' })
     const reader = Object.assign(new EventTarget(), { startNotifications: async () => {} })
     const respond = (bytes) => {
@@ -97,6 +100,8 @@ try {
         device.dispatchEvent(new Event('gattserverdisconnected'))
       },
       async getPrimaryService() {
+        if (ble.fail === 'service')
+          throw new DOMException('No Services matching UUID', 'NotFoundError')
         let discovering = false
         return { getCharacteristic: async (uuid) => {
           if (ble.serialDiscovery && discovering)
@@ -117,6 +122,8 @@ try {
         ble.choices++
         if (ble.fail === 'cancel')
           throw new DOMException('Cancelled', 'NotFoundError')
+        if (ble.recoverOnChoice)
+          ble.fail = ''
         return device
       } },
     })
@@ -204,6 +211,45 @@ try {
   await detail.locator('.success').waitFor()
   await idle()
   console.log('PASS: transfer failure disconnects and a retry reconnects')
+
+  for (const failure of ['connect', 'service']) {
+    const before = await page.evaluate(() => window.__ble.choices)
+    await page.evaluate((failure) => {
+      window.__ble.fail = failure
+      window.__ble.activation = true
+      window.__ble.recoverOnChoice = true
+    }, failure)
+    await write.click()
+    await detail.locator('.success').waitFor()
+    await idle()
+    assert.equal(await page.evaluate(() => window.__ble.choices), before + 1, 'A failed reconnect should reopen the chooser automatically while user activation is available')
+  }
+  await page.evaluate(() => {
+    window.__ble.activation = false
+    window.__ble.recoverOnChoice = false
+  })
+  console.log('PASS: a failed reconnect opens the chooser automatically and continues writing while user activation is available')
+
+  for (const failure of ['connect', 'service']) {
+    const beforeFailure = await page.evaluate(() => window.__ble)
+    await page.evaluate(failure => window.__ble.fail = failure, failure)
+    await write.click()
+    await detail.getByRole('alert').waitFor()
+    const chooseAgain = detail.getByRole('button', { name: 'Choose device again', exact: true })
+    await chooseAgain.waitFor()
+    assert.equal(await page.evaluate(() => window.__ble.choices), beforeFailure.choices, 'Expired user activation must wait for a new click before opening the chooser')
+    assert.equal(await page.evaluate(() => window.__ble.packets.length), beforeFailure.packets.length, 'Connection failure must not send any tag data')
+    await page.evaluate(() => window.__ble.fail = 'cancel')
+    await chooseAgain.click()
+    await chooseAgain.waitFor({ state: 'visible' })
+    await page.waitForFunction(() => !document.querySelector('[data-detail] .detail-actions button')?.disabled)
+    await page.evaluate(() => window.__ble.fail = '')
+    await chooseAgain.click()
+    await detail.locator('.success').waitFor()
+    await idle()
+    assert.equal(await page.evaluate(() => window.__ble.choices), beforeFailure.choices + 2, 'Cancel and retry must each open the chooser without a page refresh')
+  }
+  console.log('PASS: connection and missing-service failures offer a working chooser retry; cancellation preserves the retry action')
 
   await page.getByRole('button', { name: 'Device management', exact: true }).click()
   assert.match(await manager.locator('.device-meta').textContent(), /Selected/)

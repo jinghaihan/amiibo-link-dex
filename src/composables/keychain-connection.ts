@@ -1,7 +1,7 @@
 import type { Keychain, SavedKeychain } from '../bluetooth/keychain'
 import type { DeviceMode, Protocol } from '../bluetooth/protocol'
 import { computed, reactive, shallowRef } from 'vue'
-import { connectKeychain, selectKeychain, supportsFactoryReset, supportsWebBluetooth } from '../bluetooth/keychain'
+import { connectKeychain, DeviceSelectionCancelled, selectKeychain, supportsFactoryReset, supportsWebBluetooth } from '../bluetooth/keychain'
 import { writePixlDump } from '../bluetooth/pixl-transfer'
 import { resetKeychain, setDeviceMode, writeTag } from '../bluetooth/protocol'
 import { TAG_2K_BYTES } from '../domain/dump'
@@ -61,6 +61,19 @@ async function connect(saved?: SavedKeychain) {
   return connected
 }
 
+async function connectForWrite(selectAgain: boolean) {
+  if (selectAgain)
+    return connect()
+  try {
+    return await connect(device.value)
+  }
+  catch (error) {
+    if (error instanceof DeviceSelectionCancelled || !device.value || !navigator.userActivation?.isActive)
+      throw error
+    return connect()
+  }
+}
+
 function rememberDevice(selected: SavedKeychain, saved?: SavedKeychain) {
   const rememberedProtocol = localStorage.getItem(protocolKey(selected.id))
     ?? (saved && localStorage.getItem(protocolKey(saved.id)))
@@ -101,7 +114,7 @@ async function selectDevice(saved?: SavedKeychain) {
     rememberDevice(await selectKeychain(saved), saved)
   }
   catch (error) {
-    if (!(error instanceof DOMException && error.name === 'NotFoundError'))
+    if (!(error instanceof DeviceSelectionCancelled))
       managerError.value = 'connectionFailed'
   }
   finally {
@@ -118,6 +131,8 @@ function removeDevice(id: string) {
     device.value = undefined
     deviceProtocol.value = undefined
     currentMode.value = undefined
+    if (state.status === 'connect')
+      state.status = ''
   }
   localStorage.removeItem(protocolKey(id))
   saveList(savedKeychains.value.filter(item => item.id !== id))
@@ -179,6 +194,7 @@ async function factoryReset(id: string) {
 async function write(key: string, prepare: Uint8Array | (() => Promise<Uint8Array>)) {
   if (state.busy)
     return
+  const selectAgain = state.status === 'connect'
   Object.assign(state, { figureKey: key, deviceFile: '', progress: 0, total: 0, status: '' })
   if (!supportsWebBluetooth()) {
     state.status = 'unsupported'
@@ -186,8 +202,9 @@ async function write(key: string, prepare: Uint8Array | (() => Promise<Uint8Arra
   }
   const fileTransfer = prepare instanceof Uint8Array && prepare.length === TAG_2K_BYTES
   state.busy = true
+  let connected: Keychain | undefined
   try {
-    const connected = await connect(device.value)
+    connected = await connectForWrite(selectAgain)
     const progress = (done: number, total: number) => {
       state.progress = done
       state.total = total
@@ -209,17 +226,18 @@ async function write(key: string, prepare: Uint8Array | (() => Promise<Uint8Arra
     state.status = 'written'
   }
   catch (error) {
-    if (state.status === 'detecting') {
+    if (error instanceof DeviceSelectionCancelled) {
+      state.status = selectAgain ? 'connect' : ''
+    }
+    else if (!connected) {
+      state.status = 'connect'
+      console.warn('AmiiboLink connection failed', error)
+    }
+    else if (state.status === 'detecting') {
       state.status = 'detectionFailed'
     }
     else if (state.status === 'preparing') {
       state.status = 'prepareFailed'
-    }
-    else if (error instanceof DOMException && error.name === 'NotFoundError') {
-      state.status = ''
-    }
-    else if (error instanceof DOMException && error.name === 'SecurityError') {
-      state.status = 'connect'
     }
     else if (fileTransfer) {
       state.status = 'fileFailed'
