@@ -18,11 +18,19 @@ const file = shallowRef<{ name: string, data: Uint8Array }>()
 const input = ref<HTMLInputElement>()
 const error = ref('')
 const reading = ref(false)
+const transmitting = ref(false)
 const dismissed = ref(false)
 let mounted = true
 onBeforeUnmount(() => {
   mounted = false
 })
+
+const working = computed(() =>
+  reading.value
+  || transmitting.value
+  || (state.busy && active.value && (state.status === 'preparing' || state.status === 'detecting' || state.status === 'writing')),
+)
+const progressPercent = computed(() => state.total ? Math.min(100, Math.round((state.progress / state.total) * 100)) : 0)
 
 const showStatus = computed(() => {
   const hasMessage = Boolean(error.value || (active.value && state.status))
@@ -43,6 +51,16 @@ const label = computed(() => {
   return generates.value ? 'write' : 'importFile'
 })
 
+async function runWrite(prepare: Uint8Array | (() => Promise<Uint8Array>)) {
+  transmitting.value = true
+  try {
+    await write(key.value, prepare)
+  }
+  finally {
+    transmitting.value = false
+  }
+}
+
 function transmit() {
   if (reading.value || state.busy)
     return
@@ -54,11 +72,11 @@ function transmit() {
   const figure = props.figure
   if (generates.value && figure) {
     error.value = ''
-    void write(key.value, () => generateDump(figure))
+    void runWrite(() => generateDump(figure))
   }
   else if (continuing.value && file.value) {
     error.value = ''
-    void write(key.value, file.value.data)
+    void runWrite(file.value.data)
   }
   else {
     input.value?.click()
@@ -89,7 +107,7 @@ async function importFile(event: Event) {
       return
     }
     file.value = { name: selected.name, data }
-    void write(key.value, data)
+    void runWrite(data)
   }
   catch {
     error.value = 'importFailed'
@@ -141,17 +159,22 @@ async function importFile(event: Event) {
         <p v-else-if="state.status === 'preparing'" role="status">
           {{ t('preparingTag') }}
         </p>
-        <p v-else-if="state.status === 'writing'" role="status">
-          {{ state.total ? t('progress', { done: state.progress, total: state.total }) : t('writing') }}
-        </p>
+        <div v-else-if="state.status === 'writing'" class="write-progress" role="status">
+          <p>{{ state.total ? t('progress', { done: state.progress, total: state.total }) : t('writing') }}</p>
+          <div v-if="state.total" class="write-progress-track" aria-hidden="true">
+            <div class="write-progress-fill" :style="{ width: `${progressPercent}%` }" />
+          </div>
+        </div>
       </template>
     </div>
     <button
       class="button" :class="{ primary: figure }" type="button"
       :aria-label="!figure ? t(label) : undefined" :title="!figure ? t(label) : undefined"
+      :aria-busy="working || undefined"
       :disabled="reading || state.busy" @click="transmit"
     >
-      <span v-if="label === 'importFile'" class="i-lucide-upload" aria-hidden="true" />
+      <span v-if="working" class="i-lucide-loader-circle write-spinner" aria-hidden="true" />
+      <span v-else-if="label === 'importFile'" class="i-lucide-upload" aria-hidden="true" />
       <span v-else-if="!figure" class="i-lucide-send" aria-hidden="true" />
       <span :class="{ 'footer-tool-label': !figure }">{{ t(label) }}</span>
     </button>
