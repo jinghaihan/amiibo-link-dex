@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import { mkdir } from 'node:fs/promises'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import process from 'node:process'
+import { chromium } from 'playwright-core'
+import { createServer } from 'vite'
+
+const server = await createServer({ server: { host: '127.0.0.1', port: 0 } })
+await server.listen()
+const executablePath = process.env.DEX_CHROMIUM || [
+  join(homedir(), 'Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell'),
+  chromium.executablePath(),
+].find(path => existsSync(path))
+const browser = await chromium.launch({ executablePath, headless: true })
+try {
+  const page = await browser.newPage({ locale: 'en-US', viewport: { width: 1512, height: 982 } })
+  page.setDefaultTimeout(10_000)
+  await page.addInitScript(() => localStorage.setItem('dex.locale', 'en'))
+  await page.goto(server.resolvedUrls.local[0])
+  const checks = await page.evaluate(async () => {
+    const { loadCatalog } = await import('/src/domain/catalog.ts')
+    const { orderGameDetails, gameReleaseDate } = await import('/src/domain/game-order.ts')
+    const catalog = await loadCatalog()
+    const releaseData = (await import('/src/domain/game-releases.json')).default
+    const sourceKeys = new Set(Object.values(releaseData.sources).flat())
+    for (const [key, date] of Object.entries(releaseData.dates)) {
+      if (!catalog.games.some(game => `${game.platform}:${game.name}` === key) || !sourceKeys.has(key) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0, 10) !== date)
+        throw new Error(`Invalid or unsourced release date: ${key}`)
+    }
+    const record = (name, platform, hasDetails = true) => {
+      const index = catalog.games.findIndex(game => game.name === name && game.platform === platform)
+      if (index < 0)
+        throw new Error(`Missing test game: ${name}`)
+      return { index, game: catalog.games[index], hasDetails }
+    }
+    const botw = record('The Legend of Zelda: Breath of the Wild', 'Switch')
+    const totk = record('The Legend of Zelda: Tears of the Kingdom', 'Switch')
+    const edition = record('The Legend of Zelda: Breath of the Wild – Nintendo Switch 2 Edition', 'Switch 2')
+    const crossing = record('Animal Crossing: New Horizons – Nintendo Switch 2 Edition', 'Switch 2')
+    const unknown = { index: 999, game: { name: 'Unknown', platform: 'Switch' }, hasDetails: true }
+    const input = [unknown, botw, crossing, totk, edition]
+    const defaultOrder = orderGameDetails(input, catalog, null)
+    const seriesOrder = orderGameDetails(input, catalog, null, '塞尔达')
+    const undetailed = { ...crossing, hasDetails: false }
+    return {
+      defaultOrder: defaultOrder.map(item => item.game.name),
+      newestFirst: defaultOrder.slice(0, -1).every((item, index, list) => !index || gameReleaseDate(list[index - 1].game) >= gameReleaseDate(item.game)),
+      unknownLast: defaultOrder.at(-1) === unknown,
+      detailsFirst: orderGameDetails([undetailed, botw, unknown], catalog, null).at(-1) === undetailed,
+      seriesFirst: seriesOrder.slice(0, 3).every(item => item.game.gameSeries === 'The Legend of Zelda'),
+      gameFirst: orderGameDetails(input, catalog, botw.index)[0] === botw,
+      relatedSeriesNext: orderGameDetails(input, catalog, botw.index).slice(1, 3).every(item => item.game.gameSeries === 'The Legend of Zelda'),
+      rewardQueryUnchanged: orderGameDetails(input, catalog, null, '伊波娜').map(item => item.index).join() === defaultOrder.map(item => item.index).join(),
+      stable: orderGameDetails(input.toReversed(), catalog, null).map(item => item.index).join() === defaultOrder.map(item => item.index).join(),
+      untouched: input[0] === unknown,
+      dates: { botw: gameReleaseDate(botw.game), totk: gameReleaseDate(totk.game), edition: gameReleaseDate(edition.game), crossing: gameReleaseDate(crossing.game) },
+      covered: catalog.games.filter(game => gameReleaseDate(game)).length,
+      total: catalog.games.length,
+    }
+  })
+  for (const key of ['newestFirst', 'unknownLast', 'detailsFirst', 'seriesFirst', 'gameFirst', 'relatedSeriesNext', 'rewardQueryUnchanged', 'stable', 'untouched'])
+    assert.equal(checks[key], true, key)
+  assert.deepEqual(checks.dates, { botw: '2017-03-03', totk: '2023-05-12', edition: '2025-06-05', crossing: '2026-01-15' })
+  console.log('PASS: relevance, reward detail, version-specific release date, missing dates, stable ties, and no input mutation')
+  console.log(JSON.stringify({ coverage: `${checks.covered}/${checks.total}`, defaultOrder: checks.defaultOrder }))
+
+  const search = page.locator('.search-field input')
+  await search.fill('塞尔达')
+  await search.press('Enter')
+  await page.locator('[data-figure="0100000003540902"]').click()
+  const titles = () => page.locator('[data-detail] .game-detail > summary > span:first-child').allTextContents()
+  const series = await titles()
+  assert.match(series[0], /Zelda|Hyrule Warriors/)
+  const crossingIndex = series.findIndex(name => name.includes('Animal Crossing'))
+  const botwIndex = series.findIndex(name => name.includes('Breath of the Wild'))
+  const totkIndex = series.findIndex(name => name.includes('Tears of the Kingdom'))
+  assert.ok(botwIndex >= 0 && totkIndex >= 0 && crossingIndex > botwIndex && crossingIndex > totkIndex)
+  console.log('PASS: a Chinese series query prioritizes Zelda games in the actual drawer')
+
+  await page.getByRole('button', { name: 'Close details', exact: true }).click()
+  await search.fill('Breath of the Wild')
+  await page.getByRole('option', { name: /Breath of the Wild.*Switch/ }).first().click()
+  await page.locator('[data-figure="0100000003540902"]').click()
+  const selected = await titles()
+  assert.equal(selected[0].trim(), 'The Legend of Zelda: Breath of the Wild')
+  console.log('PASS: selecting the original game keeps that exact edition first after deduplication')
+  await mkdir(new URL('../.local/game-order/', import.meta.url), { recursive: true })
+  await page.screenshot({ path: new URL('../.local/game-order/selected-game.png', import.meta.url).pathname })
+}
+finally {
+  await browser.close()
+  await server.close()
+}

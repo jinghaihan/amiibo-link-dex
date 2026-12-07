@@ -121,7 +121,7 @@ async function closeDetail() {
           {{ t('more') }}
         </button>
       </section>
-      <FigureDetail v-if="selected" :figure="selected" :catalog="catalog" :game-index="game" @close="closeDetail">
+      <FigureDetail v-if="selected" :figure="selected" :catalog="catalog" :game-index="game" :query="query" @close="closeDetail">
         <FigureActions :key="figureKey(selected)" :figure="selected" />
       </FigureDetail>
     </div>

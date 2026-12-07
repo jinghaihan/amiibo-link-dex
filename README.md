@@ -25,6 +25,7 @@ Search by game or amiibo, see what each figure unlocks, and write amiibo data to
 - Zelda Wiki’s [Breath of the Wild](https://zeldawiki.wiki/wiki/Amiibo_in_Breath_of_the_Wild) and [Tears of the Kingdom](https://zeldawiki.wiki/wiki/Amiibo_in_Tears_of_the_Kingdom) drop tables for featured rewards and progression conditions, plus [Breath of the Wild](https://zeldawiki.wiki/wiki/Category:Breath_of_the_Wild_Sprites) and [Tears of the Kingdom](https://zeldawiki.wiki/wiki/Category:Tears_of_the_Kingdom_Sprites) item icons. [botw-totk-tracker](https://github.com/jinghaihan/botw-totk-tracker) and [nJOY](https://i-njoy.net/zdtk_54.html) for localized item names.
 - [Nookipedia](https://nookipedia.com/wiki/Amiibo#In_New_Horizons) for New Horizons amiibo effects and item icons, and [ACNH Spreadsheet](https://docs.google.com/spreadsheets/d/13d_LAJPlxMa_DubPTuirkIV4DERBMXbrWQsmSh8ReK4/edit) and its [translations](https://docs.google.com/spreadsheets/d/1MMbsvDfu59OY9YBEAfHhFJ6O8vRTllNFgMrX7RBZuyI/edit) for item prices and in-game names.
 - [Icônes](https://icones.js.org/) and [Geist](https://vercel.com/geist) for interaction and design references.
+- Wikipedia’s platform game lists and game articles for version-specific first release dates. Sources are recorded with the [release-date data](./src/domain/game-releases.json).
 
 Product imagery and game content belong to their respective rights holders. Catalog sources and third-party terms are documented in [sources.json](./public/catalogs/sources.json) and [NOTICE](./public/catalogs/NOTICE.txt).
 

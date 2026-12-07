@@ -12,6 +12,7 @@
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:writing": "node scripts/check-writing.mjs",
+    "test:game-order": "node scripts/check-game-order.mjs",
     "lint": "eslint .",
     "catalog": "node scripts/build-catalogs.mjs",
     "screenshots": "node scripts/screenshots.mjs"

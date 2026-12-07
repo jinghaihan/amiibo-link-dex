@@ -65,9 +65,9 @@ function seriesTerms(catalog: Catalog, name?: string) {
   return [name, ...Object.values(series?.names ?? {}), ...(series?.aliases ?? [])]
 }
 
-function findGameSeries(catalog: Catalog, text: string) {
+export function findGameSeries(catalog: Catalog, text: string) {
   return Object.entries(catalog.gameSeries ?? {}).find(([name]) =>
-    seriesTerms(catalog, name).some(term => normalize(term) === text),
+    seriesTerms(catalog, name).some(term => normalize(term) === normalize(text)),
   )
 }
 

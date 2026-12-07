@@ -1,0 +1,42 @@
+import type { Catalog, Game } from './catalog'
+import { findGameSeries, gameBase } from './catalog'
+import releases from './game-releases.json'
+
+interface GameDetail {
+  index: number
+  game: Game
+  hasDetails: boolean
+}
+
+export function gameReleaseDate(game: Game) {
+  const dates: Record<string, string> = releases.dates
+  return dates[`${game.platform}:${game.name}`] ?? ''
+}
+
+export function orderGameDetails<T extends GameDetail>(
+  records: T[],
+  catalog: Catalog,
+  gameIndex: number | null,
+  query = '',
+): T[] {
+  const selected = gameIndex === null ? undefined : catalog.games[gameIndex]
+  const series = selected?.gameSeries ?? findGameSeries(catalog, query)?.[0]
+  const rank = (record: T) => {
+    if (record.index === gameIndex)
+      return 0
+    if (selected && gameBase(record.game) === gameBase(selected))
+      return 1
+    if (series && record.game.gameSeries === series)
+      return 2
+    return 3
+  }
+
+  return [...records].sort((left, right) =>
+    rank(left) - rank(right)
+    || Number(right.hasDetails) - Number(left.hasDetails)
+    || gameReleaseDate(right.game).localeCompare(gameReleaseDate(left.game))
+    || left.game.name.localeCompare(right.game.name, 'en')
+    || left.game.platform.localeCompare(right.game.platform, 'en')
+    || left.index - right.index,
+  )
+}

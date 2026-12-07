@@ -5,12 +5,13 @@ import { useI18n } from 'vue-i18n'
 import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
 import { figureName, gameBase, gameName } from '../domain/catalog'
+import { orderGameDetails } from '../domain/game-order'
 import { newHorizons, newHorizonsRewards } from '../locales/acnh-rewards'
 import rewardImages from '../locales/reward-images.json'
 import { figureRewards, rewardName } from '../locales/rewards'
 import RewardRow from './reward-row.vue'
 
-const props = defineProps<{ figure: Figure, catalog: Catalog, gameIndex: number | null }>()
+const props = defineProps<{ figure: Figure, catalog: Catalog, gameIndex: number | null, query: string }>()
 defineEmits<{ close: [] }>()
 const { locale, t } = useI18n()
 const language = computed(() => locale.value as Locale)
@@ -19,8 +20,6 @@ const bellFormat = computed(() => new Intl.NumberFormat(language.value))
 const images: Record<string, Record<string, string>> = rewardImages
 const platformLogos = { 'Switch': switchLogo, 'Switch 2': switch2Logo, 'Wii U': undefined, '3DS': undefined }
 const records = computed(() => {
-  const selected = props.gameIndex === null ? undefined : props.catalog.games[props.gameIndex]
-  const selectedBase = selected && gameBase(selected)
   const seen = new Set<string>()
   const games = (props.figure.games ?? []).map(([index, ids]) => {
     const game = props.catalog.games[index]!
@@ -31,14 +30,9 @@ const records = computed(() => {
       const text = props.catalog.descriptions[description]
       return text ? [{ text, write }] : []
     })
-    return { index, game, base, verified, animalCrossing, effects, images: images[base], platformLogo: platformLogos[game.platform] }
+    return { index, game, base, verified, animalCrossing, effects, hasDetails: Boolean(verified || animalCrossing), images: images[base], platformLogo: platformLogos[game.platform] }
   })
-  games.sort((left, right) =>
-    Number(right.base === selectedBase) - Number(left.base === selectedBase)
-    || Number(Boolean(right.verified || right.animalCrossing)) - Number(Boolean(left.verified || left.animalCrossing))
-    || Number(right.game.platform === 'Switch') - Number(left.game.platform === 'Switch'),
-  )
-  return games.filter(({ base, verified, animalCrossing, effects }) => {
+  return orderGameDetails(games, props.catalog, props.gameIndex, props.query).filter(({ base, verified, animalCrossing, effects }) => {
     if (!verified && !animalCrossing && !effects.length)
       return false
     const key = verified || animalCrossing ? base : JSON.stringify([base, effects])
