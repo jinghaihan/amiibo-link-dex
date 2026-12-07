@@ -113,15 +113,27 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .empty-state { padding: 24px 0; color: var(--muted); }
 .show-more { margin: 18px auto; display: flex; }
 .footer-tools { position: fixed; left: var(--gutter); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; display: flex; align-items: center; gap: 8px; }
+.footer-tools :is(.locale-button, .device-manager-trigger, .global-write > .button) { box-shadow: 0 4px 16px #0009; }
 .write-popover { position: absolute; bottom: calc(100% + 8px); left: 0; width: min(360px, calc(100vw - 2 * var(--gutter))); padding: 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 8px 24px #0009; }
+.write-popover:has(.write-popover-close) { padding-inline-end: 36px; }
+.write-popover-close { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; }
 .write-popover p { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
 .write-popover p + p { margin-top: 7px; }
-.locale-button { min-height: 33px; display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--geist-background-100); padding: 5px 8px; border-radius: 6px; font-size: 12px; color: var(--muted); }
-.locale-button:hover { color: var(--geist-gray-1000); }
-.locale-button select { padding: 0; border: 0; background: transparent; cursor: pointer; }
+.locale-button { position: relative; min-height: 33px; display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; border-radius: 6px; font-size: 13px; color: var(--geist-gray-1000); }
+.locale-button:hover { background: var(--hover); }
+.locale-button:has(select:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.locale-button select { appearance: none; padding: 0 18px 0 0; border: 0; background: transparent; cursor: pointer; }
+.locale-button select:focus-visible { outline: none; }
+.locale-chevron { position: absolute; right: 8px; font-size: 13px; color: var(--muted); pointer-events: none; }
+@media (min-width: 781px) and (max-width: 960px) {
+  .with-detail ~ .footer-tools :is(.locale-button, .device-manager-trigger, .global-write > .button) { width: 36px; height: 36px; justify-content: center; padding: 0; font-size: 16px; }
+  .with-detail ~ .footer-tools :is(.footer-tool-label, .locale-chevron) { display: none; }
+  .with-detail ~ .footer-tools .locale-button select { position: absolute; inset: 0; width: 100%; padding: 0; opacity: 0; }
+  .with-detail ~ .footer-tools .write-popover { max-width: calc(100vw - 390px - 2 * var(--gutter) - 12px); }
+}
 @media (max-width: 780px) {
   :root { --gutter: 12px; }
-  .app { padding-bottom: calc(max(12px, env(safe-area-inset-bottom)) + 42px); }
+  .app { padding-bottom: calc(max(12px, env(safe-area-inset-bottom)) + 52px); }
   .search-brand { display: none; }
   .with-detail { grid-template-columns: minmax(0, 1fr); }
   .detail { inset-inline-start: var(--gutter); width: auto; box-shadow: 0 10px 40px #000c; }
@@ -129,11 +141,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
   .figure-card { min-height: 92px; padding: 8px; }
   .figure-card img { height: 68px; }
   .figure-name { font-size: 12px; }
-  .footer-tools :is(.locale-button, .device-manager-trigger, .global-write .button) { width: 33px; height: 33px; justify-content: center; padding: 0; font-size: 16px; }
-  .footer-tools .footer-tool-label { display: none; }
-  .footer-tools .locale-button { position: relative; }
-  .footer-tools .locale-button select { position: absolute; inset: 0; width: 100%; opacity: 0; }
-  .footer-tools .locale-button:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .footer-tools :is(.locale-button, .device-manager-trigger, .global-write > .button) { width: 40px; height: 40px; justify-content: center; padding: 0; font-size: 16px; }
+  .footer-tools :is(.footer-tool-label, .locale-chevron) { display: none; }
+  .footer-tools .locale-button select { position: absolute; inset: 0; width: 100%; padding: 0; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

@@ -143,6 +143,7 @@ async function closeDetail() {
         <select v-model="locale" :aria-label="t('language')">
           <option v-for="(name, code) in languages" :key="code" :value="code" :lang="code">{{ name }}</option>
         </select>
+        <span class="i-lucide-chevron-down locale-chevron" aria-hidden="true" />
       </label>
       <DeviceManager />
       <FigureActions />

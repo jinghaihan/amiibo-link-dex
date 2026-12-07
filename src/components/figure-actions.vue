@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Figure } from '../domain/catalog'
-import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { supportsWebBluetooth } from '../bluetooth/keychain'
 import { useKeychain } from '../composables/keychain-connection'
@@ -18,9 +18,22 @@ const file = shallowRef<{ name: string, data: Uint8Array }>()
 const input = ref<HTMLInputElement>()
 const error = ref('')
 const reading = ref(false)
+const dismissed = ref(false)
 let mounted = true
 onBeforeUnmount(() => {
   mounted = false
+})
+
+const showStatus = computed(() => {
+  const hasMessage = Boolean(error.value || (active.value && state.status))
+  if (props.figure)
+    return Boolean(device.value || hasMessage)
+  return !dismissed.value && hasMessage
+})
+
+watch([error, () => active.value ? state.status : ''], ([nextError, nextStatus]) => {
+  if (nextError || nextStatus)
+    dismissed.value = false
 })
 
 const continuing = computed(() => active.value && (state.status === 'connect' || state.status === 'fileFailed' || state.status === 'detectionFailed') && file.value)
@@ -33,6 +46,7 @@ const label = computed(() => {
 function transmit() {
   if (reading.value || state.busy)
     return
+  dismissed.value = false
   if (!supportsWebBluetooth()) {
     error.value = 'unsupportedBluetooth'
     return
@@ -58,6 +72,7 @@ async function importFile(event: Event) {
   if (!selected || reading.value || state.busy)
     return
   reading.value = true
+  dismissed.value = false
   file.value = undefined
   error.value = ''
   try {
@@ -88,7 +103,10 @@ async function importFile(event: Event) {
 <template>
   <div :class="figure ? 'detail-actions' : 'global-write'">
     <input v-if="!generates" ref="input" type="file" accept=".bin,application/octet-stream" hidden @change="importFile">
-    <div v-if="(figure && device) || error || (active && state.status)" :class="figure ? 'detail-status' : 'write-popover'">
+    <div v-if="showStatus" :class="figure ? 'detail-status' : 'write-popover'">
+      <button v-if="!figure && !reading && !state.busy" class="icon-button write-popover-close" type="button" :aria-label="t('dismiss')" @click="dismissed = true">
+        <span class="i-lucide-x" aria-hidden="true" />
+      </button>
       <span v-if="figure && device" class="write-target muted" :title="device.name || 'AmiiboLink'">
         {{ t('writeTarget', { name: device.name || 'AmiiboLink' }) }}
       </span>

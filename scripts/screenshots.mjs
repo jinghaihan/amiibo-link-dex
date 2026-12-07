@@ -161,7 +161,7 @@ try {
   await input.setInputFiles({ name: 'invalid.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(1) })
   const invalidFile = importer.getByRole('alert').filter({ hasText: 'Choose a 540-' })
   await invalidFile.waitFor()
-  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), importer.getByRole('button').click()])
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), importer.getByRole('button', { name: 'Import and write to keychain', exact: true }).click()])
   await chooser.setFiles([])
   await invalidFile.waitFor()
   if (await importer.getByText('first.bin', { exact: true }).isVisible())
