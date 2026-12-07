@@ -51,11 +51,11 @@ function disconnect() {
 }
 
 async function connect(saved?: SavedKeychain) {
+  disconnect()
   const connected: Keychain = await connectKeychain(() => {
     if (connectedDevice.value === connected)
       connectedDevice.value = undefined
   }, saved)
-  disconnect()
   connectedDevice.value = connected
   rememberDevice(connected, saved)
   return connected

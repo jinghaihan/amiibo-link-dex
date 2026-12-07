@@ -37,7 +37,17 @@ export function supportsFactoryReset(device: SavedKeychain) {
 
 export async function connectKeychain(onDisconnect: () => void, saved?: SavedKeychain): Promise<Keychain> {
   const device = await chooseDevice(saved)
-  return openKeychain(device, onDisconnect)
+  try {
+    return await openKeychain(device, onDisconnect)
+  }
+  catch (error) {
+    // The peripheral may still be releasing the previous connection. Retry only
+    // connection setup, before any AmiiboLink commands or tag data are sent.
+    if (!(error instanceof DOMException) || error.name !== 'NetworkError')
+      throw error
+    await new Promise(resolve => setTimeout(resolve, 500))
+    return openKeychain(device, onDisconnect)
+  }
 }
 
 async function chooseDevice(saved?: SavedKeychain) {
@@ -59,7 +69,9 @@ async function openKeychain(device: BluetoothDevice, onDisconnect: () => void): 
   try {
     await gatt.connect()
     const service = await gatt.getPrimaryService(SERVICE)
-    const [writer, reader] = await Promise.all([service.getCharacteristic(WRITE), service.getCharacteristic(NOTIFY)])
+    // Some platforms reject concurrent GATT discovery, especially on reconnect.
+    const writer = await service.getCharacteristic(WRITE)
+    const reader = await service.getCharacteristic(NOTIFY)
     await reader.startNotifications()
     device.addEventListener('gattserverdisconnected', onDisconnect, { once: true })
 

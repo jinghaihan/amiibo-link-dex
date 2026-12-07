@@ -21,7 +21,7 @@ const browser = await chromium.launch({ executablePath, headless: true })
 try {
   const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1200, height: 850 } })
   await context.addInitScript(() => {
-    const ble = window.__ble = { connects: 0, disconnects: 0, choices: 0, connected: false, packets: [], payload: [], mode: 3, fail: '', pending: false, earlyDisconnect: false }
+    const ble = window.__ble = { connects: 0, disconnects: 0, choices: 0, connected: false, packets: [], payload: [], mode: 3, fail: '', pending: false, earlyDisconnect: false, serialDiscovery: false }
     const device = Object.assign(new EventTarget(), { id: 'test-keychain', name: 'omllbolink' })
     const reader = Object.assign(new EventTarget(), { startNotifications: async () => {} })
     const respond = (bytes) => {
@@ -81,6 +81,10 @@ try {
       get connected() { return ble.connected },
       async connect() {
         ble.connects++
+        if (ble.fail === 'reconnect-once') {
+          ble.fail = ''
+          throw new DOMException('Connection failed for unknown reason', 'NetworkError')
+        }
         if (ble.fail === 'connect')
           throw new DOMException('Simulated connection failure', 'NetworkError')
         ble.connected = true
@@ -93,7 +97,19 @@ try {
         device.dispatchEvent(new Event('gattserverdisconnected'))
       },
       async getPrimaryService() {
-        return { getCharacteristic: async uuid => uuid.startsWith('6e400002') ? writer : reader }
+        let discovering = false
+        return { getCharacteristic: async (uuid) => {
+          if (ble.serialDiscovery && discovering)
+            throw new DOMException('GATT operation already in progress', 'NetworkError')
+          discovering = true
+          try {
+            await new Promise(resolve => setTimeout(resolve, 0))
+            return uuid.startsWith('6e400002') ? writer : reader
+          }
+          finally {
+            discovering = false
+          }
+        } }
       },
     }
     Object.defineProperty(navigator, 'bluetooth', {
@@ -147,13 +163,33 @@ try {
   assert.equal(first.payload.length, 540)
   assert.equal(Buffer.from(first.payload.slice(0x54, 0x5C)).toString('hex'), '0100000000040002')
   assert.equal(first.disconnects, 2)
+  // Remount the detail actions by choosing another figure, without refreshing.
+  const nextFigure = await page.locator('[data-figure]').evaluateAll(cards => cards.find(card => card.dataset.figure !== '0100000000040002').dataset.figure)
+  await page.locator(`[data-figure="${nextFigure}"]`).click()
+  await page.evaluate(() => {
+    window.__ble.serialDiscovery = true
+  })
   await write.click()
   await page.waitForFunction(() => window.__ble.disconnects === 3)
   await idle()
   const second = await page.evaluate(() => window.__ble)
   assert.equal(second.choices, 1, 'A remembered device must reconnect without another chooser')
+  assert.equal(Buffer.from(second.payload.slice(0x54, 0x5C)).toString('hex'), nextFigure, 'The next write must contain the newly selected amiibo')
   assert.notDeepEqual(second.payload, first.payload, 'A new tag should get a new UID and authentication data')
-  console.log('PASS: actual browser generation, 540-byte identity, repeat write, final acknowledgment before disconnect')
+  console.log('PASS: changing amiibo reconnects without a refresh or chooser, serializes GATT discovery, and writes the new identity')
+
+  await page.evaluate(() => {
+    window.__ble.fail = 'reconnect-once'
+  })
+  await write.click()
+  await detail.locator('.success').waitFor()
+  await idle()
+  const recovered = await page.evaluate(() => window.__ble)
+  assert.equal(recovered.connects, second.connects + 2, 'A transient reconnect failure should be retried before sending any commands')
+  assert.equal(recovered.choices, 1, 'Connection recovery must not open a new chooser')
+  const transferred = recovered.packets.slice(second.packets.length)
+  assert.equal(transferred.filter(packet => packet[0] === 0xAB && packet[1] === 0xAB).length, 1, 'Recovering a connection must send the tag only once')
+  console.log('PASS: a transient reconnect failure recovers in the same page before writing')
 
   await page.evaluate(() => {
     window.__ble.fail = 'write'
