@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Catalog, Figure, Locale } from '../domain/catalog'
-import { computed } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
@@ -14,6 +14,14 @@ import RewardRow from './reward-row.vue'
 const props = defineProps<{ figure: Figure, catalog: Catalog, gameIndex: number | null, query: string }>()
 defineEmits<{ close: [] }>()
 const { locale, t } = useI18n()
+const panel = ref<HTMLElement>()
+const body = ref<HTMLElement>()
+watch(() => props.figure, async () => {
+  await nextTick()
+  if (body.value)
+    body.value.scrollTop = 0
+  panel.value?.focus({ preventScroll: true })
+}, { immediate: true })
 const language = computed(() => locale.value as Locale)
 const orList = computed(() => new Intl.ListFormat(language.value, { type: 'disjunction' }))
 const bellFormat = computed(() => new Intl.NumberFormat(language.value))
@@ -45,7 +53,7 @@ const records = computed(() => {
 </script>
 
 <template>
-  <aside class="detail" aria-labelledby="detail-title" data-detail>
+  <aside ref="panel" class="detail" tabindex="-1" aria-labelledby="detail-title" data-detail>
     <div class="detail-header">
       <div class="detail-heading">
         <img :src="figure.image" alt="" decoding="async" class="detail-image" referrerpolicy="no-referrer">
@@ -57,7 +65,7 @@ const records = computed(() => {
         <span class="i-lucide-x" aria-hidden="true" />
       </button>
     </div>
-    <div class="detail-main">
+    <div ref="body" class="detail-main">
       <p v-if="!records.length" class="muted">
         {{ t('noEffects') }}
       </p>

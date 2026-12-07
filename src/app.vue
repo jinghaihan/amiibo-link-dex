@@ -57,13 +57,22 @@ async function load() {
 function onScroll() {
   scrolled.value = window.scrollY > 4
 }
+function onKeydown(event: KeyboardEvent) {
+  if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229 || !selected.value)
+    return
+  if (document.querySelector('dialog[open], [popover]:popover-open'))
+    return
+  void closeDetail()
+}
 onMounted(() => {
   void load()
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('keydown', onKeydown)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('keydown', onKeydown)
 })
 
 watch(more, (element, _, cleanup) => {
@@ -84,6 +93,7 @@ function select(option: Suggestion) {
     selected.value = undefined
   }
   else if (option.figure) {
+    trigger.value = document.querySelector<HTMLElement>('.search-field input') ?? undefined
     selected.value = option.figure
   }
 }
@@ -99,7 +109,7 @@ async function closeDetail() {
 </script>
 
 <template>
-  <main class="app" @keydown.esc="selected && closeDetail()">
+  <main class="app">
     <CatalogSearch
       v-model="query" :options="suggestions" :active-game="currentGame && gameName(currentGame, language)"
       :count="catalog ? results.length : undefined" :scrolled="scrolled"
