@@ -61,7 +61,7 @@ const records = computed(() => {
       <p v-if="!records.length" class="muted">
         {{ t('noEffects') }}
       </p>
-      <details v-for="(record, index) in records" :key="record.index" class="game-detail" :open="record.verified || (record.animalCrossing && gameIndex === null) || index === 0 ? true : undefined">
+      <details v-for="(record, index) in records" :key="record.index" class="game-detail" :open="gameIndex !== null ? index === 0 : Boolean(record.verified || record.animalCrossing || index === 0)">
         <summary>
           <span>{{ gameName(record.game, language) }}</span>
           <span v-if="record.platformLogo" class="game-platform game-platform-brand">
