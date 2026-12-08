@@ -182,7 +182,7 @@ try {
   const second = await page.evaluate(() => window.__ble)
   assert.equal(second.choices, 1, 'A remembered device must reconnect without another chooser')
   assert.equal(Buffer.from(second.payload.slice(0x54, 0x5C)).toString('hex'), nextFigure, 'The next write must contain the newly selected amiibo')
-  assert.notDeepEqual(second.payload, first.payload, 'A new tag should get a new UID and authentication data')
+  assert.notDeepEqual(second.payload.slice(0, 8), first.payload.slice(0, 8), 'Different figures should have independent UIDs')
   console.log('PASS: changing amiibo reconnects without a refresh or chooser, serializes GATT discovery, and writes the new identity')
 
   await page.evaluate(() => {
@@ -192,6 +192,7 @@ try {
   await detail.locator('.success').waitFor()
   await idle()
   const recovered = await page.evaluate(() => window.__ble)
+  assert.deepEqual(recovered.payload.slice(0, 8), second.payload.slice(0, 8), 'Writing the same figure again must reuse its saved UID')
   assert.equal(recovered.connects, second.connects + 2, 'A transient reconnect failure should be retried before sending any commands')
   assert.equal(recovered.choices, 1, 'Connection recovery must not open a new chooser')
   const transferred = recovered.packets.slice(second.packets.length)
@@ -276,6 +277,22 @@ try {
   await manager.getByRole('button', { name: 'Close device management', exact: true }).click()
   console.log('PASS: selection does not hold a connection; mode changes reconnect, disconnect, and roll back on failure')
 
+  // Reload and generate the first figure again through the actual UI.
+  const reloadPage = await context.newPage()
+  await reloadPage.goto(base)
+  await reloadPage.locator('[data-figure="0100000000040002"]').click()
+  await reloadPage.locator('[data-detail]').getByRole('button', { name: 'Write to keychain', exact: true }).click()
+  await reloadPage.locator('[data-detail] .success').waitFor()
+  const reloaded = await reloadPage.evaluate(() => window.__ble)
+  assert.deepEqual(reloaded.payload.slice(0, 8), first.payload.slice(0, 8), 'The first figure must retain its UID in a new page')
+  await reloadPage.reload()
+  await reloadPage.locator('[data-figure="0100000000040002"]').click()
+  await reloadPage.locator('[data-detail]').getByRole('button', { name: 'Write to keychain', exact: true }).click()
+  await reloadPage.locator('[data-detail] .success').waitFor()
+  assert.deepEqual(await reloadPage.evaluate(() => window.__ble.payload.slice(0, 8)), first.payload.slice(0, 8), 'A reload must retain the same UID')
+  await reloadPage.close()
+  console.log('PASS: saved figure UIDs survive repeat writes, switching figures, opening a new page, and reloading')
+
   // A fresh page has no in-memory key cache. Reproduce the deployed HTML fallback.
   const broken = await context.newPage()
   await broken.route('**/key_retail.bin', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><html>SPA fallback</html>' }))
@@ -289,6 +306,61 @@ try {
   console.log('PASS: missing generation asset produces a recoverable error and releases Bluetooth')
 
   if (server) {
+    const storageState = await context.storageState()
+    const restoredContext = await browser.newContext({ storageState })
+    try {
+      const restoredPage = await restoredContext.newPage()
+      await restoredPage.goto(base)
+      const restored = await restoredPage.evaluate(async () => {
+        const { generateDump } = await import('/src/domain/generate-dump.ts')
+        const first = await generateDump({ id: '0100000000040002' })
+        const normalized = await generateDump({ id: '0100000000040002', variant: '00000000' })
+        const variant = await generateDump({ id: '0100000000040002', variant: '01000000' })
+        const repeatedVariant = await generateDump({ id: '0100000000040002', variant: '01000000' })
+        const setItem = Storage.prototype.setItem
+        let rejected = false
+        Storage.prototype.setItem = () => {
+          throw new DOMException('Storage full', 'QuotaExceededError')
+        }
+        try {
+          await generateDump({ id: '0000000000000002' })
+        }
+        catch {
+          rejected = true
+        }
+        finally {
+          Storage.prototype.setItem = setItem
+        }
+        return {
+          uid: Array.from(first.slice(0, 8)),
+          normalized: Array.from(normalized.slice(0, 8)),
+          variant: Array.from(variant.slice(0, 8)),
+          repeatedVariant: Array.from(repeatedVariant.slice(0, 8)),
+          rejected,
+        }
+      })
+      assert.deepEqual(restored.uid, first.payload.slice(0, 8), 'Restoring browser storage in a new context must preserve the UID')
+      assert.deepEqual(restored.normalized, restored.uid, 'An omitted variant and the zero variant represent the same tag')
+      assert.notDeepEqual(restored.variant, restored.uid, 'Different variants must have independent UIDs')
+      assert.deepEqual(restored.repeatedVariant, restored.variant)
+      assert.equal(restored.rejected, true, 'A failed storage write must not silently generate an unsaved identity')
+      const concurrentPage = await restoredContext.newPage()
+      await concurrentPage.goto(base)
+      const generateConcurrent = async () => {
+        const { generateDump } = await import('/src/domain/generate-dump.ts')
+        return Array.from((await generateDump({ id: '0abcdef000000002' })).slice(0, 8))
+      }
+      const [left, right] = await Promise.all([
+        restoredPage.evaluate(generateConcurrent),
+        concurrentPage.evaluate(generateConcurrent),
+      ])
+      assert.deepEqual(left, right, 'Concurrent first generation in two tabs must produce the same saved UID')
+    }
+    finally {
+      await restoredContext.close()
+    }
+    console.log('PASS: UIDs survive a restored browser session and concurrent tabs, variants remain independent, and unavailable storage prevents an unsaved identity')
+
     // Exercise the 2K failure and connection cancellation paths in the same real browser runtime.
     const result = await page.evaluate(async () => {
       const { useKeychain } = await import('/src/composables/keychain-connection.ts')

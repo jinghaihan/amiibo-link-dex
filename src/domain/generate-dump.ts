@@ -110,12 +110,29 @@ function fromHex(hex: string) {
   return Uint8Array.from(hex.match(/.{2}/g) ?? [], pair => Number.parseInt(pair, 16))
 }
 
+async function savedUid(figure: Pick<Figure, 'id' | 'variant'>) {
+  const storageKey = `dex.uid:${figure.id.toLowerCase()}:${(figure.variant || '00000000').toLowerCase()}`
+  const getOrCreate = () => {
+    const stored = localStorage.getItem(storageKey)
+    if (stored !== null) {
+      if (!/^04[\da-f]{12}$/i.test(stored))
+        throw new Error('Invalid saved amiibo UID')
+      return fromHex(stored)
+    }
+    const uid = crypto.getRandomValues(new Uint8Array(7))
+    uid[0] = 0x04
+    localStorage.setItem(storageKey, Array.from(uid, byte => byte.toString(16).padStart(2, '0')).join(''))
+    return uid
+  }
+  // Two tabs generating the same figure for the first time must share one UID.
+  return navigator.locks ? navigator.locks.request(storageKey, getOrCreate) : getOrCreate()
+}
+
 export async function generateDump(figure: Pick<Figure, 'id' | 'variant'>) {
   if (!canGenerate(figure) || (figure.variant && !/^[\da-f]{8}$/i.test(figure.variant)))
     throw new Error('Unsupported amiibo tag format')
   const key = await loadKey()
-  const uid = crypto.getRandomValues(new Uint8Array(7))
-  uid[0] = 0x04
+  const uid = await savedUid(figure)
   const [u0, u1, u2, u3, u4, u5, u6] = uid
   const plain = new Uint8Array(TAG_BYTES)
   plain.set([u0, u1, u2, 0x88 ^ u0 ^ u1 ^ u2, u3, u4, u5, u6], 0x1D4)

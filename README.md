@@ -11,7 +11,7 @@ Search by game or amiibo, see what each figure unlocks, and write amiibo data to
 ## Features
 
 - Search figures and compatible games from one field and see rewards and scan conditions by game.
-- Generate standard NTAG215 data in your browser. Import local `.bin` files for amiibo outside the catalog.
+- Generate standard NTAG215 data in your browser and keep each figure’s identity between writes. Import local `.bin` files for amiibo outside the catalog.
 - Write NTAG215 data to compatible AmiiboLink keychains. Send 2,048-byte files using Pixl.js File Transfer on compatible firmware.
 - Remember keychains, change their operating modes, and restore factory settings on supported devices. Bluetooth disconnects after each operation.
 - Use the interface in English, Simplified Chinese, Traditional Chinese, Japanese, or Korean, with official localized names where available.
