@@ -9,7 +9,7 @@ const sources = {
   labels: 'https://raw.githubusercontent.com/solosky/pixl.js/main/fw/data/amiidb_amiibo.csv',
   fighters: 'https://www.smashbros.com/assets_v2/data/fighter.json',
 }
-const folder = new URL('../apps/web/public/catalogs/', import.meta.url)
+const folder = new URL('../packages/data/catalogs/', import.meta.url)
 const platforms = { gamesSwitch2: 'Switch 2', gamesSwitch: 'Switch', gamesWiiU: 'Wii U', games3DS: '3DS' }
 
 async function download(name, url) {

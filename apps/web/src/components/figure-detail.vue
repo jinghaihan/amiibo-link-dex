@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import type { Catalog, Figure, Locale } from '../domain/catalog'
+import type { Catalog, Figure, Locale } from '@amiibo-link/core'
+import { figureDetails, figureName, gameName } from '@amiibo-link/core'
+import { rewardName } from '@amiibo-link/data'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
-import { figureName, gameBase, gameName, matchingRewardGames } from '../domain/catalog'
-import { orderGameDetails } from '../domain/game-order'
-import { newHorizons, newHorizonsRewards } from '../locales/acnh-rewards'
-import rewardImages from '../locales/reward-images.json'
-import { figureRewards, rewardName } from '../locales/rewards'
 import FigureDisplay from './figure-display.vue'
 import RewardRow from './reward-row.vue'
 
@@ -26,44 +23,8 @@ watch(() => props.figure, async () => {
 const language = computed(() => locale.value as Locale)
 const orList = computed(() => new Intl.ListFormat(language.value, { type: 'disjunction' }))
 const bellFormat = computed(() => new Intl.NumberFormat(language.value))
-const images: Record<string, Record<string, string>> = rewardImages
 const platformLogos = { 'Switch': switchLogo, 'Switch 2': switch2Logo, 'Wii U': undefined, '3DS': undefined }
-const records = computed(() => {
-  const seen = new Set<string>()
-  const rewardGames = matchingRewardGames(props.catalog, props.figure, props.query)
-  const compatible = props.figure.games ?? []
-  const games = (props.scoped ? compatible.filter(([index]) => index === props.gameIndex) : compatible).map(([index, ids]) => {
-    const game = props.catalog.games[index]!
-    const base = gameBase(game)
-    const animalCrossing = base === newHorizons ? newHorizonsRewards(props.figure.id) : undefined
-    const verified = figureRewards(props.figure.id, base)
-    const effects = ids.flatMap(([description, write]) => {
-      const text = props.catalog.descriptions[description]
-      return text ? [{ text, write }] : []
-    })
-    return {
-      index,
-      game,
-      base,
-      verified,
-      animalCrossing,
-      effects,
-      matchesReward: rewardGames.has(base),
-      hasDetails: Boolean(verified || animalCrossing),
-      images: images[base],
-      platformLogo: platformLogos[game.platform],
-    }
-  })
-  return orderGameDetails(games, props.catalog, props.gameIndex, props.query).filter(({ base, verified, animalCrossing, effects }) => {
-    if (!verified && !animalCrossing && !effects.length)
-      return false
-    const key = verified || animalCrossing ? base : JSON.stringify([base, effects])
-    if (seen.has(key))
-      return false
-    seen.add(key)
-    return true
-  })
-})
+const records = computed(() => figureDetails(props))
 </script>
 
 <template>
@@ -86,8 +47,8 @@ const records = computed(() => {
       <component :is="scoped ? 'section' : 'details'" v-for="(record, index) in records" :key="record.index" class="game-detail" :open="scoped ? undefined : gameIndex !== null ? index === 0 : Boolean(record.verified || record.animalCrossing || index === 0)">
         <summary v-if="!scoped">
           <span>{{ gameName(record.game, language) }}</span>
-          <span v-if="record.platformLogo" class="game-platform game-platform-brand">
-            <img :src="record.platformLogo" :alt="`Nintendo ${record.game.platform}`" :title="`Nintendo ${record.game.platform}`">
+          <span v-if="platformLogos[record.game.platform]" class="game-platform game-platform-brand">
+            <img :src="platformLogos[record.game.platform]" :alt="`Nintendo ${record.game.platform}`" :title="`Nintendo ${record.game.platform}`">
           </span>
           <span v-else class="game-platform">{{ record.game.platform }}</span>
           <span class="i-lucide-chevron-down game-chevron" aria-hidden="true" />

@@ -1,5 +1,5 @@
+import { tagBytes } from '@amiibo-link/core'
 import { ecb } from '@noble/ciphers/aes.js'
-import { tagBytes } from '../domain/dump'
 
 export type Protocol = 'v1' | 'v2'
 export type DeviceMode = 'infiniteManual' | 'sequential' | 'readWrite' | 'infiniteAuto'

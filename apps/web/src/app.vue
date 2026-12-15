@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import type { Catalog, Figure, Locale, Suggestion } from './domain/catalog'
+import type { Catalog, Figure, Locale, Suggestion } from '@amiibo-link/core'
+import { figureKey, figureName, filterLibrary, gameLibrary, gameName, gameSuggestions, searchFigures } from '@amiibo-link/core'
+import { languages } from '@amiibo-link/data'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CatalogSearch from './components/catalog-search.vue'
@@ -8,9 +10,7 @@ import FigureActions from './components/figure-actions.vue'
 import FigureDetail from './components/figure-detail.vue'
 import FigureDisplay from './components/figure-display.vue'
 import GameLibrary from './components/game-library.vue'
-import { figureKey, figureName, gameName, gameSuggestions, loadCatalog, searchFigures } from './domain/catalog'
-import { filterLibrary, gameLibrary } from './domain/game-library'
-import { languages } from './locales/languages'
+import { loadCatalog } from './domain/catalog'
 
 const { locale, t } = useI18n()
 const language = computed(() => locale.value as Locale)

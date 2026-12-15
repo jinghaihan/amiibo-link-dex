@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import type { Locale } from '../domain/catalog'
-import type { LibraryGame } from '../domain/game-library'
+import type { LibraryGame, Locale } from '@amiibo-link/core'
+import { gameName } from '@amiibo-link/core'
 import { useI18n } from 'vue-i18n'
 import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
-import { gameName } from '../domain/catalog'
 
 defineProps<{ games: LibraryGame[] }>()
 const { locale, t } = useI18n()

@@ -1,6 +1,6 @@
 import type { Catalog, Figure, Game } from './catalog'
+import { gameCovers as covers } from '@amiibo-link/data'
 import { gameBase, matchGame, normalize } from './catalog'
-import covers from './game-covers.json'
 import { gameReleaseDate } from './game-order'
 
 const featured = ['The Legend of Zelda', 'Animal Crossing', 'Splatoon', 'Xenoblade', 'Fire Emblem', 'Super Mario', 'Kirby', 'Metroid', 'Monster Hunter']

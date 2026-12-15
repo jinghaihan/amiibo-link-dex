@@ -1,0 +1,10 @@
+{
+  "name": "@amiibo-link/data",
+  "type": "module",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./catalog.json": "./catalogs/catalog.json"
+  }
+}

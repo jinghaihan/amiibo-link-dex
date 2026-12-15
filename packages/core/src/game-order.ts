@@ -1,6 +1,6 @@
 import type { Catalog, Game } from './catalog'
+import { gameReleases as releases } from '@amiibo-link/data'
 import { findGameSeries, gameBase } from './catalog'
-import releases from './game-releases.json'
 
 interface GameDetail {
   index: number

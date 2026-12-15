@@ -1,4 +1,4 @@
-import { dumpIdentity, TAG_2K_BYTES } from '../domain/dump'
+import { dumpIdentity, TAG_2K_BYTES } from '@amiibo-link/core'
 
 export type FileExchange = (packet: Uint8Array<ArrayBuffer>) => Promise<Uint8Array>
 

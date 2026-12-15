@@ -1,11 +1,10 @@
-import type { Catalog } from '../src/domain/catalog'
+import type { Catalog } from '@amiibo-link/core'
 import { readFileSync } from 'node:fs'
+import { disambiguateNames, figureName, gameName, gameSuggestions, searchFigures } from '@amiibo-link/core'
+import { figureRewards, newHorizons, newHorizonsRewards, rewardName } from '@amiibo-link/data'
 import { describe, expect, it } from 'vitest'
-import { disambiguateNames, figureName, gameName, gameSuggestions, searchFigures } from '../src/domain/catalog'
-import { newHorizons, newHorizonsRewards } from '../src/locales/acnh-rewards'
-import { figureRewards, rewardName } from '../src/locales/rewards'
 
-const catalog: Catalog = JSON.parse(readFileSync(new URL('../public/catalogs/catalog.json', import.meta.url), 'utf8'))
+const catalog: Catalog = JSON.parse(readFileSync(new URL(import.meta.resolve('@amiibo-link/data/catalog.json')), 'utf8'))
 
 describe('amiibo catalog', () => {
   it('distinguishes the Dread and Prime 4 Samus scan rewards', () => {

@@ -15,7 +15,9 @@
     "@fontsource-variable/geist": "catalog:frontend",
     "@noble/ciphers": "catalog:frontend",
     "vue": "catalog:frontend",
-    "vue-i18n": "catalog:frontend"
+    "vue-i18n": "catalog:frontend",
+    "@amiibo-link/core": "workspace:*",
+    "@amiibo-link/data": "workspace:*"
   },
   "devDependencies": {
     "@octohash/vite-config": "catalog:dev",

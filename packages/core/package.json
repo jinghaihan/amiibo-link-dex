@@ -1,0 +1,13 @@
+{
+  "name": "@amiibo-link/core",
+  "type": "module",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./dump": "./src/dump.ts"
+  },
+  "dependencies": {
+    "@amiibo-link/data": "workspace:*"
+  }
+}

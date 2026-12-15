@@ -1,6 +1,5 @@
+import { messages, preferredLocale } from '@amiibo-link/data'
 import { createI18n } from 'vue-i18n'
-import { preferredLocale } from '../locales/languages'
-import { messages } from '../locales/messages'
 
 const stored = localStorage.getItem('dex.locale')
 

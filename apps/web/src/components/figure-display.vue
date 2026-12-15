@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Figure } from '../domain/catalog'
+import type { Figure } from '@amiibo-link/core'
 import { ref } from 'vue'
 
 defineProps<{ figure: Figure, eager?: boolean }>()

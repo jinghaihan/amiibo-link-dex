@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { Suggestion } from '../domain/catalog'
-import type { LibraryGame } from '../domain/game-library'
+import type { LibraryGame, Suggestion } from '@amiibo-link/core'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import amiiboLogo from '../assets/amiibo-logo.svg'

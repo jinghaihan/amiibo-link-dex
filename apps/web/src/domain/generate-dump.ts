@@ -1,5 +1,5 @@
-import type { Figure } from './catalog'
-import { TAG_BYTES } from './dump'
+import type { Figure } from '@amiibo-link/core'
+import { TAG_BYTES } from '@amiibo-link/core'
 
 // Tag layout and authentication follow amiitool. The blank tag template follows amiitool-rs.
 // https://github.com/socram8888/amiitool and https://github.com/TheDrawingCoder-Gamer/amiitool-rs

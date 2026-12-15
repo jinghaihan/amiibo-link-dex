@@ -9,7 +9,7 @@
     "dev": "pnpm --filter @amiibo-link/web run dev",
     "build": "pnpm --filter @amiibo-link/web run build",
     "preview": "pnpm --filter @amiibo-link/web run preview",
-    "typecheck": "pnpm --filter @amiibo-link/web run typecheck",
+    "typecheck": "tsc -p packages && tsc && pnpm --filter @amiibo-link/web run typecheck",
     "test": "vitest run",
     "test:writing": "pnpm --filter @amiibo-link/web run test:writing",
     "test:game-order": "pnpm --filter @amiibo-link/web run test:game-order",

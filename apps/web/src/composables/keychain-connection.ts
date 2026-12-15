@@ -1,10 +1,10 @@
 import type { Keychain, SavedKeychain } from '../bluetooth/keychain'
 import type { DeviceMode, Protocol } from '../bluetooth/protocol'
+import { TAG_2K_BYTES } from '@amiibo-link/core'
 import { computed, reactive, shallowRef } from 'vue'
 import { connectKeychain, DeviceSelectionCancelled, selectKeychain, supportsFactoryReset, supportsWebBluetooth } from '../bluetooth/keychain'
 import { writePixlDump } from '../bluetooth/pixl-transfer'
 import { resetKeychain, setDeviceMode, writeTag } from '../bluetooth/protocol'
-import { TAG_2K_BYTES } from '../domain/dump'
 
 const storageKey = 'dex.keychains'
 const protocolKey = (id: string) => `dex.protocol:${id}`

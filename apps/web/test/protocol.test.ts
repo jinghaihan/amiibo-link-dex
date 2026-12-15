@@ -1,7 +1,7 @@
+import { dumpIdentity, matchesFigure, tagBytes } from '@amiibo-link/core'
 import { describe, expect, it } from 'vitest'
 import { writePixlDump } from '../src/bluetooth/pixl-transfer'
 import { acknowledgment, decodePacket, encodePacket, identifyAmiiboLink, reportedMode, resetKeychain, setDeviceMode, writeTag } from '../src/bluetooth/protocol'
-import { dumpIdentity, matchesFigure, tagBytes } from '../src/domain/dump'
 
 describe('amiiboLink write', () => {
   it('keeps the card ID in the raw tag and only sends the 540-byte payload', () => {

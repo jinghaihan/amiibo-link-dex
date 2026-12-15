@@ -21,9 +21,8 @@ try {
   await page.goto(server.resolvedUrls.local[0])
   const checks = await page.evaluate(async () => {
     const { loadCatalog } = await import('/src/domain/catalog.ts')
-    const { orderGameDetails, gameReleaseDate } = await import('/src/domain/game-order.ts')
+    const { orderGameDetails, gameReleaseDate, gameReleases: releaseData } = await import('/test/browser.ts')
     const catalog = await loadCatalog()
-    const releaseData = (await import('/src/domain/game-releases.json')).default
     const sourceKeys = new Set(Object.values(releaseData.sources).flat())
     for (const [key, date] of Object.entries(releaseData.dates)) {
       if (!catalog.games.some(game => `${game.platform}:${game.name}` === key) || !sourceKeys.has(key) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0, 10) !== date)
