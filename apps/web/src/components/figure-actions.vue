@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { Figure } from '@amiibo-link/core'
-import { dumpIdentity, figureKey, matchesFigure } from '@amiibo-link/core'
+import { canGenerate, dumpIdentity, figureKey, matchesFigure } from '@amiibo-link/core'
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { supportsWebBluetooth } from '../bluetooth/keychain'
 import { useKeychain } from '../composables/keychain-connection'
-import { canGenerate, generateDump } from '../domain/generate-dump'
+import { generateDump } from '../domain/generate-dump'
 
 const props = defineProps<{ figure?: Figure }>()
 const { t } = useI18n()
