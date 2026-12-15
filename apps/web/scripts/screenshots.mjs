@@ -14,7 +14,7 @@ const executablePath = process.env.DEX_CHROMIUM || [
 ].find(path => existsSync(path))
 const destination = process.env.DEX_SCREENSHOT_DIR
   ? pathToFileURL(`${resolve(process.env.DEX_SCREENSHOT_DIR)}/`)
-  : new URL('../assets/', import.meta.url)
+  : new URL('../../../assets/', import.meta.url)
 await mkdir(destination, { recursive: true })
 
 const browser = await chromium.launch({ executablePath, headless: true, timeout: 10_000 })

@@ -1,0 +1,29 @@
+{
+  "name": "@amiibo-link/web",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/check-generation-key.mjs && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test:writing": "node scripts/check-writing.mjs",
+    "test:game-order": "node scripts/check-game-order.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "catalog:frontend",
+    "@noble/ciphers": "catalog:frontend",
+    "vue": "catalog:frontend",
+    "vue-i18n": "catalog:frontend"
+  },
+  "devDependencies": {
+    "@octohash/vite-config": "catalog:dev",
+    "@types/web-bluetooth": "catalog:dev",
+    "playwright-core": "catalog:dev",
+    "vite": "catalog:dev",
+    "vue-tsc": "catalog:dev",
+    "@iconify-json/lucide": "catalog:frontend",
+    "unocss": "catalog:frontend"
+  }
+}

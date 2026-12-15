@@ -1,14 +1,21 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022"
+    ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "types": ["vite/client", "node", "web-bluetooth"],
+    "types": [
+      "node"
+    ],
     "strict": true,
     "noUnusedLocals": true,
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "test", "*.config.ts"]
+  "include": [
+    "vitest.config.ts",
+    "packages/*/test"
+  ]
 }

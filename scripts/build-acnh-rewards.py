@@ -82,7 +82,7 @@ def find_collection(row):
 
 
 def build(data, translations):
-    catalog = json.loads((ROOT / "public/catalogs/catalog.json").read_text())
+    catalog = json.loads((ROOT / "apps/web/public/catalogs/catalog.json").read_text())
     game_indices = {
         index for index, game in enumerate(catalog["games"])
         if game["name"].startswith("Animal Crossing: New Horizons")
@@ -176,7 +176,7 @@ def build(data, translations):
             for collection, items in promotions.items()
         },
     }
-    output = ROOT / "src/locales/acnh-rewards.json"
+    output = ROOT / "apps/web/src/locales/acnh-rewards.json"
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(entries)} amiibo, {len(used_actors)} characters, {sum(map(len, promotions.values()))} collaboration items")
 

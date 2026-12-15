@@ -262,8 +262,8 @@ try {
   await page.waitForFunction(before => window.__ble.disconnects > before, beforeMode)
   await idle()
   assert.equal(await manager.locator('select').inputValue(), 'sequential')
-  await mkdir(new URL('../.local/write-qa/fixed/', import.meta.url), { recursive: true })
-  await page.screenshot({ path: new URL('../.local/write-qa/fixed/device-manager.png', import.meta.url).pathname })
+  await mkdir(new URL('../../../.local/write-qa/fixed/', import.meta.url), { recursive: true })
+  await page.screenshot({ path: new URL('../../../.local/write-qa/fixed/device-manager.png', import.meta.url).pathname })
   await page.evaluate(() => {
     window.__ble.fail = 'mode'
   })

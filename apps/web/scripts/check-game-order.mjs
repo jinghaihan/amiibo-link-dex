@@ -110,8 +110,8 @@ try {
   const selected = await titles()
   assert.equal(selected[0].trim(), 'The Legend of Zelda: Breath of the Wild')
   console.log('PASS: selecting the original game keeps that exact edition first after deduplication')
-  await mkdir(new URL('../.local/game-order/', import.meta.url), { recursive: true })
-  await page.screenshot({ path: new URL('../.local/game-order/selected-game.png', import.meta.url).pathname })
+  await mkdir(new URL('../../../.local/game-order/', import.meta.url), { recursive: true })
+  await page.screenshot({ path: new URL('../../../.local/game-order/selected-game.png', import.meta.url).pathname })
 
   await page.locator('.catalog-views a[href="#games"]').click()
   await page.locator('.game-card').first().waitFor()

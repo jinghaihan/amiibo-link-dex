@@ -1,5 +1,8 @@
 minimumReleaseAge: 0
-packages: []
+
+packages:
+  - 'apps/*'
+  - 'packages/*'
 
 allowBuilds:
   '@swc/core': true
