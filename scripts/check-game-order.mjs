@@ -33,13 +33,13 @@ try {
       const index = catalog.games.findIndex(game => game.name === name && game.platform === platform)
       if (index < 0)
         throw new Error(`Missing test game: ${name}`)
-      return { index, game: catalog.games[index], hasDetails }
+      return { index, game: catalog.games[index], matchesReward: false, hasDetails }
     }
     const botw = record('The Legend of Zelda: Breath of the Wild', 'Switch')
     const totk = record('The Legend of Zelda: Tears of the Kingdom', 'Switch')
     const edition = record('The Legend of Zelda: Breath of the Wild – Nintendo Switch 2 Edition', 'Switch 2')
     const crossing = record('Animal Crossing: New Horizons – Nintendo Switch 2 Edition', 'Switch 2')
-    const unknown = { index: 999, game: { name: 'Unknown', platform: 'Switch' }, hasDetails: true }
+    const unknown = { index: 999, game: { name: 'Unknown', platform: 'Switch' }, matchesReward: false, hasDetails: true }
     const input = [unknown, botw, crossing, totk, edition]
     const defaultOrder = orderGameDetails(input, catalog, null)
     const seriesOrder = orderGameDetails(input, catalog, null, '塞尔达')
@@ -52,7 +52,6 @@ try {
       seriesFirst: seriesOrder.slice(0, 3).every(item => item.game.gameSeries === 'The Legend of Zelda'),
       gameFirst: orderGameDetails(input, catalog, botw.index)[0] === botw,
       relatedSeriesNext: orderGameDetails(input, catalog, botw.index).slice(1, 3).every(item => item.game.gameSeries === 'The Legend of Zelda'),
-      rewardQueryUnchanged: orderGameDetails(input, catalog, null, '伊波娜').map(item => item.index).join() === defaultOrder.map(item => item.index).join(),
       stable: orderGameDetails(input.toReversed(), catalog, null).map(item => item.index).join() === defaultOrder.map(item => item.index).join(),
       untouched: input[0] === unknown,
       dates: { botw: gameReleaseDate(botw.game), totk: gameReleaseDate(totk.game), edition: gameReleaseDate(edition.game), crossing: gameReleaseDate(crossing.game) },
@@ -60,17 +59,42 @@ try {
       total: catalog.games.length,
     }
   })
-  for (const key of ['newestFirst', 'unknownLast', 'detailsFirst', 'seriesFirst', 'gameFirst', 'relatedSeriesNext', 'rewardQueryUnchanged', 'stable', 'untouched'])
+  for (const key of ['newestFirst', 'unknownLast', 'detailsFirst', 'seriesFirst', 'gameFirst', 'relatedSeriesNext', 'stable', 'untouched'])
     assert.equal(checks[key], true, key)
   assert.deepEqual(checks.dates, { botw: '2017-03-03', totk: '2023-05-12', edition: '2025-06-05', crossing: '2026-01-15' })
   console.log('PASS: relevance, reward detail, version-specific release date, missing dates, stable ties, and no input mutation')
   console.log(JSON.stringify({ coverage: `${checks.covered}/${checks.total}`, defaultOrder: checks.defaultOrder }))
 
   const search = page.locator('.search-field input')
+  const titles = () => page.locator('[data-detail] .game-detail > summary > span:first-child').allTextContents()
+  for (const [query, id] of [['神兽兵装', ''], ['伊波娜', '0100000000040002'], ['Epona', '01000000034d0902']]) {
+    await search.fill(query)
+    await search.press('Enter')
+    const cards = page.locator(id ? `[data-figure="${id}"]` : '[data-figure]')
+    const count = id ? 1 : 4
+    assert.equal(await cards.count(), count)
+    for (let i = 0; i < count; i++) {
+      await cards.nth(i).click()
+      const top = (await titles()).slice(0, 2)
+      assert.ok(top.some(name => name.includes('Breath of the Wild')), `${query}: ${top}`)
+      assert.ok(top.some(name => name.includes('Tears of the Kingdom')), `${query}: ${top}`)
+      await page.locator('.detail-close').click()
+    }
+  }
+  console.log('PASS: matching rewards put both Zelda titles first on all four Champions and both Links')
+
+  for (const [query, title] of [['阴影之镜的布料', 'Tears of the Kingdom'], ['海拉鲁赛手服', 'Mario Kart 8 Deluxe']]) {
+    await search.fill(query)
+    await search.press('Enter')
+    await page.locator('[data-figure="0100000000040002"]').click()
+    assert.ok((await titles())[0].includes(title), query)
+    await page.locator('.detail-close').click()
+  }
+  console.log('PASS: the same figure prioritizes different games for different rewards')
+
   await search.fill('塞尔达')
   await search.press('Enter')
   await page.locator('[data-figure="0100000003540902"]').click()
-  const titles = () => page.locator('[data-detail] .game-detail > summary > span:first-child').allTextContents()
   const series = await titles()
   assert.match(series[0], /Zelda|Hyrule Warriors/)
   const crossingIndex = series.findIndex(name => name.includes('Animal Crossing'))

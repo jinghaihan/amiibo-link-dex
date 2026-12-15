@@ -86,14 +86,14 @@ interface SearchEntry {
   rewards: Map<string, string[]>
 }
 
-const searchIndexes = new WeakMap<Catalog, Map<Figure, SearchEntry>>()
+const searchIndexes = new WeakMap<Catalog, Map<string, SearchEntry>>()
 
 function searchIndex(catalog: Catalog) {
   const cached = searchIndexes.get(catalog)
   if (cached)
     return cached
 
-  const index = new Map<Figure, SearchEntry>()
+  const index = new Map<string, SearchEntry>()
   const normalized = new Map<string, string>()
   const gameTitles = catalog.games.map(gameBase)
   for (const figure of catalog.figures) {
@@ -130,10 +130,29 @@ function searchIndex(catalog: Catalog) {
       ...Object.values(figure.displayLabels ?? {}),
       ...(figure.aliases ?? []),
     ].join(' '))
-    index.set(figure, { text, rewards: byGame })
+    index.set(figureKey(figure), { text, rewards: byGame })
   }
   searchIndexes.set(catalog, index)
   return index
+}
+
+function matchesReward(names: string[], words: string[]) {
+  return names.some(name => includesWords(name, words))
+}
+
+export function matchingRewardGames(catalog: Catalog, figure: Figure, query: string) {
+  const games = new Set<string>()
+  const text = normalize(query)
+  if (!text)
+    return games
+
+  const words = text.split(/\s+/)
+  const rewards = searchIndex(catalog).get(figureKey(figure))?.rewards
+  for (const [game, names] of rewards ?? []) {
+    if (matchesReward(names, words))
+      games.add(game)
+  }
+  return games
 }
 
 export function searchFigures(catalog: Catalog, query: string, gameIndex: number | null) {
@@ -165,12 +184,10 @@ export function searchFigures(catalog: Catalog, query: string, gameIndex: number
     if (gameIndex !== null && !related)
       continue
 
-    const entry = index?.get(figure)
+    const entry = index?.get(figureKey(figure))
     const nameMatch = entry && includesWords(entry.text, words)
     const rewardNames = title ? [entry?.rewards.get(title) ?? []] : entry?.rewards.values()
-    const rewardMatch = !nameMatch && rewardNames && Array.from(rewardNames).some(names =>
-      names.some(name => includesWords(name, words)),
-    )
+    const rewardMatch = !nameMatch && rewardNames && Array.from(rewardNames).some(names => matchesReward(names, words))
 
     if (nameMatch)
       nameMatches.push(figure)

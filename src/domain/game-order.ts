@@ -5,6 +5,7 @@ import releases from './game-releases.json'
 interface GameDetail {
   index: number
   game: Game
+  matchesReward: boolean
   hasDetails: boolean
 }
 
@@ -26,9 +27,11 @@ export function orderGameDetails<T extends GameDetail>(
       return 0
     if (selected && gameBase(record.game) === gameBase(selected))
       return 1
-    if (series && record.game.gameSeries === series)
+    if (record.matchesReward)
       return 2
-    return 3
+    if (series && record.game.gameSeries === series)
+      return 3
+    return 4
   }
 
   return [...records].sort((left, right) =>

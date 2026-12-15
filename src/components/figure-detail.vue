@@ -4,7 +4,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
-import { figureName, gameBase, gameName } from '../domain/catalog'
+import { figureName, gameBase, gameName, matchingRewardGames } from '../domain/catalog'
 import { orderGameDetails } from '../domain/game-order'
 import { newHorizons, newHorizonsRewards } from '../locales/acnh-rewards'
 import rewardImages from '../locales/reward-images.json'
@@ -29,6 +29,7 @@ const images: Record<string, Record<string, string>> = rewardImages
 const platformLogos = { 'Switch': switchLogo, 'Switch 2': switch2Logo, 'Wii U': undefined, '3DS': undefined }
 const records = computed(() => {
   const seen = new Set<string>()
+  const rewardGames = matchingRewardGames(props.catalog, props.figure, props.query)
   const games = (props.figure.games ?? []).map(([index, ids]) => {
     const game = props.catalog.games[index]!
     const base = gameBase(game)
@@ -38,7 +39,18 @@ const records = computed(() => {
       const text = props.catalog.descriptions[description]
       return text ? [{ text, write }] : []
     })
-    return { index, game, base, verified, animalCrossing, effects, hasDetails: Boolean(verified || animalCrossing), images: images[base], platformLogo: platformLogos[game.platform] }
+    return {
+      index,
+      game,
+      base,
+      verified,
+      animalCrossing,
+      effects,
+      matchesReward: rewardGames.has(base),
+      hasDetails: Boolean(verified || animalCrossing),
+      images: images[base],
+      platformLogo: platformLogos[game.platform],
+    }
   })
   return orderGameDetails(games, props.catalog, props.gameIndex, props.query).filter(({ base, verified, animalCrossing, effects }) => {
     if (!verified && !animalCrossing && !effects.length)
