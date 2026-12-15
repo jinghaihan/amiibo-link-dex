@@ -1,10 +1,7 @@
-import type { Catalog } from '@amiibo-link/core'
-import { readFileSync } from 'node:fs'
 import { disambiguateNames, figureName, gameName, gameSuggestions, searchFigures } from '@amiibo-link/core'
 import { figureRewards, newHorizons, newHorizonsRewards, rewardName } from '@amiibo-link/data'
+import catalog from '@amiibo-link/data/catalog.json'
 import { describe, expect, it } from 'vitest'
-
-const catalog: Catalog = JSON.parse(readFileSync(new URL(import.meta.resolve('@amiibo-link/data/catalog.json')), 'utf8'))
 
 describe('amiibo catalog', () => {
   it('distinguishes the Dread and Prime 4 Samus scan rewards', () => {

@@ -1,4 +1,5 @@
 export * from './acnh-rewards'
+export type * from './catalog'
 export { default as gameCovers } from './game-covers.json'
 export { default as gameReleases } from './game-releases.json'
 export * from './languages'

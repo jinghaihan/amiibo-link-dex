@@ -1,33 +1,7 @@
-import type { Locale } from '@amiibo-link/data'
+import type { Catalog, Figure, Game, Locale, LocalizedNames } from '@amiibo-link/data'
 import { figureRewards, languages, newHorizons, newHorizonsFigureNames, newHorizonsRewards } from '@amiibo-link/data'
 
-export type { Locale } from '@amiibo-link/data'
-type Platform = 'Switch 2' | 'Switch' | 'Wii U' | '3DS'
-type LocalizedNames = Partial<Record<Locale, string>>
-interface GameSeries { names?: LocalizedNames, aliases: string[], games: string[] }
-export interface Game { name: string, platform: Platform, gameSeries?: string, names?: LocalizedNames, aliases?: string[] }
-export interface Figure {
-  id: string
-  variant?: string
-  name: string
-  character: string
-  series: string
-  gameSeries?: string
-  type: string
-  names?: LocalizedNames
-  aliases?: string[]
-  image: string
-  displayLabels?: Partial<Record<Locale, string>>
-  games?: [number, [number, boolean][]][]
-}
-
-export interface Catalog {
-  figures: Figure[]
-  games: Game[]
-  descriptions: string[]
-  seriesNames?: Record<string, LocalizedNames>
-  gameSeries?: Record<string, GameSeries>
-}
+export type { Catalog, Figure, Game, Locale } from '@amiibo-link/data'
 export interface Suggestion { key: string, kind: 'game' | 'figure', label: string, subtitle?: string, game?: number, figure?: Figure }
 
 const catalogLocales = Object.keys(languages) as Locale[]
@@ -272,7 +246,9 @@ export function disambiguateNames(figures: Figure[], seriesNames: Record<string,
   }
 }
 
-export function prepareCatalog(result: Catalog) {
+export function prepareCatalog(source: Catalog): Catalog {
+  // Bundled catalogs are shared module instances. Keep their raw order and names intact.
+  const result = { ...source, figures: source.figures.map(figure => ({ ...figure })) }
   for (const figure of result.figures) {
     if (figure.series !== 'Animal Crossing')
       continue

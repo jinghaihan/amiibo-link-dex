@@ -1,9 +1,7 @@
-import type { Catalog } from '@amiibo-link/core'
-import { readFileSync } from 'node:fs'
 import { filterLibrary, gameLibrary, searchFigures } from '@amiibo-link/core'
+import catalog from '@amiibo-link/data/catalog.json'
 import { describe, expect, it } from 'vitest'
 
-const catalog: Catalog = JSON.parse(readFileSync(new URL(import.meta.resolve('@amiibo-link/data/catalog.json')), 'utf8'))
 const library = gameLibrary(catalog)
 
 describe('game library', () => {
