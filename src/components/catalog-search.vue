@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import type { Suggestion } from '../domain/catalog'
+import type { LibraryGame } from '../domain/game-library'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import amiiboLogo from '../assets/amiibo-logo.svg'
 
-const props = defineProps<{ options: Suggestion[], activeGame?: string, count?: number, scrolled?: boolean }>()
+const props = defineProps<{ browsing: boolean, scoped?: LibraryGame, options: Suggestion[], activeGame?: string, count?: number, scrolled?: boolean }>()
 const emit = defineEmits<{ select: [option: Suggestion], submit: [], clearGame: [] }>()
 const query = defineModel<string>({ required: true })
 const { locale, t } = useI18n()
+const placeholder = computed(() => t(props.browsing ? 'searchGames' : props.scoped ? 'searchInGame' : 'search'))
 const numberFormat = computed(() => new Intl.NumberFormat(locale.value))
 const showSuggestions = ref(false)
 const activeKey = ref<string>()
@@ -40,7 +42,7 @@ async function keydown(event: KeyboardEvent) {
   if (event.isComposing || event.keyCode === 229)
     return
 
-  if (event.key === 'Backspace' && !query.value && props.activeGame) {
+  if (event.key === 'Backspace' && !query.value && props.activeGame && !props.scoped) {
     event.preventDefault()
     emit('clearGame')
     return
@@ -85,17 +87,22 @@ async function keydown(event: KeyboardEvent) {
 
 <template>
   <div class="search-shell" :class="{ 'search-shell-scrolled': scrolled }">
+    <a v-if="scoped" href="#games" class="game-back" :aria-label="t('backToGames')" :title="t('backToGames')">
+      <span class="i-lucide-arrow-left" aria-hidden="true" />
+      <img v-if="scoped.cover" :src="scoped.cover" alt="" referrerpolicy="no-referrer" @error="($event.target as HTMLImageElement).hidden = true">
+      <span class="game-chip-label">{{ activeGame }}</span>
+    </a>
     <div class="search-field" @click="input?.focus()">
-      <span class="search-brand">
+      <span v-if="!scoped" class="search-brand">
         <img :src="amiiboLogo" alt="amiibo" width="86" height="20">
       </span>
       <span class="i-lucide-search search-icon" aria-hidden="true" />
-      <button v-if="activeGame" class="game-chip" type="button" :aria-label="t('clearGame')" :title="activeGame" @click.stop="emit('clearGame'); input?.focus()">
+      <button v-if="activeGame && !scoped" class="game-chip" type="button" :aria-label="t('clearGame')" :title="activeGame" @click.stop="emit('clearGame'); input?.focus()">
         <span class="game-chip-label">{{ activeGame }}</span>
         <span class="i-lucide-x" aria-hidden="true" />
       </button>
       <input
-        ref="input" v-model="query" :placeholder="t('search')" :aria-label="t('search')" role="combobox"
+        ref="input" v-model="query" :placeholder="placeholder" :aria-label="placeholder" role="combobox"
         autocomplete="off" enterkeyhint="search" spellcheck="false"
         aria-autocomplete="list" aria-controls="suggestions" :aria-expanded="expanded"
         :aria-activedescendant="expanded && activeIndex >= 0 ? `suggestion-${activeIndex}` : undefined"
@@ -106,7 +113,15 @@ async function keydown(event: KeyboardEvent) {
       </button>
       <span v-if="count !== undefined" class="search-count muted">{{ numberFormat.format(count) }}</span>
     </div>
-    <ul v-show="expanded" id="suggestions" class="suggestions" role="listbox" :aria-label="t('search')">
+    <nav v-if="!scoped" class="catalog-views">
+      <a href="#amiibo" :aria-current="!browsing ? 'page' : undefined" :aria-label="t('figures')" :title="t('figures')">
+        <span class="i-lucide-box" aria-hidden="true" /><span>{{ t('figures') }}</span>
+      </a>
+      <a href="#games" :aria-current="browsing ? 'page' : undefined" :aria-label="t('games')" :title="t('games')">
+        <span class="i-lucide-gamepad-2" aria-hidden="true" /><span>{{ t('games') }}</span>
+      </a>
+    </nav>
+    <ul v-show="expanded" id="suggestions" class="suggestions" role="listbox" :aria-label="placeholder">
       <li
         v-for="(option, index) in options" :id="`suggestion-${index}`" :key="option.key"
         class="suggestion" :class="{ 'suggestion-selected': option.key === activeKey }"

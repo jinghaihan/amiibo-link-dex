@@ -50,7 +50,7 @@ export function figureName(figure: Figure, locale: Locale) {
   return figure.displayLabels?.[locale] ?? figure.names?.[locale] ?? figure.name
 }
 
-function normalize(value: string) {
+export function normalize(value: string) {
   return value.normalize('NFKD').toLowerCase().replace(/\p{Diacritic}/gu, '').trim()
 }
 
@@ -71,7 +71,7 @@ export function findGameSeries(catalog: Catalog, text: string) {
   )
 }
 
-function matchGame(catalog: Catalog, game: Game, words: string[]) {
+export function matchGame(catalog: Catalog, game: Game, words: string[]) {
   const text = normalize([
     game.name,
     ...Object.values(game.names ?? {}),
@@ -155,7 +155,7 @@ export function matchingRewardGames(catalog: Catalog, figure: Figure, query: str
   return games
 }
 
-export function searchFigures(catalog: Catalog, query: string, gameIndex: number | null) {
+export function searchFigures(catalog: Catalog, query: string, gameIndex: number | null, exactEdition = false) {
   const text = normalize(query)
   if (gameIndex === null && !text)
     return { figures: catalog.figures, suggestions: [] }
@@ -171,7 +171,7 @@ export function searchFigures(catalog: Catalog, query: string, gameIndex: number
   const words = text.split(/\s+/)
   const games = new Set<number>()
   for (const [index, game] of catalog.games.entries()) {
-    if (gameIndex === null ? matchGame(catalog, game, words) : gameBase(game) === title)
+    if (gameIndex === null ? matchGame(catalog, game, words) : exactEdition ? index === gameIndex : gameBase(game) === title)
       games.add(index)
   }
 

@@ -16,6 +16,8 @@ declare module 'vue' {
     FieldSelect: typeof import('./../components/field-select.vue')['default']
     FigureActions: typeof import('./../components/figure-actions.vue')['default']
     FigureDetail: typeof import('./../components/figure-detail.vue')['default']
+    FigureDisplay: typeof import('./../components/figure-display.vue')['default']
+    GameLibrary: typeof import('./../components/game-library.vue')['default']
     RewardRow: typeof import('./../components/reward-row.vue')['default']
   }
 }

@@ -1,6 +1,10 @@
 export const messages = {
   'en': {
     search: 'Search games, amiibo, or rewards…',
+    searchGames: 'Search games or series…',
+    searchInGame: 'Search amiibo or rewards…',
+    backToGames: 'Back to games',
+    noGames: 'No games match your search.',
     games: 'Games',
     figures: 'amiibo',
     clearGame: 'Clear game filter',
@@ -239,6 +243,10 @@ export const messages = {
   },
   'zh-Hans': {
     search: '搜索游戏、amiibo 或奖励…',
+    searchGames: '搜索游戏或系列…',
+    searchInGame: '搜索 amiibo 或奖励…',
+    backToGames: '返回游戏库',
+    noGames: '没有找到匹配的游戏。',
     games: '游戏',
     figures: 'amiibo',
     clearGame: '清除游戏筛选',
@@ -477,6 +485,10 @@ export const messages = {
   },
   'zh-Hant': {
     search: '搜尋遊戲、amiibo 或獎勵…',
+    searchGames: '搜尋遊戲或系列…',
+    searchInGame: '搜尋 amiibo 或獎勵…',
+    backToGames: '返回遊戲庫',
+    noGames: '找不到符合的遊戲。',
     games: '遊戲',
     figures: 'amiibo',
     clearGame: '清除遊戲篩選',
@@ -715,6 +727,10 @@ export const messages = {
   },
   'ja': {
     search: 'ゲーム・amiibo・特典を検索…',
+    searchGames: 'ゲーム・シリーズを検索…',
+    searchInGame: 'amiibo・特典を検索…',
+    backToGames: 'ゲーム一覧に戻る',
+    noGames: '該当するゲームはありません。',
     games: 'ゲーム',
     figures: 'amiibo',
     clearGame: 'ゲームの絞り込みを解除',
@@ -953,6 +969,10 @@ export const messages = {
   },
   'ko': {
     search: '게임, amiibo 또는 보상 검색…',
+    searchGames: '게임 또는 시리즈 검색…',
+    searchInGame: 'amiibo 또는 보상 검색…',
+    backToGames: '게임 목록으로 돌아가기',
+    noGames: '검색 결과가 없습니다.',
     games: '게임',
     figures: 'amiibo',
     clearGame: '게임 필터 해제',

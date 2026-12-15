@@ -112,6 +112,38 @@ try {
   console.log('PASS: selecting the original game keeps that exact edition first after deduplication')
   await mkdir(new URL('../.local/game-order/', import.meta.url), { recursive: true })
   await page.screenshot({ path: new URL('../.local/game-order/selected-game.png', import.meta.url).pathname })
+
+  await page.locator('.catalog-views a[href="#games"]').click()
+  await page.locator('.game-card').first().waitFor()
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    const aligned = await page.locator('.game-card').evaluateAll((cards) => {
+      const rows = new Map()
+      for (const card of cards) {
+        const { top } = card.getBoundingClientRect()
+        const y = card.querySelector('.game-meta').getBoundingClientRect().top
+        if (rows.has(top) && Math.abs(rows.get(top) - y) > 0.5)
+          return false
+        rows.set(top, y)
+      }
+      return rows.size > 1 && document.documentElement.scrollWidth <= window.innerWidth
+    })
+    assert.ok(aligned, `Check game card alignment at ${width}px`)
+  }
+
+  await search.fill('塞尔达')
+  await page.locator('.game-card').filter({ hasText: 'Tears of the Kingdom' }).click()
+  await page.locator('.game-back').waitFor()
+  await search.fill('神兽兵装')
+  await search.press('Enter')
+  assert.equal(await page.locator('[data-figure]').count(), 4)
+  await page.locator('[data-figure]').first().click()
+  await page.locator('[data-detail] section.game-detail .reward-list').waitFor()
+  assert.equal(await page.locator('[data-detail] .game-detail').count(), 1)
+  await page.locator('.game-back').click()
+  await page.locator('.game-card').first().waitFor()
+  assert.equal(await search.inputValue(), '塞尔达')
+  console.log('PASS: aligned game cards, isolated rewards, and library search restoration')
 }
 finally {
   await browser.close()

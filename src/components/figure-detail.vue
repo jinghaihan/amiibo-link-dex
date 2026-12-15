@@ -9,9 +9,10 @@ import { orderGameDetails } from '../domain/game-order'
 import { newHorizons, newHorizonsRewards } from '../locales/acnh-rewards'
 import rewardImages from '../locales/reward-images.json'
 import { figureRewards, rewardName } from '../locales/rewards'
+import FigureDisplay from './figure-display.vue'
 import RewardRow from './reward-row.vue'
 
-const props = defineProps<{ figure: Figure, catalog: Catalog, gameIndex: number | null, query: string }>()
+const props = defineProps<{ scoped: boolean, figure: Figure, catalog: Catalog, gameIndex: number | null, query: string }>()
 defineEmits<{ close: [] }>()
 const { locale, t } = useI18n()
 const panel = ref<HTMLElement>()
@@ -30,7 +31,8 @@ const platformLogos = { 'Switch': switchLogo, 'Switch 2': switch2Logo, 'Wii U': 
 const records = computed(() => {
   const seen = new Set<string>()
   const rewardGames = matchingRewardGames(props.catalog, props.figure, props.query)
-  const games = (props.figure.games ?? []).map(([index, ids]) => {
+  const compatible = props.figure.games ?? []
+  const games = (props.scoped ? compatible.filter(([index]) => index === props.gameIndex) : compatible).map(([index, ids]) => {
     const game = props.catalog.games[index]!
     const base = gameBase(game)
     const animalCrossing = base === newHorizons ? newHorizonsRewards(props.figure.id) : undefined
@@ -65,10 +67,10 @@ const records = computed(() => {
 </script>
 
 <template>
-  <aside ref="panel" class="detail" tabindex="-1" aria-labelledby="detail-title" data-detail>
+  <aside ref="panel" class="detail" :class="{ 'detail-scoped': scoped }" tabindex="-1" aria-labelledby="detail-title" data-detail>
     <div class="detail-header">
       <div class="detail-heading">
-        <img :src="figure.image" alt="" decoding="async" class="detail-image" referrerpolicy="no-referrer">
+        <FigureDisplay :figure="figure" eager />
         <h1 id="detail-title">
           {{ figureName(figure, language) }}
         </h1>
@@ -81,8 +83,8 @@ const records = computed(() => {
       <p v-if="!records.length" class="muted">
         {{ t('noEffects') }}
       </p>
-      <details v-for="(record, index) in records" :key="record.index" class="game-detail" :open="gameIndex !== null ? index === 0 : Boolean(record.verified || record.animalCrossing || index === 0)">
-        <summary>
+      <component :is="scoped ? 'section' : 'details'" v-for="(record, index) in records" :key="record.index" class="game-detail" :open="scoped ? undefined : gameIndex !== null ? index === 0 : Boolean(record.verified || record.animalCrossing || index === 0)">
+        <summary v-if="!scoped">
           <span>{{ gameName(record.game, language) }}</span>
           <span v-if="record.platformLogo" class="game-platform game-platform-brand">
             <img :src="record.platformLogo" :alt="`Nintendo ${record.game.platform}`" :title="`Nintendo ${record.game.platform}`">
@@ -148,7 +150,7 @@ const records = computed(() => {
           </li>
         </ul>
         <a v-if="record.verified" class="source-link" :href="record.verified.url" target="_blank" rel="noopener noreferrer">{{ t('source') }} <span class="i-lucide-arrow-up-right" aria-hidden="true" /></a>
-      </details>
+      </component>
     </div>
     <slot />
   </aside>

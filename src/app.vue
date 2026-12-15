@@ -1,33 +1,48 @@
 <script setup lang="ts">
 import type { Catalog, Figure, Locale, Suggestion } from './domain/catalog'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CatalogSearch from './components/catalog-search.vue'
 import DeviceManager from './components/device-manager.vue'
 import FigureActions from './components/figure-actions.vue'
 import FigureDetail from './components/figure-detail.vue'
+import FigureDisplay from './components/figure-display.vue'
+import GameLibrary from './components/game-library.vue'
 import { figureKey, figureName, gameName, gameSuggestions, loadCatalog, searchFigures } from './domain/catalog'
+import { filterLibrary, gameLibrary } from './domain/game-library'
 import { languages } from './locales/languages'
 
 const { locale, t } = useI18n()
 const language = computed(() => locale.value as Locale)
 const catalog = shallowRef<Catalog>()
 const failed = ref(false)
-const query = ref('')
+const route = ref(location.hash)
+const library = computed(() => catalog.value ? gameLibrary(catalog.value) : [])
+const scoped = computed(() => route.value.startsWith('#games/') ? library.value.find(entry => entry.href === route.value) : undefined)
+const browsing = computed(() => route.value === '#games' || (route.value.startsWith('#games/') && !scoped.value))
+const queries = reactive({ games: '', scoped: '', figures: '' })
+const view = computed(() => browsing.value ? 'games' : scoped.value ? 'scoped' : 'figures')
+const query = computed({
+  get: () => queries[view.value],
+  set: (text: string) => { queries[view.value] = text },
+})
+const visibleGames = computed(() => catalog.value ? filterLibrary(catalog.value, library.value, queries.games) : [])
+let libraryScroll = 0
 const game = ref<number | null>(null)
 const selected = ref<Figure>()
 const shown = ref(72)
 const scrolled = ref(false)
 const trigger = ref<HTMLElement>()
 const more = ref<HTMLElement>()
-const currentGame = computed(() => game.value === null ? undefined : catalog.value?.games[game.value])
-const search = computed(() => catalog.value ? searchFigures(catalog.value, query.value, game.value) : undefined)
+const gameIndex = computed(() => scoped.value?.index ?? game.value)
+const currentGame = computed(() => gameIndex.value === null ? undefined : catalog.value?.games[gameIndex.value])
+const search = computed(() => catalog.value && !browsing.value ? searchFigures(catalog.value, query.value, gameIndex.value, Boolean(scoped.value)) : undefined)
 const results = computed(() => search.value?.figures ?? [])
 const suggestions = computed<Suggestion[]>(() => {
-  if (!catalog.value || !query.value.trim())
+  if (browsing.value || !catalog.value || !query.value.trim())
     return []
   return [
-    ...(game.value === null ? gameSuggestions(catalog.value, query.value, language.value) : []),
+    ...(gameIndex.value === null ? gameSuggestions(catalog.value, query.value, language.value) : []),
     ...(search.value?.suggestions ?? []).map(figure => ({
       key: `figure:${figureKey(figure)}`,
       kind: 'figure' as const,
@@ -37,7 +52,7 @@ const suggestions = computed<Suggestion[]>(() => {
   ]
 })
 
-watch([query, game], () => {
+watch([query, route, game], () => {
   shown.value = 72
 })
 watch(locale, (value) => {
@@ -54,8 +69,20 @@ async function load() {
     failed.value = true
   }
 }
+async function onNavigate() {
+  const previous = scoped.value
+  route.value = location.hash
+  selected.value = undefined
+  queries.scoped = ''
+  await nextTick()
+  window.scrollTo(0, browsing.value ? libraryScroll : 0)
+  if (previous && browsing.value)
+    document.querySelector<HTMLElement>(`.game-card[href="${previous.href}"]`)?.focus({ preventScroll: true })
+}
 function onScroll() {
   scrolled.value = window.scrollY > 4
+  if (browsing.value)
+    libraryScroll = window.scrollY
 }
 function onKeydown(event: KeyboardEvent) {
   if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229 || !selected.value)
@@ -68,10 +95,12 @@ onMounted(() => {
   void load()
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('hashchange', onNavigate)
   window.addEventListener('keydown', onKeydown)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('hashchange', onNavigate)
   window.removeEventListener('keydown', onKeydown)
 })
 
@@ -111,8 +140,9 @@ async function closeDetail() {
 <template>
   <main class="app">
     <CatalogSearch
-      v-model="query" :options="suggestions" :active-game="currentGame && gameName(currentGame, language)"
-      :count="catalog ? results.length : undefined" :scrolled="scrolled"
+      v-model="query" :options="suggestions" :active-game="!browsing && currentGame ? gameName(currentGame, language) : undefined"
+      :browsing="browsing" :scoped="scoped"
+      :count="catalog ? (browsing ? visibleGames.length : results.length) : undefined" :scrolled="scrolled"
       @select="select" @submit="selected = undefined" @clear-game="game = null"
     />
     <p v-if="failed" class="empty-state">
@@ -123,6 +153,7 @@ async function closeDetail() {
     <p v-else-if="!catalog" role="status" class="empty-state">
       {{ t('loading') }}
     </p>
+    <GameLibrary v-else-if="browsing" :games="visibleGames" />
     <div v-else class="workspace" :class="{ 'with-detail': selected }">
       <section class="collection" :aria-label="t('figures')">
         <p v-if="!results.length" role="status" class="empty-state">
@@ -135,15 +166,18 @@ async function closeDetail() {
             :aria-pressed="Boolean(selected && figureKey(selected) === figureKey(figure))"
             :data-figure="figureKey(figure)" @click="openFigure(figure, $event)"
           >
-            <span class="figure-name">{{ figureName(figure, language) }}</span>
-            <img :src="figure.image" alt="" :loading="index < 24 ? 'eager' : 'lazy'" decoding="async" referrerpolicy="no-referrer">
+            <FigureDisplay :figure="figure" :eager="index < 24" />
+            <span class="figure-caption">
+              <span class="figure-name" :title="figureName(figure, language)">{{ figureName(figure, language) }}</span>
+            </span>
           </button>
         </div>
         <button v-if="shown < results.length" ref="more" type="button" class="button show-more" @click="shown += 72">
           {{ t('more') }}
         </button>
       </section>
-      <FigureDetail v-if="selected" :figure="selected" :catalog="catalog" :game-index="game" :query="query" @close="closeDetail">
+      <button v-if="scoped && selected" type="button" class="detail-backdrop" :aria-label="t('close')" tabindex="-1" @click="closeDetail" />
+      <FigureDetail v-if="selected" :figure="selected" :catalog="catalog" :game-index="gameIndex" :scoped="Boolean(scoped)" :query="query" @close="closeDetail">
         <FigureActions :key="figureKey(selected)" :figure="selected" />
       </FigureDetail>
     </div>
