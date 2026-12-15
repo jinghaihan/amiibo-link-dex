@@ -158,7 +158,7 @@ try {
   const tag = Buffer.alloc(540)
   tag[0x5B] = 2
   await input.setInputFiles({ name: 'first.bin', mimeType: 'application/octet-stream', buffer: tag })
-  await importer.getByRole('alert').filter({ hasText: 'Could not complete the transfer' }).waitFor()
+  await importer.getByRole('alert').filter({ hasText: 'Could not connect. Choose your device again.' }).waitFor()
   await input.setInputFiles({ name: 'invalid.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(1) })
   const invalidFile = importer.getByRole('alert').filter({ hasText: 'Choose a 540-' })
   await invalidFile.waitFor()
