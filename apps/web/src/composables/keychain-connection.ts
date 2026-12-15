@@ -1,10 +1,8 @@
-import type { Keychain, SavedKeychain } from '../bluetooth/keychain'
-import type { DeviceMode, Protocol } from '../bluetooth/protocol'
+import type { DeviceMode, Keychain, Protocol, SavedKeychain } from '@amiibo-link/bluetooth'
+import { supportsFactoryReset } from '@amiibo-link/bluetooth'
 import { TAG_2K_BYTES } from '@amiibo-link/core'
 import { computed, reactive, shallowRef } from 'vue'
-import { connectKeychain, DeviceSelectionCancelled, selectKeychain, supportsFactoryReset, supportsWebBluetooth } from '../bluetooth/keychain'
-import { writePixlDump } from '../bluetooth/pixl-transfer'
-import { resetKeychain, setDeviceMode, writeTag } from '../bluetooth/protocol'
+import { connectKeychain, DeviceSelectionCancelled, selectKeychain, supportsWebBluetooth } from '../bluetooth/keychain'
 
 const storageKey = 'dex.keychains'
 const protocolKey = (id: string) => `dex.protocol:${id}`
@@ -149,9 +147,7 @@ async function changeMode(mode: DeviceMode) {
   try {
     const connected = await connect(selected)
     const protocol = await identify(connected)
-    if (mode === 'infiniteAuto' && protocol !== 'v2')
-      throw new Error('Unsupported device mode')
-    await setDeviceMode(mode, connected.send(protocol))
+    await connected.changeMode(mode, protocol)
     currentMode.value = mode
   }
   catch {
@@ -174,9 +170,7 @@ async function factoryReset(id: string) {
   managerError.value = ''
   try {
     const connected = await connect(selected)
-    if (await identify(connected) !== 'v2')
-      throw new Error('Unsupported reset protocol')
-    await resetKeychain(connected.send('v2'))
+    await connected.reset(await identify(connected))
     return true
   }
   catch {
@@ -211,7 +205,7 @@ async function write(key: string, prepare: Uint8Array | (() => Promise<Uint8Arra
     }
     if (fileTransfer) {
       state.status = 'writing'
-      state.deviceFile = await writePixlDump(prepare, connected.sendFilePacket, progress)
+      state.deviceFile = await connected.writeFile(prepare, progress)
       state.status = 'written'
       return
     }
@@ -222,7 +216,7 @@ async function write(key: string, prepare: Uint8Array | (() => Promise<Uint8Arra
     state.status = 'writing'
     if (connectedDevice.value !== connected)
       throw new Error('Keychain disconnected')
-    await writeTag(payload, connected.send(selected), progress)
+    await connected.write(payload, selected, progress)
     state.status = 'written'
   }
   catch (error) {

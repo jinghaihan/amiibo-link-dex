@@ -6,4 +6,8 @@ export default defineConfig({
   rules: {
     'vue/component-name-in-template-casing': ['error', 'PascalCase'],
   },
+}, {
+  // Submodule consumers have their own workspace catalogs.
+  files: ['packages/*/package.json'],
+  rules: { 'pnpm/json-enforce-catalog': 'off' },
 })

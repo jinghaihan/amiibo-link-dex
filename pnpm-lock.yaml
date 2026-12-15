@@ -43,9 +43,6 @@ catalogs:
     '@iconify-json/lucide':
       specifier: ^1.2.114
       version: 1.2.161
-    '@noble/ciphers':
-      specifier: ^2.1.1
-      version: 2.4.0
     unocss:
       specifier: ^66.7.3
       version: 66.13.0
@@ -78,6 +75,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@amiibo-link/bluetooth':
+        specifier: workspace:*
+        version: link:../../packages/bluetooth
       '@amiibo-link/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -87,9 +87,6 @@ importers:
       '@fontsource-variable/geist':
         specifier: catalog:frontend
         version: 5.3.0
-      '@noble/ciphers':
-        specifier: catalog:frontend
-        version: 2.4.0
       vue:
         specifier: catalog:frontend
         version: 3.5.46(typescript@6.0.3)
@@ -118,6 +115,15 @@ importers:
       vue-tsc:
         specifier: catalog:dev
         version: 3.3.14(typescript@6.0.3)
+
+  packages/bluetooth:
+    dependencies:
+      '@amiibo-link/core':
+        specifier: workspace:*
+        version: link:../core
+      '@noble/ciphers':
+        specifier: 2.4.0
+        version: 2.4.0
 
   packages/core:
     dependencies:

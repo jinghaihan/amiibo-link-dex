@@ -372,9 +372,9 @@ try {
       window.__ble.fail = 'file'
       await api.write('2k', file)
       const failure = api.state.status === 'fileFailed' && !window.__ble.connected
-      const { encodePacket, decodePacket } = await import('/src/bluetooth/protocol.ts')
+      const { encodePacket, decodePacket } = await import('/test/browser.ts')
       window.__ble.fail = ''
-      window.__ble.encode = packet => encodePacket(packet, 'v2')
+      window.__ble.encode = packet => encodePacket(packet, 'v2', length => crypto.getRandomValues(new Uint8Array(length)))
       window.__ble.decode = packet => decodePacket(packet, 'v2')
       localStorage.setItem('dex.protocol:test-keychain', 'v2')
       await api.selectDevice(api.device.value)

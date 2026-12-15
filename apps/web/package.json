@@ -13,9 +13,9 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "catalog:frontend",
-    "@noble/ciphers": "catalog:frontend",
     "vue": "catalog:frontend",
     "vue-i18n": "catalog:frontend",
+    "@amiibo-link/bluetooth": "workspace:*",
     "@amiibo-link/core": "workspace:*",
     "@amiibo-link/data": "workspace:*"
   },

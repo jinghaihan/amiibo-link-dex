@@ -1,0 +1,11 @@
+{
+  "name": "@amiibo-link/bluetooth",
+  "type": "module",
+  "private": true,
+  "sideEffects": false,
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@amiibo-link/core": "workspace:*",
+    "@noble/ciphers": "2.4.0"
+  }
+}

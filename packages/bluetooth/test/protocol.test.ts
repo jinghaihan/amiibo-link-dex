@@ -1,7 +1,9 @@
+import { acknowledgment, decodePacket, encodePacket, identifyAmiiboLink, reportedMode, resetKeychain, setDeviceMode, writePixlDump, writeTag } from '@amiibo-link/bluetooth'
 import { dumpIdentity, matchesFigure, tagBytes } from '@amiibo-link/core'
 import { describe, expect, it } from 'vitest'
-import { writePixlDump } from '../src/bluetooth/pixl-transfer'
-import { acknowledgment, decodePacket, encodePacket, identifyAmiiboLink, reportedMode, resetKeychain, setDeviceMode, writeTag } from '../src/bluetooth/protocol'
+
+const randomBytes = (length: number) => crypto.getRandomValues(new Uint8Array(length))
+const sha256 = async (bytes: Uint8Array) => new Uint8Array(await crypto.subtle.digest('SHA-256', Uint8Array.from(bytes)))
 
 describe('amiiboLink write', () => {
   it('keeps the card ID in the raw tag and only sends the 540-byte payload', () => {
@@ -41,9 +43,9 @@ describe('amiiboLink write', () => {
 
   it('reads plain replies and AES-wrapped V2 replies', () => {
     const data = Uint8Array.of(0xB0, 0xA0)
-    expect(encodePacket(data, 'v1')).toEqual(data)
+    expect(encodePacket(data, 'v1', randomBytes)).toEqual(data)
     expect(acknowledgment(data, 'v1')).toBe(0xB0A0)
-    const encrypted = encodePacket(data, 'v2')
+    const encrypted = encodePacket(data, 'v2', randomBytes)
     expect(encrypted.subarray(2, 4)).toEqual(Uint8Array.of(16, 2))
     expect(acknowledgment(encrypted, 'v2')).toBe(0xB0A0)
     expect(acknowledgment(encrypted.subarray(0, 10), 'v2')).toBeUndefined()
@@ -72,7 +74,7 @@ describe('pixl.js 2K file transfer', () => {
     const name = await writePixlDump(file, async (packet) => {
       frames.push(packet)
       return Uint8Array.of(packet[0]!, 0, 0, 0, 0xA1)
-    }, (done, total) => progress.push([done, total]))
+    }, (done, total) => progress.push([done, total]), sha256)
     const open = frames[0]!
     expect(open[0]).toBe(0x12)
     expect(new TextDecoder().decode(open.subarray(6, 6 + open[4]!))).toBe(`E:/amiibo/${name}`)
@@ -91,7 +93,7 @@ describe('pixl.js 2K file transfer', () => {
       if (command === 0x15)
         throw new Error('write failed')
       return Uint8Array.of(command, 0, 0, 0, 0xA1)
-    }, () => {})).rejects.toThrow('write failed')
+    }, () => {}, sha256)).rejects.toThrow('write failed')
     expect(commands).toEqual([0x12, 0x15, 0x13])
   })
 })
@@ -102,18 +104,18 @@ describe('keychain device modes', () => {
     expect(reportedMode(reply)).toBe('readWrite')
     expect(reportedMode(reply.subarray(0, -1))).toBeUndefined()
     const padded = new Uint8Array(36)
-    padded.set(encodePacket(reply, 'v2'))
+    padded.set(encodePacket(reply, 'v2', randomBytes))
     expect(reportedMode(decodePacket(padded, 'v2')!)).toBe('readWrite')
   })
 
   it('identifies the encrypted protocol from a reply to the plain version query', async () => {
     const reply = Uint8Array.of(0xA2, 0xB2, 1, 49, 1, 4)
-    const encrypted = encodePacket(reply, 'v2')
+    const encrypted = encodePacket(reply, 'v2', randomBytes)
     const result = await identifyAmiiboLink(async (packet, matches) => {
       expect(packet).toEqual(Uint8Array.of(0xA2, 0xB2))
       expect(matches(encrypted)).toBe(true)
       return encrypted
-    })
+    }, randomBytes)
     expect(result).toEqual({ protocol: 'v2', mode: 'infiniteAuto' })
   })
 
@@ -124,7 +126,7 @@ describe('keychain device modes', () => {
         throw new Error('No reply')
       expect(matches(reply)).toBe(true)
       return reply
-    })
+    }, randomBytes)
     expect(result).toEqual({ protocol: 'v1', mode: undefined })
   })
 
@@ -133,7 +135,7 @@ describe('keychain device modes', () => {
     await expect(identifyAmiiboLink(async (packet) => {
       packets.push(packet)
       throw new Error('No reply')
-    })).rejects.toThrow('did not answer')
+    }, randomBytes)).rejects.toThrow('did not answer')
     expect(packets).toHaveLength(4)
     expect(packets.filter(packet => packet.length === 2)).toEqual([
       Uint8Array.of(0xA2, 0xB2),

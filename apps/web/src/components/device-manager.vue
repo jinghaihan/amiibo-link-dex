@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { SavedKeychain } from '../bluetooth/keychain'
-import type { DeviceMode } from '../bluetooth/protocol'
+import type { DeviceMode, SavedKeychain } from '@amiibo-link/bluetooth'
 import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useKeychain } from '../composables/keychain-connection'
