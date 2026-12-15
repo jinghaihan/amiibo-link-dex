@@ -10,6 +10,7 @@ Search by game or amiibo, see what each figure unlocks, and write amiibo data to
 
 ## Features
 
+- Browse games by series. Pick a cartridge to see compatible amiibo and search rewards for that game.
 - Search figures and compatible games from one field and see rewards and scan conditions by game.
 - Generate standard NTAG215 data in your browser and keep each figure’s identity between writes. Import local `.bin` files for amiibo outside the catalog.
 - Write NTAG215 data to compatible AmiiboLink keychains. Send 2,048-byte files using Pixl.js File Transfer on compatible firmware.
@@ -18,6 +19,7 @@ Search by game or amiibo, see what each figure unlocks, and write amiibo data to
 
 ## Credits
 
+- Nintendo for the game cover artwork.
 - [AmiiboAPI](https://github.com/8bitDream/AmiiboAPI) and [N3evin](https://github.com/N3evin/AmiiboAPI) for catalog metadata, game-effect records, and product image links.
 - [Pixl.js](https://github.com/solosky/pixl.js) for the Simplified Chinese names used where an official name has not been matched, and the public AmiiboLink BLE protocol documentation.
 - [Super Smash Bros. Ultimate fighter data](https://www.smashbros.com/assets_v2/data/fighter.json) and the Nintendo [Traditional Chinese](https://www.nintendo.com/tw/amiibo/lineup), [Japanese](https://www.nintendo.com/jp/hardware/amiibo/lineup/series.html), and [Korean](https://www.nintendo.com/kr/amiibo/lineup) product listings for localized names.
