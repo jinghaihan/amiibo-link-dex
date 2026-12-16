@@ -887,5 +887,274 @@
         }
       }
     }
+  },
+  "Mario Kart 8": {
+    "url": "https://www.mariowiki.com/Mario_Kart_8#amiibo",
+    "entries": {
+      "3200000000300002": ["Sonic Suit"],
+      "0100000000040002": ["Hylian Suit"],
+      "0100000003530902": ["Hylian Suit"],
+      "01000000034f0902": ["Hylian Suit"],
+      "3480000003791502": ["Mega Man Suit"],
+      "0004000002620102": ["Rosalina Suit"],
+      "0004010004ea0102": ["Rosalina Suit"],
+      "0004010000130002": ["Rosalina Suit"],
+      "0100000003540902": ["Hylian Suit"],
+      "00070000001a0002": ["Wario Suit"],
+      "0100010003500902": ["Hylian Suit"],
+      "01000000037c0002": ["Hylian Suit"],
+      "0003000000020002": ["Yoshi Suit"],
+      "0001000000350102": ["Luigi Suit"],
+      "05c0000000060002": ["Varia Suit"],
+      "05c00000043b1302": ["Varia Suit"],
+      "05c00000043a1302": ["Varia Suit"],
+      "0005ff00023a0702": ["Bowser Suit"],
+      "00030102023e0302": ["Yoshi Suit"],
+      "00010000000c0002": ["Luigi Suit"],
+      "0001000404401c02": ["Luigi Suit"],
+      "0003000000370102": ["Yoshi Suit"],
+      "0003000404421c02": ["Yoshi Suit"],
+      "0005000003730102": ["Bowser Suit"],
+      "0000000000340102": ["Mario Suit"],
+      "00000004043f1c02": ["Mario Suit"],
+      "0002000003720102": ["Peach Suit"],
+      "01000000034d0902": ["Hylian Suit"],
+      "0580000000050002": ["Fox Suit"],
+      "01000000034b0902": ["Hylian Suit"],
+      "01000000034c0902": ["Hylian Suit"],
+      "0008ff00023b0702": ["Donkey Kong Suit"],
+      "0100000003990902": ["Hylian Suit"],
+      "0000000002390602": ["Mario Suit"],
+      "0000010000190002": ["Mario Suit"],
+      "1f000000000a0002": ["Kirby Suit"],
+      "0005000000140002": ["Bowser Suit"],
+      "05c0000004121302": ["Varia Suit"],
+      "0000030003a60102": ["Mario Suit"],
+      "3480000002580002": ["Mega Man Suit"],
+      "1f00000002540c02": ["Kirby Suit"],
+      "06400100001e0002": ["Pikmin Suit"],
+      "0000000003710102": ["Mario Suit"],
+      "0003010200430302": ["Yoshi Suit"],
+      "0600000000120002": ["Captain Falcon Suit"],
+      "0002010003a70102": ["Peach Suit"],
+      "0007000002630102": ["Wario Suit"],
+      "0100000004180902": ["Hylian Suit"],
+      "0100010000160002": ["Hylian Suit"],
+      "3340000000320002": ["PAC-MAN Suit"],
+      "3480000000310002": ["Mega Man Suit"],
+      "0008000000030002": ["Donkey Kong Suit"],
+      "0000040004c10102": ["Mario Suit"],
+      "000a010004c20102": ["Toad Suit"],
+      "0000000000000002": ["Mario Suit"],
+      "01000000034e0902": ["Hylian Suit"],
+      "0002000000360102": ["Peach Suit"],
+      "0002000000010002": ["Peach Suit"],
+      "0002000404411c02": ["Peach Suit"],
+      "00000000003c0102": ["Mario Suit"],
+      "05c00100001d0002": ["Varia Suit"],
+      "0003010200420302": ["Yoshi Suit"],
+      "0003010200410302": ["Yoshi Suit"],
+      "0180000000080002": ["Animal Crossing Suit"],
+      "0005000000390102": ["Bowser Suit"],
+      "00000000003d0102": ["Mario Suit"],
+      "0000000002380602": ["Mario Suit"],
+      "0000050004e90102": ["Mario Suit"],
+      "05c0000003651302": ["Varia Suit"],
+      "0008000002640102": ["Donkey Kong Suit"],
+      "00080100042f1a02": ["Donkey Kong Suit"],
+      "000a000000380102": ["Toad Suit"]
+    },
+    "rewards": {
+      "Sonic Suit": {
+        "name": "Sonic Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "ソニックスーツ",
+          "zh-Hant": "索尼克賽車服",
+          "zh-Hans": "索尼克赛手服",
+          "ko": "소닉 슈트"
+        }
+      },
+      "Hylian Suit": {
+        "name": "Hylian Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "ハイラルスーツ",
+          "zh-Hant": "海拉魯賽車服",
+          "zh-Hans": "海拉鲁赛手服",
+          "ko": "하이랄 슈트"
+        }
+      },
+      "Mega Man Suit": {
+        "name": "Mega Man Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "ロックマンスーツ",
+          "zh-Hant": "洛克人賽車服",
+          "zh-Hans": "洛克人赛手服",
+          "ko": "록맨 슈트"
+        }
+      },
+      "Rosalina Suit": {
+        "name": "Rosalina Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "ロゼッタスーツ",
+          "zh-Hant": "羅潔塔賽車服",
+          "zh-Hans": "罗莎塔赛手服",
+          "ko": "로젤리나 슈트"
+        }
+      },
+      "Wario Suit": {
+        "name": "Wario Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "ワリオスーツ",
+          "zh-Hant": "瓦利歐賽車服",
+          "zh-Hans": "瓦力欧赛手服",
+          "ko": "와리오 슈트"
+        }
+      },
+      "Yoshi Suit": {
+        "name": "Yoshi Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "ヨッシースーツ",
+          "zh-Hant": "耀西賽車服",
+          "zh-Hans": "耀西赛手服",
+          "ko": "요시 슈트"
+        }
+      },
+      "Luigi Suit": {
+        "name": "Luigi Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "ルイージスーツ",
+          "zh-Hant": "路易吉賽車服",
+          "zh-Hans": "路易吉賽車服",
+          "ko": "루이지 슈트"
+        }
+      },
+      "Varia Suit": {
+        "name": "Varia Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "バリアスーツ",
+          "zh-Hant": "防護賽車服",
+          "zh-Hans": "防护赛手服",
+          "ko": "배리어 슈트"
+        }
+      },
+      "Bowser Suit": {
+        "name": "Bowser Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "クッパスーツ",
+          "zh-Hant": "庫巴賽車服",
+          "zh-Hans": "酷霸王赛手服",
+          "ko": "쿠파 슈트"
+        }
+      },
+      "Mario Suit": {
+        "name": "Mario Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "マリオスーツ",
+          "zh-Hant": "瑪利歐賽車服",
+          "zh-Hans": "马力欧赛手服",
+          "ko": "마리오 슈트"
+        }
+      },
+      "Peach Suit": {
+        "name": "Peach Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "ピーチスーツ",
+          "zh-Hant": "碧姬公主賽車服",
+          "zh-Hans": "桃花公主赛手服",
+          "ko": "피치 슈트"
+        }
+      },
+      "Fox Suit": {
+        "name": "Fox Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "フォックススーツ",
+          "zh-Hant": "火狐賽車服",
+          "zh-Hans": "火狐赛手服",
+          "ko": "폭스 슈트"
+        }
+      },
+      "Donkey Kong Suit": {
+        "name": "Donkey Kong Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "DKスーツ",
+          "zh-Hant": "DK賽車服",
+          "zh-Hans": "DK赛手服",
+          "ko": "동키콩 슈트"
+        }
+      },
+      "Kirby Suit": {
+        "name": "Kirby Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "カービィスーツ",
+          "zh-Hant": "卡比賽車服",
+          "zh-Hans": "卡比赛手服",
+          "ko": "커비 슈트"
+        }
+      },
+      "Pikmin Suit": {
+        "name": "Pikmin Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "ピクミンスーツ",
+          "zh-Hant": "皮克敏賽車服",
+          "zh-Hans": "皮克敏赛手服",
+          "ko": "피크민 슈트"
+        }
+      },
+      "Captain Falcon Suit": {
+        "name": "Captain Falcon Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "ファルコンスーツ",
+          "zh-Hant": "Captain Falcon賽車服",
+          "zh-Hans": "飞隼赛手服",
+          "ko": "캡틴 팔콘 슈트"
+        }
+      },
+      "PAC-MAN Suit": {
+        "name": "PAC-MAN Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "パックマンスーツ",
+          "zh-Hant": "吃豆人賽車服",
+          "zh-Hans": "吃豆人赛手服",
+          "ko": "팩맨 슈트"
+        }
+      },
+      "Toad Suit": {
+        "name": "Toad Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "キノピオスーツ",
+          "zh-Hant": "奇諾比奧賽車服",
+          "zh-Hans": "奇诺比奥赛手服",
+          "ko": "키노피오 슈트"
+        }
+      },
+      "Animal Crossing Suit": {
+        "name": "Animal Crossing Suit",
+        "note": "kartSuit",
+        "names": {
+          "ja": "どうぶつの森スーツ",
+          "zh-Hant": "動物森友會賽車服",
+          "zh-Hans": "动物森友会赛手服",
+          "ko": "동물의 숲 슈트"
+        }
+      }
+    }
   }
 }

@@ -6,12 +6,14 @@ import kirbyData from './kirby-rewards.json'
 import marioExtrasData from './mario-extras-rewards.json'
 import marioKartData from './mario-kart-rewards.json'
 import metroidData from './metroid-rewards.json'
+import miitopiaData from './miitopia-rewards.json'
 import monsterHunterData from './monster-hunter-rewards.json'
 import newLeafData from './new-leaf-rewards.json'
 import pikminData from './pikmin-rewards.json'
 import shovelKnightData from './shovel-knight-rewards.json'
 import splatoonData from './splatoon-rewards.json'
 import streetFighterData from './street-fighter-rewards.json'
+import styleSavvyData from './style-savvy-rewards.json'
 import xenobladeData from './xenoblade-rewards.json'
 import yoshiData from './yoshi-rewards.json'
 import { zeldaRewards } from './zelda'
@@ -48,6 +50,8 @@ const curatedGames: Record<string, {
   rewards: Record<string, Reward>
 }> = {
   ...fireEmblemData,
+  ...miitopiaData,
+  ...styleSavvyData,
   ...kirbyData,
   ...marioExtrasData,
   ...marioKartData,

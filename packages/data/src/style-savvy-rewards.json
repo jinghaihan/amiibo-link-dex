@@ -1,0 +1,125 @@
+{
+  "Style Savvy: Fashion Forward": {
+    "url": "https://stylesavvyboutique.wiki.gg/wiki/Amiibo_(Fashion_Forward)",
+    "entries": {
+      "0181010100b40502": ["Town Secretary Shirt"],
+      "0800010004150402": ["Inky Leggings"],
+      "0800010003820002": ["Inky Leggings"],
+      "2102000000290002": ["Warrior Skirt"],
+      "0004000002620102": ["Starry Dress"],
+      "0004010004ea0102": ["Starry Dress"],
+      "0004010000130002": ["Starry Dress"],
+      "0700000000070002": ["Yoga Earrings"],
+      "08000100003e0402": ["Inky Leggings"],
+      "0101000003560902": ["Princess Tiara"],
+      "01810000024b0502": ["Town Secretary Shirt"],
+      "0003000000020002": ["Egg Hooded Jacket"],
+      "05c0000000060002": ["Galactic Visor"],
+      "05c00000043b1302": ["Galactic Visor"],
+      "05c00000043a1302": ["Galactic Visor"],
+      "0181000100440502": ["Town Secretary Shirt"],
+      "00030102023e0302": ["Egg Hooded Jacket"],
+      "0003000000370102": ["Egg Hooded Jacket"],
+      "0003000404421c02": ["Egg Hooded Jacket"],
+      "0181030101700502": ["Town Secretary Shirt"],
+      "0000000000340102": ["M Hat"],
+      "00000004043f1c02": ["M Hat"],
+      "0002000003720102": ["Princess Crown"],
+      "0181000101d40502": ["Town Secretary Shirt"],
+      "0000000002390602": ["M Hat"],
+      "1f000000000a0002": ["Kirby Bag"],
+      "0181040103aa0502": ["Town Secretary Shirt"],
+      "05c0000004121302": ["Galactic Visor"],
+      "0000030003a60102": ["M Hat"],
+      "1f00000002540c02": ["Kirby Bag"],
+      "0000000003710102": ["M Hat"],
+      "0003010200430302": ["Egg Hooded Jacket"],
+      "0002010003a70102": ["Princess Crown"],
+      "0000040004c10102": ["M Hat"],
+      "0000000000000002": ["M Hat"],
+      "0002000000360102": ["Princess Crown"],
+      "0002000000010002": ["Princess Crown"],
+      "0002000404411c02": ["Princess Crown"],
+      "0800010003690402": ["Inky Leggings"],
+      "00000000003c0102": ["M Hat"],
+      "05c00100001d0002": ["Bounty Hunter Boots"],
+      "0101010000170002": ["Sheikah Scarf"],
+      "08000100025f0402": ["Inky Leggings"],
+      "01810100023f0502": ["Town Secretary Shirt"],
+      "0003010200420302": ["Egg Hooded Jacket"],
+      "0003010200410302": ["Egg Hooded Jacket"],
+      "01810000037d0002": ["Town Secretary Shirt"],
+      "03710001005c0502": ["Star Hairpin"],
+      "01810201011a0502": ["Town Secretary Shirt"],
+      "00000000003d0102": ["M Hat"],
+      "0181050103bf0502": ["Town Secretary Shirt"],
+      "0000000002380602": ["M Hat"],
+      "0000050004e90102": ["M Hat"],
+      "01010000000e0002": ["Princess Tiara"],
+      "05c0000003651302": ["Galactic Visor"],
+      "07420000001f0002": ["Goddess Top"]
+    },
+    "rewards": {
+      "Town Secretary Shirt": {
+        "name": "Town Secretary Shirt",
+        "note": "styleTryOn"
+      },
+      "Inky Leggings": {
+        "name": "Inky Leggings",
+        "note": "styleTryOn"
+      },
+      "Warrior Skirt": {
+        "name": "Warrior Skirt",
+        "note": "styleTryOn"
+      },
+      "Starry Dress": {
+        "name": "Starry Dress",
+        "note": "styleTryOn"
+      },
+      "Yoga Earrings": {
+        "name": "Yoga Earrings",
+        "note": "styleTryOn"
+      },
+      "Princess Tiara": {
+        "name": "Princess Tiara",
+        "note": "styleTryOn"
+      },
+      "Egg Hooded Jacket": {
+        "name": "Egg Hooded Jacket",
+        "note": "styleTryOn"
+      },
+      "Galactic Visor": {
+        "name": "Galactic Visor",
+        "note": "styleTryOn"
+      },
+      "M Hat": {
+        "name": "M Hat",
+        "note": "styleTryOn"
+      },
+      "Princess Crown": {
+        "name": "Princess Crown",
+        "note": "styleTryOn"
+      },
+      "Kirby Bag": {
+        "name": "Kirby Bag",
+        "note": "styleTryOn"
+      },
+      "Bounty Hunter Boots": {
+        "name": "Bounty Hunter Boots",
+        "note": "styleTryOn"
+      },
+      "Sheikah Scarf": {
+        "name": "Sheikah Scarf",
+        "note": "styleTryOn"
+      },
+      "Star Hairpin": {
+        "name": "Star Hairpin",
+        "note": "styleTryOn"
+      },
+      "Goddess Top": {
+        "name": "Goddess Top",
+        "note": "styleTryOn"
+      }
+    }
+  }
+}

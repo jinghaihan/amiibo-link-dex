@@ -1,0 +1,214 @@
+{
+  "Miitopia": {
+    "url": "https://miiwiki.org/wiki/Nintendo_Fan#Supported_amiibo",
+    "entries": {
+      "0101030004140902": ["Zelda"],
+      "0800010004150402": ["Inkling Girl"],
+      "0800010003820002": ["Inkling Girl"],
+      "00020003039dff02": ["Peach"],
+      "0100000000040002": ["Link"],
+      "000000030430ff02": ["Mario"],
+      "0100000003530902": ["Link"],
+      "01000000034f0902": ["Link"],
+      "0004000002620102": ["Rosalina"],
+      "0004010004ea0102": ["Rosalina"],
+      "0004010000130002": ["Rosalina"],
+      "0100000003540902": ["Link"],
+      "0100010003500902": ["Link"],
+      "00010003039cff02": ["Luigi"],
+      "08000100003e0402": ["Inkling Girl"],
+      "0101000003560902": ["Zelda"],
+      "01000000037c0002": ["Link"],
+      "01810000024b0502": ["Isabelle"],
+      "0003000000020002": ["Yoshi"],
+      "08000200003f0402": ["Inkling Boy"],
+      "0001000000350102": ["Luigi"],
+      "05c0000000060002": ["Samus"],
+      "05c00000043b1302": ["Samus"],
+      "05c00000043a1302": ["Samus"],
+      "0005ff00023a0702": ["Bowser"],
+      "00130000037a0002": ["Daisy"],
+      "018e000002490502": ["Mr. Resetti"],
+      "00030102023e0302": ["Yoshi"],
+      "00010000000c0002": ["Luigi"],
+      "0001000404401c02": ["Luigi"],
+      "0003000000370102": ["Yoshi"],
+      "0003000404421c02": ["Yoshi"],
+      "0005000003730102": ["Bowser"],
+      "08010000025d0402": ["Callie"],
+      "0801000004360402": ["Callie"],
+      "08020000025e0402": ["Marie"],
+      "0802000004370402": ["Marie"],
+      "0800030000400402": ["Squid"],
+      "0101000003520902": ["Zelda"],
+      "0000000000340102": ["Mario"],
+      "00000004043f1c02": ["Mario"],
+      "0002000003720102": ["Peach"],
+      "01000000034d0902": ["Link"],
+      "0800030002610402": ["Squid"],
+      "01020100041a0902": ["Ganondorf"],
+      "01000000034b0902": ["Link"],
+      "01000000034c0902": ["Link"],
+      "0008ff00023b0702": ["Donkey Kong"],
+      "0100000003990902": ["Link"],
+      "0000000002390602": ["Mario"],
+      "0183000002420502": ["Tom Nook"],
+      "1f000000000a0002": ["Kirby"],
+      "0005000000140002": ["Bowser"],
+      "05c0000004121302": ["Samus"],
+      "0000030003a60102": ["Mario"],
+      "0101000004190902": ["Zelda"],
+      "1f00000002540c02": ["Kirby"],
+      "0000000003710102": ["Mario"],
+      "0003010200430302": ["Yoshi"],
+      "0002010003a70102": ["Peach"],
+      "0013000002660102": ["Daisy"],
+      "0100000004180902": ["Link"],
+      "0100010000160002": ["Link"],
+      "00130003039eff02": ["Daisy"],
+      "0800020002600402": ["Inkling Boy"],
+      "0008000000030002": ["Donkey Kong"],
+      "0000040004c10102": ["Mario"],
+      "000a000303a0ff02": ["Toad"],
+      "000a010004c20102": ["Toad"],
+      "0000000000000002": ["Mario"],
+      "01000000034e0902": ["Link"],
+      "08000300036b0402": ["Squid"],
+      "0002000000360102": ["Peach"],
+      "0002000000010002": ["Peach"],
+      "0002000404411c02": ["Peach"],
+      "0800010003690402": ["Inkling Girl"],
+      "00000000003c0102": ["Mario"],
+      "05c00100001d0002": ["Zero Suit Samus"],
+      "00000003039bff02": ["Mario"],
+      "0101010000170002": ["Sheik"],
+      "08000100025f0402": ["Inkling Girl"],
+      "0182000002400502": ["K.K. Slider"],
+      "01810100023f0502": ["Isabelle"],
+      "0003010200420302": ["Yoshi"],
+      "08000200036a0402": ["Inkling Boy"],
+      "0003010200410302": ["Yoshi"],
+      "01810000037d0002": ["Isabelle"],
+      "01020100001b0002": ["Ganondorf"],
+      "00030003039fff02": ["Yoshi"],
+      "0005000000390102": ["Bowser"],
+      "00000000003d0102": ["Mario"],
+      "0000000002380602": ["Mario"],
+      "0000050004e90102": ["Mario"],
+      "01010000000e0002": ["Zelda"],
+      "05c0000003651302": ["Samus"],
+      "22800000002c0002": ["Ness"],
+      "0008000002640102": ["Donkey Kong"],
+      "00080100042f1a02": ["Donkey Kong"],
+      "000800030431ff02": ["Donkey Kong"],
+      "000a000000380102": ["Toad"],
+      "1f00000004c41e03": ["Kirby"]
+    },
+    "rewards": {
+      "Zelda": {
+        "name": "Zelda Costume",
+        "note": "miiCostume"
+      },
+      "Inkling Girl": {
+        "name": "Inkling Girl Costume",
+        "note": "miiColor"
+      },
+      "Peach": {
+        "name": "Peach Costume",
+        "note": "miiCostume"
+      },
+      "Link": {
+        "name": "Link Costume",
+        "note": "miiCostume"
+      },
+      "Mario": {
+        "name": "Mario Costume",
+        "note": "miiCostume"
+      },
+      "Rosalina": {
+        "name": "Rosalina Costume",
+        "note": "miiCostume"
+      },
+      "Luigi": {
+        "name": "Luigi Costume",
+        "note": "miiCostume"
+      },
+      "Isabelle": {
+        "name": "Isabelle Costume",
+        "note": "miiCostume"
+      },
+      "Yoshi": {
+        "name": "Yoshi Costume",
+        "note": "miiColor"
+      },
+      "Inkling Boy": {
+        "name": "Inkling Boy Costume",
+        "note": "miiColor"
+      },
+      "Samus": {
+        "name": "Samus Costume",
+        "note": "miiColor"
+      },
+      "Bowser": {
+        "name": "Bowser Costume",
+        "note": "miiCostume"
+      },
+      "Daisy": {
+        "name": "Daisy Costume",
+        "note": "miiCostume"
+      },
+      "Mr. Resetti": {
+        "name": "Mr. Resetti Costume",
+        "note": "miiCostume"
+      },
+      "Callie": {
+        "name": "Callie Costume",
+        "note": "miiCostume"
+      },
+      "Marie": {
+        "name": "Marie Costume",
+        "note": "miiCostume"
+      },
+      "Squid": {
+        "name": "Squid Costume",
+        "note": "miiColor"
+      },
+      "Ganondorf": {
+        "name": "Ganondorf Costume",
+        "note": "miiCostume"
+      },
+      "Donkey Kong": {
+        "name": "Donkey Kong Costume",
+        "note": "miiCostume"
+      },
+      "Tom Nook": {
+        "name": "Tom Nook Costume",
+        "note": "miiCostume"
+      },
+      "Kirby": {
+        "name": "Kirby Costume",
+        "note": "miiCostume"
+      },
+      "Toad": {
+        "name": "Toad Costume",
+        "note": "miiColor"
+      },
+      "Zero Suit Samus": {
+        "name": "Zero Suit Samus Costume",
+        "note": "miiCostume"
+      },
+      "Sheik": {
+        "name": "Sheik Costume",
+        "note": "miiCostume"
+      },
+      "K.K. Slider": {
+        "name": "K.K. Slider Costume",
+        "note": "miiCostume"
+      },
+      "Ness": {
+        "name": "Ness Costume",
+        "note": "miiCostume"
+      }
+    }
+  }
+}

@@ -59,6 +59,9 @@ export const messages = {
       translations: 'Name source',
     },
     rewardNotes: {
+      miiColor: 'Show this amiibo to the Nintendo Fan. You can change the costume color.',
+      miiCostume: 'Show this amiibo to the Nintendo Fan.',
+      styleTryOn: 'Use “Try it On!” when styling the amiibo customer to receive this item.',
       rare: 'Rare chest',
       rareParaglider: 'Rare chest · After obtaining the paraglider',
       rareDivineBeast: 'Rare chest · After completing one Divine Beast',
@@ -328,6 +331,9 @@ export const messages = {
       translations: '译名来源',
     },
     rewardNotes: {
+      miiColor: '向任天堂粉丝展示此 amiibo，服装可换色。',
+      miiCostume: '向任天堂粉丝展示此 amiibo 获得服装。',
+      styleTryOn: '为 amiibo 顾客搭配时选择「试穿」，成功后获得。',
       rare: '稀有宝箱',
       rareParaglider: '稀有宝箱 · 获得滑翔帆后',
       rareDivineBeast: '稀有宝箱 · 解放至少一头神兽后',
@@ -597,6 +603,9 @@ export const messages = {
       translations: '譯名來源',
     },
     rewardNotes: {
+      miiColor: '向任天堂粉絲展示此 amiibo，服裝可換色。',
+      miiCostume: '向任天堂粉絲展示此 amiibo 獲得服裝。',
+      styleTryOn: '為 amiibo 顧客搭配時選擇「試穿」，成功後獲得。',
       rare: '稀有寶箱',
       rareParaglider: '稀有寶箱 · 取得滑翔帆後',
       rareDivineBeast: '稀有寶箱 · 解放至少一頭神獸後',
@@ -866,6 +875,9 @@ export const messages = {
       translations: '名称の出典',
     },
     rewardNotes: {
+      miiColor: '任天堂ファンに見せると入手。衣装の色を変更可能。',
+      miiCostume: '任天堂ファンにamiiboを見せると入手。',
+      styleTryOn: 'amiiboのお客さんに試着を勧めて成功すると入手。',
       rare: 'レア宝箱',
       rareParaglider: 'レア宝箱・パラセール入手後',
       rareDivineBeast: 'レア宝箱・いずれかの神獣を解放した後',
@@ -1135,6 +1147,9 @@ export const messages = {
       translations: '이름 출처',
     },
     rewardNotes: {
+      miiColor: '닌텐도 팬에게 보여 주면 획득합니다. 의상 색상 변경 가능.',
+      miiCostume: '닌텐도 팬에게 amiibo를 보여 주면 획득합니다.',
+      styleTryOn: 'amiibo 손님에게 입어 보기를 권해 성공하면 획득합니다.',
       rare: '희귀 보물 상자',
       rareParaglider: '희귀 보물 상자 · 패러세일 획득 후',
       rareDivineBeast: '희귀 보물 상자 · 신수를 하나 이상 해방한 후',
