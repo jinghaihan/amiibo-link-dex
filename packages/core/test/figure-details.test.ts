@@ -42,6 +42,21 @@ describe('bundled catalog', () => {
     expect(other[0]).toMatchObject({ base: 'Mario Kart 8 Deluxe', matchesReward: true })
   })
 
+  it('keeps Pixel Toad on Wii U in search and in the unscoped drawer', () => {
+    const catalog = prepareCatalog(raw)
+    const name = 'Captain Toad: Treasure Tracker'
+    const query = 'Pixel Toad'
+    const figure = catalog.figures.find(item => item.id === '000a000000380102')!
+    const details = figureDetails({ catalog, figure, gameIndex: null, query, scoped: false })
+    const games = details.filter(record => record.base === name)
+    expect(games).toHaveLength(2)
+    expect(games[0]).toMatchObject({ platforms: ['Wii U'], matchesReward: true })
+    expect(games[1]?.verified?.items[0]?.name).toBe('Invincibility Mushroom')
+    const index = catalog.games.findIndex(game => game.platform === 'Switch' && game.name === name)
+    expect(searchFigures(catalog, query, index, true).figures).toEqual([])
+    expect(searchFigures(catalog, query, index).figures.map(item => item.id)).toEqual([figure.id])
+  })
+
   it('keeps differing effects separate and falls back to date for an unknown series', () => {
     const catalog = {
       ...raw,

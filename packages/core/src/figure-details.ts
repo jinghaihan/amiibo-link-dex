@@ -1,5 +1,5 @@
 import type { Catalog, Figure } from './catalog'
-import { figureRewards, newHorizons, newHorizonsRewards, rewardImages } from '@amiibo-link/data'
+import { figureRewards, newHorizons, newHorizonsRewards, rewardImages, rewardKey } from '@amiibo-link/data'
 import { gameBase, matchingRewardGames } from './catalog'
 import { orderGameDetails } from './game-order'
 
@@ -18,7 +18,8 @@ export function figureDetails({ catalog, figure, gameIndex, query, scoped }: {
     const game = catalog.games[index]!
     const base = gameBase(game)
     const animalCrossing = base === newHorizons ? newHorizonsRewards(figure.id) : undefined
-    const verified = figureRewards(figure.id, base)
+    const key = rewardKey(base, game.platform)
+    const verified = figureRewards(figure.id, key)
     const effects = ids.flatMap(([description, write]) => {
       const text = catalog.descriptions[description]
       return text ? [{ text, write }] : []
@@ -27,10 +28,11 @@ export function figureDetails({ catalog, figure, gameIndex, query, scoped }: {
       index,
       game,
       base,
+      key,
       verified,
       animalCrossing,
       effects,
-      matchesReward: rewardGames.has(base),
+      matchesReward: rewardGames.has(key),
       title: game,
       platforms: [game.platform],
       hasDetails: Boolean(verified || animalCrossing),
@@ -43,7 +45,7 @@ export function figureDetails({ catalog, figure, gameIndex, query, scoped }: {
     const { base, effects, hasDetails, game } = record
     if (!hasDetails && !effects.length)
       continue
-    const key = hasDetails ? base : JSON.stringify([base, effects])
+    const key = hasDetails ? record.key : JSON.stringify([base, effects])
     const existing = groups.get(key)
     if (!existing) {
       groups.set(key, record)

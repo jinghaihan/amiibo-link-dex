@@ -1795,5 +1795,106 @@
         "note": "mysteryMushroom"
       }
     }
+  },
+  "Captain Toad: Treasure Tracker": {
+    "url": "https://www.mariowiki.com/Captain_Toad:_Treasure_Tracker_(Nintendo_Switch_/_Nintendo_3DS)#amiibo",
+    "entries": {
+      "0005000003730102": ["Secret of the Inverted Pyramid", "Mine Cart Cascade Crusade", "Uptown, Downtown", "Cookatiel's Sizzling Sprint"],
+      "0002000003720102": ["Secret of the Inverted Pyramid", "Mine Cart Cascade Crusade", "Uptown, Downtown", "Cookatiel's Sizzling Sprint"],
+      "0000000003710102": ["Secret of the Inverted Pyramid", "Mine Cart Cascade Crusade", "Uptown, Downtown", "Cookatiel's Sizzling Sprint"],
+      "000a000303a0ff02": ["Invincibility Mushroom"],
+      "000a010004c20102": ["Invincibility Mushroom"],
+      "000a000000380102": ["Invincibility Mushroom"]
+    },
+    "rewards": {
+      "Secret of the Inverted Pyramid": {
+        "name": "Secret of the Inverted Pyramid",
+        "note": "toadOdyssey"
+      },
+      "Mine Cart Cascade Crusade": {
+        "name": "Mine Cart Cascade Crusade",
+        "note": "toadOdyssey"
+      },
+      "Uptown, Downtown": {
+        "name": "Uptown, Downtown",
+        "note": "toadOdyssey"
+      },
+      "Cookatiel's Sizzling Sprint": {
+        "name": "Cookatiel's Sizzling Sprint",
+        "note": "toadOdyssey"
+      },
+      "Invincibility Mushroom": {
+        "name": "Invincibility Mushroom",
+        "note": "toadInvincibility"
+      }
+    }
+  },
+  "Wii U:Captain Toad: Treasure Tracker": {
+    "url": "https://www.mariowiki.com/amiibo",
+    "entries": {
+      "000a000000380102": ["pixel"]
+    },
+    "rewards": {
+      "pixel": {
+        "name": "Pixel Toad · Hide & Seek",
+        "note": "toadPixel"
+      }
+    }
+  },
+  "Mario & Sonic at the Rio 2016 Olympic Games": {
+    "url": "https://www.mariowiki.com/Mario_%26_Sonic_at_the_Rio_2016_Olympic_Games_(Nintendo_3DS)#amiibo",
+    "entries": {
+      "3200000000300002": ["Sonic"],
+      "0000000000340102": ["Mario"],
+      "00000004043f1c02": ["Mario"],
+      "0000000002390602": ["Mario"],
+      "0000010000190002": ["Mario"],
+      "0000030003a60102": ["Mario"],
+      "0000000003710102": ["Mario"],
+      "0000040004c10102": ["Mario"],
+      "0000000000000002": ["Mario"],
+      "00000000003c0102": ["Mario"],
+      "00000000003d0102": ["Mario"],
+      "0000000002380602": ["Mario"],
+      "0000050004e90102": ["Mario"]
+    },
+    "rewards": {
+      "Sonic": {
+        "name": "Super Sonic Mii Suit",
+        "note": "rioDay"
+      },
+      "Mario": {
+        "name": "Gold Mario Mii Suit",
+        "note": "rioDay"
+      }
+    }
+  },
+  "Wii U:Mario & Sonic at the Rio 2016 Olympic Games": {
+    "url": "https://www.mariowiki.com/Mario_%26_Sonic_at_the_Rio_2016_Olympic_Games_(Wii_U)#amiibo",
+    "entries": {
+      "3200000000300002": ["Sonic"],
+      "0000000000340102": ["Mario"],
+      "00000004043f1c02": ["Mario"],
+      "0000000002390602": ["Mario"],
+      "0000010000190002": ["Mario"],
+      "0000030003a60102": ["Mario"],
+      "0000000003710102": ["Mario"],
+      "0000040004c10102": ["Mario"],
+      "0000000000000002": ["Mario"],
+      "00000000003c0102": ["Mario"],
+      "00000000003d0102": ["Mario"],
+      "0000000002380602": ["Mario"],
+      "0000050004e90102": ["Mario"]
+    },
+    "rewards": {
+      "Sonic": {
+        "name": "Super Sonic Mii Suit",
+        "note": "rioLeague"
+      },
+      "Mario": {
+        "name": "Gold Mario Mii Suit",
+        "note": "rioLeague"
+      }
+    }
   }
 }

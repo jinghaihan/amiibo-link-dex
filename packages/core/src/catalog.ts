@@ -1,5 +1,5 @@
 import type { Catalog, Figure, Game, Locale, LocalizedNames } from '@amiibo-link/data'
-import { figureRewards, languages, newHorizons, newHorizonsFigureNames, newHorizonsRewards } from '@amiibo-link/data'
+import { figureRewards, languages, newHorizons, newHorizonsFigureNames, newHorizonsRewards, rewardKey } from '@amiibo-link/data'
 
 export type { Catalog, Figure, Game, Locale } from '@amiibo-link/data'
 export interface Suggestion { key: string, kind: 'game' | 'figure', label: string, subtitle?: string, game?: number, figure?: Figure }
@@ -67,7 +67,7 @@ function searchIndex(catalog: Catalog) {
 
   const index = new Map<string, SearchEntry>()
   const normalized = new Map<string, string>()
-  const gameTitles = catalog.games.map(gameBase)
+  const gameTitles = catalog.games.map(game => rewardKey(gameBase(game), game.platform))
   for (const figure of catalog.figures) {
     const byGame = new Map<string, string[]>()
     for (const [gameIndex] of figure.games ?? []) {
@@ -147,6 +147,7 @@ export function searchFigures(catalog: Catalog, query: string, gameIndex: number
       games.add(index)
   }
 
+  const rewardKeys = title && new Set(Array.from(games, index => rewardKey(title, catalog.games[index]!.platform)))
   const index = text ? searchIndex(catalog) : undefined
   const figures: Figure[] = []
   const nameMatches: Figure[] = []
@@ -158,8 +159,8 @@ export function searchFigures(catalog: Catalog, query: string, gameIndex: number
 
     const entry = index?.get(figureKey(figure))
     const nameMatch = entry && includesWords(entry.text, words)
-    const rewardNames = title ? [entry?.rewards.get(title) ?? []] : entry?.rewards.values()
-    const rewardMatch = !nameMatch && rewardNames && Array.from(rewardNames).some(names => matchesReward(names, words))
+    const rewardMatch = !nameMatch && entry && Array.from(entry.rewards).some(([key, names]) =>
+      (!rewardKeys || rewardKeys.has(key)) && matchesReward(names, words))
 
     if (nameMatch)
       nameMatches.push(figure)

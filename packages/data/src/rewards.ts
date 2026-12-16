@@ -76,6 +76,11 @@ const curatedGames: Record<string, {
   ...zeldaExtrasData,
 }
 
+export function rewardKey(game: string, platform: string) {
+  const edition = `${platform}:${game}`
+  return curatedGames[edition] ? edition : game
+}
+
 export function figureRewards(id: string, game: string): Rewards | undefined {
   const curated = curatedGames[game]
   if (curated) {

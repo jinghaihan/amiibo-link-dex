@@ -1,5 +1,5 @@
 import type { Catalog, Figure, Game } from './catalog'
-import { gameCovers as covers } from '@amiibo-link/data'
+import { gameCovers as covers, rewardKey } from '@amiibo-link/data'
 import { gameBase, matchGame, normalize } from './catalog'
 import { gameReleaseDate } from './game-order'
 
@@ -29,7 +29,7 @@ export function gameLibrary(catalog: Catalog) {
   // Only combine editions when both the compatible figures and their effects match.
   const groups = new Map<string, number[]>()
   for (const [index, game] of catalog.games.entries()) {
-    const key = JSON.stringify([gameBase(game), entries[index]])
+    const key = JSON.stringify([rewardKey(gameBase(game), game.platform), entries[index]])
     const group = groups.get(key) ?? []
     if (game.platform === 'Switch')
       group.unshift(index)
