@@ -236,5 +236,173 @@
         }
       }
     }
+  },
+  "Metroid Prime: Blast Ball": {
+    "url": "https://metroid.fandom.com/wiki/Paint_Job",
+    "entries": {
+      "0004000002620102": ["Rosalina"],
+      "0004010004ea0102": ["Rosalina"],
+      "0004010000130002": ["Rosalina"],
+      "0001000000350102": ["Luigi"],
+      "05c0000000060002": ["Samus"],
+      "05c00000043b1302": ["Samus"],
+      "05c00000043a1302": ["Samus"],
+      "0005ff00023a0702": ["Bowser"],
+      "00010000000c0002": ["Luigi"],
+      "0001000404401c02": ["Luigi"],
+      "0005000003730102": ["Bowser"],
+      "0000000000340102": ["Mario"],
+      "00000004043f1c02": ["Mario"],
+      "0002000003720102": ["Peach"],
+      "0000000002390602": ["Mario"],
+      "0000010000190002": ["Mario"],
+      "0005000000140002": ["Bowser"],
+      "05c0000004121302": ["Samus"],
+      "0000030003a60102": ["Mario"],
+      "0000000003710102": ["Mario"],
+      "0002010003a70102": ["Peach"],
+      "0006000000150002": ["Bowser Jr."],
+      "05c1000003661302": ["Floating Parasite"],
+      "0000040004c10102": ["Mario"],
+      "0000000000000002": ["Mario"],
+      "0002000000360102": ["Peach"],
+      "0002000000010002": ["Peach"],
+      "0002000404411c02": ["Peach"],
+      "00000000003c0102": ["Mario"],
+      "05c00100001d0002": ["Zero Suit Samus"],
+      "0005000000390102": ["Bowser"],
+      "00000000003d0102": ["Mario"],
+      "0000000002380602": ["Mario"],
+      "0000050004e90102": ["Mario"],
+      "05c0000003651302": ["Samus"]
+    },
+    "rewards": {
+      "Rosalina": {
+        "name": "Rosalina",
+        "note": "blastPaint"
+      },
+      "Luigi": {
+        "name": "Luigi",
+        "note": "blastPaint"
+      },
+      "Samus": {
+        "name": "Samus",
+        "note": "blastPaint"
+      },
+      "Bowser": {
+        "name": "Bowser",
+        "note": "blastPaint"
+      },
+      "Mario": {
+        "name": "Mario",
+        "note": "blastPaint"
+      },
+      "Peach": {
+        "name": "Peach",
+        "note": "blastPaint"
+      },
+      "Bowser Jr.": {
+        "name": "Bowser Jr.",
+        "note": "blastPaint"
+      },
+      "Floating Parasite": {
+        "name": "Floating Parasite",
+        "note": "blastPaint"
+      },
+      "Zero Suit Samus": {
+        "name": "Zero Suit Samus",
+        "note": "blastPaint"
+      }
+    }
+  },
+  "Metroid Prime: Federation Force": {
+    "url": "https://metroid.fandom.com/wiki/Paint_Job",
+    "entries": {
+      "0004000002620102": ["Rosalina"],
+      "0004010004ea0102": ["Rosalina"],
+      "0004010000130002": ["Rosalina"],
+      "0001000000350102": ["Luigi"],
+      "05c0000000060002": ["Samus", "Bounty Hunter"],
+      "05c00000043b1302": ["Samus", "Bounty Hunter"],
+      "05c00000043a1302": ["Samus", "Bounty Hunter"],
+      "0005ff00023a0702": ["Bowser"],
+      "00010000000c0002": ["Luigi"],
+      "0001000404401c02": ["Luigi"],
+      "0005000003730102": ["Bowser"],
+      "0000000000340102": ["Mario"],
+      "00000004043f1c02": ["Mario"],
+      "0002000003720102": ["Peach"],
+      "0000000002390602": ["Mario"],
+      "0000010000190002": ["Mario"],
+      "0005000000140002": ["Bowser"],
+      "05c0000004121302": ["Samus", "Bounty Hunter"],
+      "0000030003a60102": ["Mario"],
+      "0000000003710102": ["Mario"],
+      "0002010003a70102": ["Peach"],
+      "0006000000150002": ["Bowser Jr."],
+      "05c1000003661302": ["Floating Parasite", "Flying Life-Form"],
+      "0000040004c10102": ["Mario"],
+      "0000000000000002": ["Mario"],
+      "0002000000360102": ["Peach"],
+      "0002000000010002": ["Peach"],
+      "0002000404411c02": ["Peach"],
+      "00000000003c0102": ["Mario"],
+      "05c00100001d0002": ["Zero Suit Samus", "Zero Suit"],
+      "0005000000390102": ["Bowser"],
+      "00000000003d0102": ["Mario"],
+      "0000000002380602": ["Mario"],
+      "0000050004e90102": ["Mario"],
+      "05c0000003651302": ["Samus", "Bounty Hunter"]
+    },
+    "rewards": {
+      "Rosalina": {
+        "name": "Rosalina",
+        "note": "blastPaint"
+      },
+      "Luigi": {
+        "name": "Luigi",
+        "note": "blastPaint"
+      },
+      "Samus": {
+        "name": "Samus",
+        "note": "blastPaint"
+      },
+      "Bounty Hunter": {
+        "name": "Bounty Hunter",
+        "note": "hunterMissile"
+      },
+      "Bowser": {
+        "name": "Bowser",
+        "note": "blastPaint"
+      },
+      "Mario": {
+        "name": "Mario",
+        "note": "blastPaint"
+      },
+      "Peach": {
+        "name": "Peach",
+        "note": "blastPaint"
+      },
+      "Bowser Jr.": {
+        "name": "Bowser Jr.",
+        "note": "blastPaint"
+      },
+      "Floating Parasite": {
+        "name": "Floating Parasite",
+        "note": "blastPaint"
+      },
+      "Flying Life-Form": {
+        "name": "Flying Life-Form",
+        "note": "hunterRepair"
+      },
+      "Zero Suit Samus": {
+        "name": "Zero Suit Samus",
+        "note": "blastPaint"
+      },
+      "Zero Suit": {
+        "name": "Zero Suit",
+        "note": "hunterSlow"
+      }
+    }
   }
 }
