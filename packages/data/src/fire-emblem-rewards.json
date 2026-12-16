@@ -488,5 +488,80 @@
         }
       }
     }
+  },
+  "Code Name: S.T.E.A.M.": {
+    "url": "https://fireemblemwiki.org/wiki/Code_Name:_S.T.E.A.M.",
+    "entries": {
+      "2102000000290002": ["Parallel Falchion", "Nidhogg", "Born Leader", "Awakening"],
+      "2101000000180002": ["Ragnell", "Urvan", "Push", "Aether"],
+      "21000000000b0002": ["Falchion", "Rapier", "Destiny", "Lodestar"],
+      "21030000002a0002": ["Levin Sword", "Tome", "Tactician", "Thoron"]
+    },
+    "rewards": {
+      "Parallel Falchion": {
+        "name": "Parallel Falchion",
+        "note": "steamMain"
+      },
+      "Nidhogg": {
+        "name": "Nidhogg",
+        "note": "steamSub"
+      },
+      "Born Leader": {
+        "name": "Born Leader",
+        "note": "steamAbility"
+      },
+      "Awakening": {
+        "name": "Awakening",
+        "note": "steamSpecial"
+      },
+      "Ragnell": {
+        "name": "Ragnell",
+        "note": "steamMain"
+      },
+      "Urvan": {
+        "name": "Urvan",
+        "note": "steamSub"
+      },
+      "Push": {
+        "name": "Push",
+        "note": "steamAbility"
+      },
+      "Aether": {
+        "name": "Aether",
+        "note": "steamSpecial"
+      },
+      "Falchion": {
+        "name": "Falchion",
+        "note": "steamMain"
+      },
+      "Rapier": {
+        "name": "Rapier",
+        "note": "steamSub"
+      },
+      "Destiny": {
+        "name": "Destiny",
+        "note": "steamAbility"
+      },
+      "Lodestar": {
+        "name": "Lodestar",
+        "note": "steamSpecial"
+      },
+      "Levin Sword": {
+        "name": "Levin Sword",
+        "note": "steamMain"
+      },
+      "Tome": {
+        "name": "Tome",
+        "note": "steamSub"
+      },
+      "Tactician": {
+        "name": "Tactician",
+        "note": "steamAbility"
+      },
+      "Thoron": {
+        "name": "Thoron",
+        "note": "steamSpecial"
+      }
+    }
   }
 }
