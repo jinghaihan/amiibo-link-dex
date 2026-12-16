@@ -62,5 +62,146 @@
         "note": "shovelFairy"
       }
     }
+  },
+  "Shovel Knight Showdown": {
+    "url": "https://shovelknight.fandom.com/wiki/Amiibo",
+    "entries": {
+      "35c0000003920a02": ["Baron Set"],
+      "35c30000036e0a02": ["Ultimate Supreme Set"],
+      "35c0000002500a02": ["Baron Set"],
+      "35c20000036d0a02": ["Lich Lord Set"],
+      "35c10000036c0a02": ["Boomtech Set"]
+    },
+    "rewards": {
+      "Baron Set": {
+        "name": "Baron Set",
+        "note": "showSet"
+      },
+      "Ultimate Supreme Set": {
+        "name": "Ultimate Supreme Set",
+        "note": "showSet"
+      },
+      "Lich Lord Set": {
+        "name": "Lich Lord Set",
+        "note": "showSet"
+      },
+      "Boomtech Set": {
+        "name": "Boomtech Set",
+        "note": "showSet"
+      }
+    }
+  },
+  "Shovel Knight": {
+    "url": "https://shovelknight.fandom.com/wiki/Amiibo",
+    "entries": {
+      "35c0000003920a02": ["Fairy of Shovelry", "Custom Knight"],
+      "35c30000036e0a02": ["Fairy of Royalty", "Ultimate Supreme Set"],
+      "35c0000002500a02": ["Fairy of Shovelry", "Custom Knight"],
+      "35c20000036d0a02": ["Fairy of Torment", "Lich Lord Set"],
+      "35c10000036c0a02": ["Fairy of Alchemy", "Boomtech Set"]
+    },
+    "shared": ["Challenge Stages"],
+    "rewards": {
+      "Fairy of Shovelry": {
+        "name": "Fairy of Shovelry",
+        "note": "meeber"
+      },
+      "Custom Knight": {
+        "name": "Custom Knight",
+        "note": "customKnight"
+      },
+      "Challenge Stages": {
+        "name": "Challenge Stages",
+        "note": "knightStages"
+      },
+      "Fairy of Royalty": {
+        "name": "Fairy of Royalty",
+        "note": "meeber"
+      },
+      "Ultimate Supreme Set": {
+        "name": "Ultimate Supreme Set",
+        "note": "summonSet"
+      },
+      "Fairy of Torment": {
+        "name": "Fairy of Torment",
+        "note": "meeber"
+      },
+      "Lich Lord Set": {
+        "name": "Lich Lord Set",
+        "note": "summonSet"
+      },
+      "Fairy of Alchemy": {
+        "name": "Fairy of Alchemy",
+        "note": "meeber"
+      },
+      "Boomtech Set": {
+        "name": "Boomtech Set",
+        "note": "summonSet"
+      }
+    }
+  },
+  "Cyber Shadow": {
+    "url": "https://shovelknight.fandom.com/wiki/Amiibo",
+    "entries": {
+      "35c0000003920a02": ["Shovel Knight"],
+      "35c30000036e0a02": ["King Knight"],
+      "35c0000002500a02": ["Shovel Knight"],
+      "35c20000036d0a02": ["Specter Knight"],
+      "35c10000036c0a02": ["Plague Knight"]
+    },
+    "rewards": {
+      "Shovel Knight": {
+        "name": "Shovel Knight · Robot Fairy",
+        "note": "cyberPalette"
+      },
+      "King Knight": {
+        "name": "King Knight · Robot Fairy",
+        "note": "cyberPalette"
+      },
+      "Specter Knight": {
+        "name": "Specter Knight · Robot Fairy",
+        "note": "cyberPalette"
+      },
+      "Plague Knight": {
+        "name": "Plague Knight · Robot Fairy",
+        "note": "cyberPalette"
+      }
+    }
+  },
+  "Azure Striker Gunvolt 2": {
+    "url": "https://shovelknight.fandom.com/wiki/Amiibo",
+    "entries": {
+      "35c0000003920a02": [],
+      "35c0000002500a02": []
+    },
+    "shared": ["ring", "code"],
+    "rewards": {
+      "ring": {
+        "name": "Shovel Ring",
+        "note": "gunvoltRing"
+      },
+      "code": {
+        "name": "Code of Shovelry",
+        "note": "copenCode"
+      }
+    }
+  },
+  "Azure Striker Gunvolt: Striker Pack": {
+    "url": "https://shovelknight.fandom.com/wiki/Amiibo",
+    "entries": {
+      "35c0000003920a02": [],
+      "35c0000002500a02": []
+    },
+    "shared": ["ring", "code"],
+    "rewards": {
+      "ring": {
+        "name": "Shovel Ring",
+        "note": "gunvoltRing"
+      },
+      "code": {
+        "name": "Code of Shovelry",
+        "note": "copenCode"
+      }
+    }
   }
 }
