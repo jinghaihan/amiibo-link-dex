@@ -131,17 +131,28 @@ try {
 
     const cards = page.locator('.game-card')
     const lastColumn = await cards.evaluateAll(items => items.findLastIndex(item => item.offsetTop === items[0].offsetTop))
-    for (const index of [0, lastColumn]) {
-      const cover = cards.nth(index).locator('.cartridge')
-      await cover.hover()
-      const visible = await cover.evaluate(async (element) => {
-        await Promise.all(element.getAnimations().map(animation => animation.finished))
-        const { top, left, right } = element.getBoundingClientRect()
+    for (const [index, atHeader] of [[0, false], [lastColumn, false], [0, true], [lastColumn + 1, true]]) {
+      const card = cards.nth(index)
+      if (atHeader) {
+        await card.evaluate((node) => {
+          const header = document.querySelector('.search-shell').getBoundingClientRect()
+          window.scrollBy(0, Math.floor(node.getBoundingClientRect().top - header.bottom))
+        })
+      }
+      // Locator.hover() can auto-scroll the page away from the edge being tested.
+      const box = await card.boundingBox()
+      await page.mouse.move(box.x + box.width / 2, box.y + 50)
+      const visible = await card.evaluate(async (node) => {
+        const media = node.querySelector('.cartridge')
+        await Promise.all(media.getAnimations().map(animation => animation.finished))
+        const { top, left, right } = media.getBoundingClientRect()
         const header = document.querySelector('.search-shell').getBoundingClientRect()
-        return top >= header.bottom && left >= 0 && right <= window.innerWidth
+        return node.matches(':hover') && top >= header.bottom && left >= 0 && right <= window.innerWidth
       })
-      assert.ok(visible, `Hovered cartridge in column ${index + 1} is clipped at ${width}px`)
+      assert.ok(visible, `Hovered cartridge ${index + 1} is clipped at ${width}px (at header: ${atHeader})`)
     }
+    await page.mouse.move(0, 0)
+    await page.evaluate(() => window.scrollTo(0, 0))
   }
 
   await search.fill('塞尔达')

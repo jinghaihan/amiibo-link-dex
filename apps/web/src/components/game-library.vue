@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { LibraryGame, Locale } from '@amiibo-link/core'
 import { gameName } from '@amiibo-link/core'
+import { onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
@@ -8,6 +9,24 @@ import switchLogo from '../assets/nintendo-switch.svg'
 defineProps<{ games: LibraryGame[] }>()
 const { locale, t } = useI18n()
 const logos = { 'Switch': switchLogo, 'Switch 2': switch2Logo, 'Wii U': undefined, '3DS': undefined }
+
+function checkHoverSpace() {
+  const card = document.querySelector('.game-card:hover')
+  if (!card)
+    return
+  const header = document.querySelector('.search-shell')
+  const gap = card.getBoundingClientRect().top - (header?.getBoundingClientRect().bottom ?? 0)
+  card.classList.toggle('near-header', gap < 3)
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', checkHoverSpace, { passive: true })
+  window.addEventListener('resize', checkHoverSpace)
+})
+onUnmounted(() => {
+  window.removeEventListener('scroll', checkHoverSpace)
+  window.removeEventListener('resize', checkHoverSpace)
+})
 </script>
 
 <template>
@@ -16,7 +35,7 @@ const logos = { 'Switch': switchLogo, 'Switch 2': switch2Logo, 'Wii U': undefine
       {{ t('noGames') }}
     </p>
     <div v-else class="game-grid">
-      <a v-for="entry in games" :key="entry.href" :href="entry.href" class="game-card">
+      <a v-for="entry in games" :key="entry.href" :href="entry.href" class="game-card" @pointerenter="checkHoverSpace">
         <span class="cartridge">
           <span class="game-cover">
             <span class="i-lucide-gamepad-2" aria-hidden="true" />

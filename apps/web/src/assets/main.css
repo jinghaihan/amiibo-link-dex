@@ -96,7 +96,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .game-system { display: flex; font-size: 11px; }
 .game-system img { height: 14px; opacity: .74; }
 @media (hover: hover) {
-  .game-card:hover .cartridge { transform: translateY(-3px); }
+  .game-card:hover:not(.near-header) .cartridge { transform: translateY(-3px); }
+  .game-card:hover.near-header .cartridge { filter: brightness(1.08); transition: none; }
 }
 .footer-tools::before { content: ""; position: absolute; inset: -10px auto calc(-1 * max(12px, env(safe-area-inset-bottom))) calc(-1 * var(--gutter)); z-index: -1; width: 100vw; pointer-events: none; background: var(--geist-background-100); border-top: 1px solid var(--line); }
 @media (max-width: 780px) {
