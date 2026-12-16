@@ -127,36 +127,36 @@
         "label": "outfits",
         "column": "afterChapter",
         "items": [
-          { "name": "Marth Style", "note": "chapter", "value": 4 },
-          { "name": "Celica Style", "note": "chapter", "value": 4 },
-          { "name": "Sigurd Style", "note": "chapter", "value": 4 },
-          { "name": "Micaiah Style", "note": "chapter", "value": 6 },
-          { "name": "Roy Style", "note": "chapter", "value": 8 },
-          { "name": "Leif Style", "note": "chapter", "value": 9 },
-          { "name": "Lyn Style", "note": "chapter", "value": 11 },
-          { "name": "Lucina Style", "note": "chapter", "value": 11 },
-          { "name": "Ike Style", "note": "chapter", "value": 13 },
-          { "name": "Byleth Style", "note": "chapter", "value": 14 },
-          { "name": "Corrin Style", "note": "chapter", "value": 15 },
-          { "name": "Eirika Style", "note": "chapter", "value": 16 }
+          { "name": "Marth Style", "note": "chapter", "names": { "ja": "英雄王の衣装" }, "value": 4 },
+          { "name": "Celica Style", "note": "chapter", "names": { "ja": "慈愛の王女の衣装" }, "value": 4 },
+          { "name": "Sigurd Style", "note": "chapter", "names": { "ja": "聖騎士の衣装" }, "value": 4 },
+          { "name": "Micaiah Style", "note": "chapter", "names": { "ja": "暁の巫女の衣装" }, "value": 6 },
+          { "name": "Roy Style", "note": "chapter", "names": { "ja": "若き獅子の衣装" }, "value": 8 },
+          { "name": "Leif Style", "note": "chapter", "names": { "ja": "賢王の衣装" }, "value": 9 },
+          { "name": "Lyn Style", "note": "chapter", "names": { "ja": "草原の公女の衣装" }, "value": 11 },
+          { "name": "Lucina Style", "note": "chapter", "names": { "ja": "聖王女の衣装" }, "value": 11 },
+          { "name": "Ike Style", "note": "chapter", "names": { "ja": "蒼炎の勇者の衣装" }, "value": 13 },
+          { "name": "Byleth Style", "note": "chapter", "names": { "ja": "導き手の衣装" }, "value": 14 },
+          { "name": "Corrin Style", "note": "chapter", "names": { "ja": "未来を選びし者の衣装" }, "value": 15 },
+          { "name": "Eirika Style", "note": "chapter", "names": { "ja": "碧き風空の衣装" }, "value": 16 }
         ]
       },
       {
         "label": "music",
         "column": "afterChapter",
         "items": [
-          { "name": "Trouble! (Marth)", "note": "chapter", "value": 4 },
-          { "name": "With Mila’s Divine Protection", "note": "chapter", "value": 4 },
-          { "name": "End of the Holy War", "note": "chapter", "value": 4 },
-          { "name": "Echoes of Daybreak", "note": "chapter", "value": 6 },
-          { "name": "Beneath a New Light (Roy)", "note": "chapter", "value": 8 },
-          { "name": "Let’s Go, Leif!", "note": "chapter", "value": 9 },
-          { "name": "Wind across the Plains", "note": "chapter", "value": 11 },
-          { "name": "Destiny (Ablaze)", "note": "chapter", "value": 11 },
-          { "name": "The Devoted", "note": "chapter", "value": 13 },
-          { "name": "Fódlan Winds", "note": "chapter", "value": 14 },
-          { "name": "End of All (Below)", "note": "chapter", "value": 15 },
-          { "name": "The Final Battle", "note": "chapter", "value": 16 }
+          { "name": "Trouble! (Marth)", "note": "chapter", "names": { "ja": "ストーリー2各マップの始まり" }, "value": 4 },
+          { "name": "With Mila’s Divine Protection", "note": "chapter", "names": { "ja": "戦闘マップ3戦闘MAP2_1(セリカ1)" }, "value": 4 },
+          { "name": "End of the Holy War", "note": "chapter", "names": { "ja": "終章(最後の聖戦)" }, "value": 4 },
+          { "name": "Echoes of Daybreak", "note": "chapter", "names": { "ja": "暁鐘の響鳴りて" }, "value": 6 },
+          { "name": "Beneath a New Light (Roy)", "note": "chapter", "names": { "ja": "新たなる光の下へ～ロイの勇気" }, "value": 8 },
+          { "name": "Let’s Go, Leif!", "note": "chapter", "names": { "ja": "章終わりゆけゆけリーフ" }, "value": 9 },
+          { "name": "Wind across the Plains", "note": "chapter", "names": { "ja": "草原の風" }, "value": 11 },
+          { "name": "Destiny (Ablaze)", "note": "chapter", "names": { "ja": "宿命～炎" }, "value": 11 },
+          { "name": "The Devoted", "note": "chapter", "names": { "ja": "忠義尽くさん" }, "value": 13 },
+          { "name": "Fódlan Winds", "note": "chapter", "names": { "ja": "フォドラの暁風" }, "value": 14 },
+          { "name": "End of All (Below)", "note": "chapter", "names": { "ja": "すべての路の果てに～煉" }, "value": 15 },
+          { "name": "The Final Battle", "note": "chapter", "names": { "ja": "最後の戦い" }, "value": 16 }
         ]
       },
       {
@@ -219,6 +219,8 @@
         "name": "Fashion Ticket",
         "note": "feFashionTicket",
         "names": {
+          "zh-Hans": "服装券",
+          "zh-Hant": "服裝券",
           "ja": "衣装交換チケット"
         }
       },
@@ -226,6 +228,8 @@
         "name": "Music Ticket",
         "note": "feMusicTicket",
         "names": {
+          "zh-Hans": "音乐券",
+          "zh-Hant": "音樂券",
           "ja": "楽曲交換チケット"
         }
       },
@@ -233,6 +237,8 @@
         "name": "Relay Ticket",
         "note": "feRelayTicket",
         "names": {
+          "zh-Hans": "续战开打票券",
+          "zh-Hant": "續戰開打票券",
           "ja": "繋戦開始チケット"
         }
       }
@@ -490,7 +496,7 @@
     }
   },
   "Code Name: S.T.E.A.M.": {
-    "url": "https://fireemblemwiki.org/wiki/Code_Name:_S.T.E.A.M.",
+    "url": "https://fireemblemwiki.org/wiki/Code_Name:_S.T.E.A.M.#Playable_characters",
     "entries": {
       "2102000000290002": ["Parallel Falchion", "Nidhogg", "Born Leader", "Awakening"],
       "2101000000180002": ["Ragnell", "Urvan", "Push", "Aether"],
