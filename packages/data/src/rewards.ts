@@ -14,21 +14,31 @@ import splatoonData from './splatoon-rewards.json'
 import streetFighterData from './street-fighter-rewards.json'
 import xenobladeData from './xenoblade-rewards.json'
 import yoshiData from './yoshi-rewards.json'
+import { zeldaRewards } from './zelda'
 import zeldaExtrasData from './zelda-extras-rewards.json'
-import rewardData from './zelda-rewards.json'
 
 type LocalizedNames = Partial<Record<Locale, string>>
-interface Reward { name: string, note: string, names?: LocalizedNames }
-interface RewardEntry { section: string, items: Reward[] }
-interface GameRewards {
-  revision: number
-  entries: Record<string, RewardEntry>
-  names: Record<string, LocalizedNames>
+export interface Reward { name: string, note: string, names?: LocalizedNames }
+export interface RewardGroup {
+  label: string
+  rate?: number
+  quantity?: string
+  column?: string
+  baseColumn?: string
+  lockedHint?: string
+  items: (Reward & { rate?: number, count?: number, available?: number[], hint?: string })[]
+  hints?: string[]
 }
-
-const games: Record<string, GameRewards> = {
-  'The Legend of Zelda: Breath of the Wild': rewardData.botw,
-  'The Legend of Zelda: Tears of the Kingdom': rewardData.totk,
+export interface RewardTable {
+  key: string
+  stages?: string[]
+  groups: RewardGroup[]
+  specials?: Reward[]
+}
+export interface Rewards {
+  url: string
+  items: Reward[]
+  table?: RewardTable
 }
 
 const curatedGames: Record<string, {
@@ -55,7 +65,7 @@ const curatedGames: Record<string, {
   ...zeldaExtrasData,
 }
 
-export function figureRewards(id: string, game: string) {
+export function figureRewards(id: string, game: string): Rewards | undefined {
   const curated = curatedGames[game]
   if (curated) {
     const keys = curated.entries[id]
@@ -65,14 +75,7 @@ export function figureRewards(id: string, game: string) {
     return { url: curated.url, items }
   }
 
-  const data = games[game]
-  const entry = data?.entries[id]
-  if (!data || !entry)
-    return undefined
-  return {
-    url: `https://zeldawiki.wiki/w/index.php?oldid=${data.revision}#${encodeURIComponent(entry.section)}`,
-    items: entry.items.map(item => ({ ...item, names: data.names[item.name] })),
-  }
+  return zeldaRewards(id, game)
 }
 
 export function rewardName(item: Reward, locale: Locale) {
