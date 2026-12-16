@@ -114,6 +114,17 @@ try {
 
   await page.locator('.catalog-views a[href="#games"]').click()
   await page.locator('.game-card').first().waitFor()
+  const covers = await page.locator('.game-card').evaluateAll(cards => cards.map(card => ({
+    platform: card.querySelector('.cartridge').dataset.platform,
+    systems: Array.from(card.querySelectorAll('.game-system'), item => item.querySelector('img')?.alt ?? item.textContent.trim()),
+  })))
+  const platforms = ['Switch 2', 'Switch', 'Wii U', '3DS']
+  const groups = covers.filter((item, index) => item.platform !== covers[index - 1]?.platform)
+  assert.deepEqual(groups.map(item => item.platform), platforms)
+  for (const item of covers)
+    assert.equal(item.platform, platforms.find(platform => item.systems.includes(platform)))
+  console.log(`PASS: newest supported platform on all ${covers.length} game covers`)
+
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 844 })
     const aligned = await page.locator('.game-card').evaluateAll((cards) => {

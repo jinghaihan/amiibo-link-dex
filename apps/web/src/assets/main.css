@@ -73,7 +73,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .game-back { flex: none; max-width: 40%; padding: 0 8px; gap: 10px; color: inherit; white-space: nowrap; font-size: 14px; }
 .game-back img { width: 30px; height: 30px; border-radius: 4px; object-fit: contain; }
 .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 24px 16px; }
-.game-card { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; border-radius: 8px; }
+.game-card { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; border-radius: 8px; }
 .cartridge {
   display: block;
   position: relative;
@@ -90,6 +90,73 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .game-cover img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
 .game-cover img[src*="/jp/"], .game-back img[src*="/jp/"] { background: white; }
 .game-cover img[src$="/niconico.jpg"] { object-fit: cover; transform: scale(1.38); }
+
+/* Each shell occupies 109% of the card width in height, including margins. */
+.cartridge[data-platform="Switch 2"] {
+  background: linear-gradient(45deg, transparent 5.7%, #ff6666 5.9%, #97050a 6.6%, transparent 7%), linear-gradient(115deg, #ff3936, #e5101d 55%, #bc0011);
+  box-shadow: inset 0 1px 1px #ffffff75, inset 1px 0 #ffffff35, inset -1px 0 #ff797944, inset 0 -2px #83000b;
+}
+.cartridge[data-platform="Switch 2"]::before { background: linear-gradient(#76000b, #a7000f 90%, #ff5858); }
+.cartridge[data-platform="Switch 2"]::after { background: #940010; }
+.cartridge[data-platform="Switch 2"] .game-cover { box-shadow: 0 -1px 0 2px #93000c, 0 1px 0 2px #ff8080; }
+
+.cartridge[data-platform="3DS"] {
+  margin-block: 3.5%;
+  padding: 8% 12% 14% 8%;
+  border-radius: 5% 3% 6% 5%;
+  clip-path: polygon(0 0, 100% 0, 100% 18%, 96% 18%, 96% 100%, 0 100%);
+  background: linear-gradient(90deg, transparent 95%, #9d9da0 96%, transparent 96%) bottom / 100% 82% no-repeat, linear-gradient(125deg, #fafafa, #dcdde0 55%, #bababc);
+  box-shadow: inset 0 1px 1px white, inset 1px 0 #eee, inset 0 -2px #89898c;
+}
+.cartridge[data-platform="3DS"]::before {
+  inset: auto 4% 0 0;
+  height: 13%;
+  width: auto;
+  background: repeating-linear-gradient(transparent 0 2px, #0002 2px 3px, #fff7 3px 4px) center / 100% 12px no-repeat;
+  mask: linear-gradient(90deg, transparent 10%, black 10% 36%, transparent 36% 64%, black 64% 90%, transparent 90%);
+}
+.cartridge[data-platform="3DS"]::after { left: 43%; background: #98999b; }
+.cartridge[data-platform="3DS"] .game-cover { box-shadow: 0 -1px 0 2px #a7a8aa, 0 1px 0 2px #fff9; }
+
+.cartridge[data-platform="Wii U"] {
+  margin-block: 3.5%;
+  padding: 16% 18% 6% 2%;
+  clip-path: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  isolation: isolate;
+}
+.cartridge[data-platform="Wii U"]::before {
+  z-index: -1;
+  inset: 50% 0 auto auto;
+  transform: translateY(-50%);
+  width: 86%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle closest-side, transparent 0 2px, #131a240d 2px 3px), conic-gradient(from 20deg, #768093, #ddd, #89d8f9, #eed9fc, #fff0c4, #fcfafa, #a0aaba, #657182, #fff, #b1d9ef, #fff, #768093);
+  box-shadow: inset 0 0 0 1px #fffc, inset 0 0 0 3px #0004;
+}
+.cartridge[data-platform="Wii U"]::after {
+  content: attr(data-platform);
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 84%;
+  clip-path: none;
+  border-radius: 4% 6% 6% 4%;
+  aspect-ratio: auto;
+  text-align: center;
+  font-weight: 600;
+  font-size: 8cqw;
+  line-height: 16cqw;
+  letter-spacing: -.04em;
+  color: #fff;
+  background: linear-gradient(90deg, #005b84, #47caff 1%, #0081b1 2%, transparent 5% 96%, #ffffff33 98%, #004570), linear-gradient(115deg, #11c5ec, #0099c9 58%, #0075a8);
+  box-shadow: inset 0 1px 1px #fffb, inset 0 -2px 1px #00416a, 4px 0 6px -2px #0006;
+}
+.cartridge[data-platform="Wii U"] .game-cover { border-radius: 1%; box-shadow: 0 1px 1px #005473, 0 -1px 0 #fff8; }
+
 .game-title { margin-top: 10px; font-size: 14px; font-weight: 550; line-height: 1.4; overflow-wrap: anywhere; }
 .game-meta { padding-top: 5px; display: flex; gap: 5px; align-items: center; color: var(--muted); margin-top: auto; font-size: 12px; line-height: 16px; }
 .game-meta > :first-child { margin-right: auto; }

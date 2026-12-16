@@ -36,7 +36,7 @@ onUnmounted(() => {
     </p>
     <div v-else class="game-grid">
       <a v-for="entry in games" :key="entry.href" :href="entry.href" class="game-card" @pointerenter="checkHoverSpace">
-        <span class="cartridge">
+        <span class="cartridge" :data-platform="entry.displayPlatform" aria-hidden="true">
           <span class="game-cover">
             <span class="i-lucide-gamepad-2" aria-hidden="true" />
             <img v-if="entry.cover" :src="entry.cover" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" @error="($event.target as HTMLImageElement).hidden = true">
