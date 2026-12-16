@@ -24,4 +24,38 @@ describe('bundled catalog', () => {
       expect(selected.map(item => item.index)).toEqual([totk.index])
     }
   })
+
+  it('ranks the character series first and breaks edition ties by original release', () => {
+    const catalog = prepareCatalog(raw)
+    const figure = catalog.figures.find(item => item.id === '0100000000040002')!
+    const args = { catalog, figure, gameIndex: null, query: '', scoped: false }
+    const games = figureDetails(args)
+    expect(games.slice(0, 2).map(item => item.title.name)).toEqual([
+      'The Legend of Zelda: Tears of the Kingdom',
+      'The Legend of Zelda: Breath of the Wild',
+    ])
+    expect(games[0]!.platforms).toEqual(['Switch 2', 'Switch'])
+    expect(games[1]!.platforms).toEqual(['Switch 2', 'Switch', 'Wii U'])
+    const selected = catalog.games.findIndex(game => game.platform === 'Switch' && game.name === games[1]!.base)
+    expect(figureDetails({ ...args, gameIndex: selected })[0]!.index).toBe(selected)
+    const other = figureDetails({ ...args, query: '海拉鲁赛手服' })
+    expect(other[0]).toMatchObject({ base: 'Mario Kart 8 Deluxe', matchesReward: true })
+  })
+
+  it('keeps differing effects separate and falls back to date for an unknown series', () => {
+    const catalog = {
+      ...raw,
+      games: [
+        { platform: 'Wii U' as const, name: 'Mario Kart 8' },
+        { platform: 'Switch' as const, name: 'Mario Kart 8' },
+        { platform: 'Switch' as const, name: 'Super Smash Bros. Ultimate' },
+      ],
+      descriptions: ['First', 'Second'],
+    }
+    const figure = { ...raw.figures[0]!, gameSeries: undefined }
+    figure.games = [[0, [[0, false]]], [1, [[1, false]]], [2, [[0, false]]]]
+    const games = figureDetails({ catalog, figure, gameIndex: null, query: '', scoped: false })
+    expect(games.filter(game => game.base === 'Mario Kart 8')).toHaveLength(2)
+    expect(games[0]?.game.name).toBe('Super Smash Bros. Ultimate')
+  })
 })

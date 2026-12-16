@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Catalog, Figure, Locale } from '@amiibo-link/core'
-import { figureDetails, figureName, gameName } from '@amiibo-link/core'
+import { figureDetails, figureKey, figureName, gameName } from '@amiibo-link/core'
 import { rewardName } from '@amiibo-link/data'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -8,16 +8,16 @@ import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
 import FigureDisplay from './figure-display.vue'
 import RewardRow from './reward-row.vue'
+import RewardTable from './reward-table.vue'
 
 const props = defineProps<{ scoped: boolean, figure: Figure, catalog: Catalog, gameIndex: number | null, query: string }>()
 defineEmits<{ close: [] }>()
 const { locale, t } = useI18n()
 const panel = ref<HTMLElement>()
 const body = ref<HTMLElement>()
+const context = computed(() => JSON.stringify([figureKey(props.figure), props.gameIndex, props.query]))
 watch(() => props.figure, async () => {
   await nextTick()
-  if (body.value)
-    body.value.scrollTop = 0
   panel.value?.focus({ preventScroll: true })
 }, { immediate: true })
 const language = computed(() => locale.value as Locale)
@@ -25,6 +25,15 @@ const orList = computed(() => new Intl.ListFormat(language.value, { type: 'disju
 const bellFormat = computed(() => new Intl.NumberFormat(language.value))
 const platformLogos = { 'Switch': switchLogo, 'Switch 2': switch2Logo, 'Wii U': undefined, '3DS': undefined }
 const records = computed(() => figureDetails(props))
+
+function keepTitleVisible(event: MouseEvent) {
+  const section = (event.currentTarget as HTMLElement).parentElement
+  if (!body.value || !(section instanceof HTMLDetailsElement) || !section.open)
+    return
+  const offset = section.getBoundingClientRect().top - body.value.getBoundingClientRect().top
+  if (offset < 0)
+    body.value.scrollTop += offset
+}
 </script>
 
 <template>
@@ -40,17 +49,22 @@ const records = computed(() => figureDetails(props))
         <span class="i-lucide-x" aria-hidden="true" />
       </button>
     </div>
-    <div ref="body" class="detail-main">
+    <div :key="context" ref="body" class="detail-main">
       <p v-if="!records.length" class="muted">
         {{ t('noEffects') }}
       </p>
-      <component :is="scoped ? 'section' : 'details'" v-for="(record, index) in records" :key="record.index" class="game-detail" :open="scoped ? undefined : gameIndex !== null ? index === 0 : Boolean(record.verified || record.animalCrossing || index === 0)">
-        <summary v-if="!scoped">
-          <span>{{ gameName(record.game, language) }}</span>
-          <span v-if="platformLogos[record.game.platform]" class="game-platform game-platform-brand">
-            <img :src="platformLogos[record.game.platform]" :alt="`Nintendo ${record.game.platform}`" :title="`Nintendo ${record.game.platform}`">
+      <component
+        :is="scoped ? 'section' : 'details'" v-for="(record, index) in records"
+        :key="record.index" class="game-detail" :class="{ 'game-match': record.matchesReward }" :open="scoped ? undefined : index === 0"
+      >
+        <summary v-if="!scoped" @click="keepTitleVisible">
+          <span>{{ gameName(record.title, language) }}</span>
+          <span class="game-platform">
+            <template v-for="platform in record.platforms" :key="platform">
+              <img v-if="platformLogos[platform]" :src="platformLogos[platform]" :alt="`Nintendo ${platform}`" :title="`Nintendo ${platform}`">
+              <span v-else>{{ platform }}</span>
+            </template>
           </span>
-          <span v-else class="game-platform">{{ record.game.platform }}</span>
           <span class="i-lucide-chevron-down game-chevron" aria-hidden="true" />
         </summary>
         <template v-if="record.animalCrossing">
@@ -97,6 +111,10 @@ const records = computed(() => figureDetails(props))
             <a class="source-link" :href="record.animalCrossing.translations" target="_blank" rel="noopener noreferrer">{{ t('acnh.translations') }} <span class="i-lucide-arrow-up-right" aria-hidden="true" /></a>
           </div>
         </template>
+        <RewardTable
+          v-else-if="record.verified?.table"
+          :table="record.verified.table" :images="record.images" :query="query"
+        />
         <ul v-else-if="record.verified" class="reward-list">
           <RewardRow
             v-for="item in record.verified.items" :key="item.name"

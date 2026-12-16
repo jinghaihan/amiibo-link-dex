@@ -12,7 +12,6 @@ export function figureDetails({ catalog, figure, gameIndex, query, scoped }: {
   query: string
   scoped: boolean
 }) {
-  const seen = new Set<string>()
   const rewardGames = matchingRewardGames(catalog, figure, query)
   const compatible = figure.games ?? []
   const games = (scoped ? compatible.filter(([index]) => index === gameIndex) : compatible).map(([index, ids]) => {
@@ -32,17 +31,28 @@ export function figureDetails({ catalog, figure, gameIndex, query, scoped }: {
       animalCrossing,
       effects,
       matchesReward: rewardGames.has(base),
+      title: game,
+      platforms: [game.platform],
       hasDetails: Boolean(verified || animalCrossing),
       images: images[base],
     }
   })
-  return orderGameDetails(games, catalog, gameIndex, query).filter(({ base, verified, animalCrossing, effects }) => {
-    if (!verified && !animalCrossing && !effects.length)
-      return false
-    const key = verified || animalCrossing ? base : JSON.stringify([base, effects])
-    if (seen.has(key))
-      return false
-    seen.add(key)
-    return true
-  })
+  // Rank before merging so an explicit edition keeps its place and identity.
+  const groups = new Map<string, typeof games[number]>()
+  for (const record of orderGameDetails(games, catalog, gameIndex, query, figure.gameSeries)) {
+    const { base, effects, hasDetails, game } = record
+    if (!hasDetails && !effects.length)
+      continue
+    const key = hasDetails ? base : JSON.stringify([base, effects])
+    const existing = groups.get(key)
+    if (!existing) {
+      groups.set(key, record)
+      continue
+    }
+    if (!existing.platforms.includes(game.platform))
+      existing.platforms.push(game.platform)
+    if (game.name === base)
+      existing.title = game
+  }
+  return [...groups.values()]
 }

@@ -14,11 +14,17 @@ export function gameReleaseDate(game: Game) {
   return dates[`${game.platform}:${game.name}`] ?? ''
 }
 
+function originalDate(game: Game) {
+  const base = gameBase(game)
+  return base === game.name ? gameReleaseDate(game) : gameReleaseDate({ name: base, platform: 'Switch' })
+}
+
 export function orderGameDetails<T extends GameDetail>(
   records: T[],
   catalog: Catalog,
   gameIndex: number | null,
   query = '',
+  characterSeries?: string,
 ): T[] {
   const selected = gameIndex === null ? undefined : catalog.games[gameIndex]
   const series = selected?.gameSeries ?? findGameSeries(catalog, query)?.[0]
@@ -31,13 +37,16 @@ export function orderGameDetails<T extends GameDetail>(
       return 2
     if (series && record.game.gameSeries === series)
       return 3
-    return 4
+    if (characterSeries && record.game.gameSeries === characterSeries)
+      return 4
+    return 5
   }
 
   return [...records].sort((left, right) =>
     rank(left) - rank(right)
     || Number(right.hasDetails) - Number(left.hasDetails)
     || gameReleaseDate(right.game).localeCompare(gameReleaseDate(left.game))
+    || originalDate(right.game).localeCompare(originalDate(left.game))
     || left.game.name.localeCompare(right.game.name, 'en')
     || left.game.platform.localeCompare(right.game.platform, 'en')
     || left.index - right.index,
