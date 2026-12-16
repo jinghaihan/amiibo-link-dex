@@ -65,6 +65,7 @@ export const messages = {
       translations: 'Name source',
     },
     rewardNotes: {
+      knightMix: 'Unlock this remix without collecting Beatpoints.',
       hwMirror: 'After unlocking Twili Midna, a mirror can drop instead of a shackle.',
       hwShackle: 'Random weapon for Midna. Only one drop per scan.',
       hwDaily: 'Random weapon for this character, at least 3 stars. Up to 5 rewards daily.',
@@ -400,6 +401,7 @@ export const messages = {
       translations: '译名来源',
     },
     rewardNotes: {
+      knightMix: '无需积攒 Beatpoints 即可解锁这首混音曲。',
       hwMirror: '解锁真身米德娜后，有机会改为掉落镜子。',
       hwShackle: '随机获得米德娜的武器，每次只掉落一件。',
       hwDaily: '随机获得该角色的 3 星以上武器，每天合计最多 5 份奖励。',
@@ -735,6 +737,7 @@ export const messages = {
       translations: '譯名來源',
     },
     rewardNotes: {
+      knightMix: '無需累積 Beatpoints 即可解鎖這首混音曲。',
       hwMirror: '解鎖真身米德娜後，有機會改為掉落鏡子。',
       hwShackle: '隨機獲得米德娜的武器，每次只掉落一件。',
       hwDaily: '隨機獲得該角色的 3 星以上武器，每天合計最多 5 份獎勵。',
@@ -1070,6 +1073,7 @@ export const messages = {
       translations: '名称の出典',
     },
     rewardNotes: {
+      knightMix: 'Beatpointsを集めずにリミックス曲を解放。',
       hwMirror: '真のミドナ解放後は鏡が出ることもある。',
       hwShackle: 'ミドナ用の武器。1回につき1つ。',
       hwDaily: 'このキャラの星3以上の武器。報酬は合計1日5回まで。',
@@ -1405,6 +1409,7 @@ export const messages = {
       translations: '이름 출처',
     },
     rewardNotes: {
+      knightMix: 'Beatpoints 없이 리믹스 곡 해금.',
       hwMirror: '진정한 미드나 해금 후에는 거울이 나올 수 있습니다.',
       hwShackle: '미드나 전용 무기. 스캔당 1개.',
       hwDaily: '해당 캐릭터의 별 3개 이상 무기. 하루 보상 총 5회.',

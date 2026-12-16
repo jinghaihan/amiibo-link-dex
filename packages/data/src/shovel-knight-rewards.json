@@ -203,5 +203,33 @@
         "note": "copenCode"
       }
     }
+  },
+  "Just Shapes & Beats": {
+    "url": "https://amiibo.life/games/switch/just-shapes-beats",
+    "entries": {
+      "35c0000003920a02": ["Shovel Knight"],
+      "35c30000036e0a02": ["King Knight"],
+      "35c0000002500a02": ["Shovel Knight"],
+      "35c20000036d0a02": ["Specter Knight"],
+      "35c10000036c0a02": ["Plague Knight"]
+    },
+    "rewards": {
+      "Shovel Knight": {
+        "name": "Strike the Earth!",
+        "note": "knightMix"
+      },
+      "King Knight": {
+        "name": "In the Halls of the Usurper",
+        "note": "knightMix"
+      },
+      "Specter Knight": {
+        "name": "La Danse Macabre",
+        "note": "knightMix"
+      },
+      "Plague Knight": {
+        "name": "Flowers of Antimony",
+        "note": "knightMix"
+      }
+    }
   }
 }
