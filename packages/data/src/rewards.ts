@@ -28,11 +28,12 @@ export interface RewardGroup {
   column?: string
   baseColumn?: string
   lockedHint?: string
-  items: (Reward & { rate?: number, count?: number, available?: number[], hint?: string })[]
+  items: (Reward & { value?: number, rate?: number, count?: number, available?: number[], hint?: string })[]
   hints?: string[]
 }
 export interface RewardTable {
   key: string
+  intro?: string
   stages?: string[]
   groups: RewardGroup[]
   specials?: Reward[]
@@ -47,6 +48,8 @@ const curatedGames: Record<string, {
   url: string
   entries: Record<string, string[]>
   shared?: string[]
+  intro?: string
+  groups?: RewardGroup[]
   rewards: Record<string, Reward>
 }> = {
   ...fireEmblemData,
@@ -76,7 +79,14 @@ export function figureRewards(id: string, game: string): Rewards | undefined {
     if (!keys)
       return undefined
     const items = [...keys, ...(curated.shared ?? [])].map(key => curated.rewards[key]!)
-    return { url: curated.url, items }
+    const { url, groups, intro } = curated
+    if (!groups)
+      return { url, items }
+    return {
+      url,
+      items: [...items, ...groups.flatMap(group => group.items)],
+      table: { key: game, intro, groups, specials: items },
+    }
   }
 
   return zeldaRewards(id, game)

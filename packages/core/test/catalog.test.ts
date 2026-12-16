@@ -118,6 +118,17 @@ describe('amiibo catalog', () => {
     ]))
   })
 
+  it('indexes exchange lists and preserves the chapter requirement separately from drop rates', () => {
+    const game = 'Fire Emblem Engage'
+    const marth = '21000000000b0002'
+    const table = figureRewards(marth, game)?.table
+    expect(table?.specials).toHaveLength(3)
+    expect(table?.groups.map(group => group.items.length)).toEqual([12, 12, 48])
+    expect(table?.groups[1]?.items.find(item => item.name === 'Fódlan Winds')?.value).toBe(14)
+    const index = catalog.games.findIndex(entry => entry.name === game)
+    expect(searchFigures(catalog, 'Fódlan Winds', index).figures).toHaveLength(13)
+  })
+
   it('indexes the distinct Three Houses music rewards for each Corrin figure', () => {
     const game = catalog.games.findIndex(game => game.name === 'Fire Emblem: Three Houses')
     const { figures: male } = searchFigures(catalog, 'Alight (Storm)', game)

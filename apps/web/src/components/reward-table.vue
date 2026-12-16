@@ -37,6 +37,9 @@ const hasHit = computed(() => groups.value.some(group => group.hit) || props.tab
         {{ t(`drops.${label}`) }}
       </button>
     </div>
+    <p v-if="table.intro" class="drop-note">
+      {{ t(`drops.${table.intro}`) }}
+    </p>
     <ul v-if="table.specials?.length" class="reward-list">
       <RewardRow
         v-for="item in table.specials" :key="item.name" :class="{ 'drop-match': matches(item) }"
@@ -67,10 +70,11 @@ const hasHit = computed(() => groups.value.some(group => group.hit) || props.tab
             v-for="item in group.items" :key="`${item.name}/${item.count}`" class="drop-item"
             :class="{ 'drop-match': matches(item) }"
           >
-            <span class="drop-icon">
+            <span v-if="images" class="drop-icon">
               <CatalogImage v-if="images?.[item.name]" :src="images[item.name]!" class="reward-thumbnail" width="28" height="28" />
             </span>
             <span class="drop-name">{{ rewardName(item, locale as Locale) }}<span v-if="item.count" class="drop-count"> ×{{ item.count }}</span></span>
+            <span v-if="item.value != null" class="drop-rate">{{ item.value }}</span>
             <span v-if="item.rate != null" class="drop-rate">{{ percent(item.rate) }}</span>
             <span v-if="group.baseColumn && group.rate != null && item.rate != null" class="drop-rate">
               {{ percent(group.rate * item.rate / 100) }}
