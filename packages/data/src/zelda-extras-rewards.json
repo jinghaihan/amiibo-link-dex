@@ -400,5 +400,271 @@
       }
     },
     "shared": ["Great Fairy's Chamber", "Moblin Chief’s Chamber", "Ball and Chain Trooper’s Chamber", "Cracked Floor Chamber", "Armos Knight’s Chamber", "Chamber Dungeon sharing"]
+  },
+  "Hyrule Warriors": {
+    "url": "https://zeldawiki.wiki/wiki/Amiibo#Hyrule_Warriors",
+    "entries": {
+      "0101030004140902": ["Zelda"],
+      "0100000000040002": ["spinner", "Link"],
+      "0100000003530902": ["spinner", "Link"],
+      "01000000034f0902": ["spinner", "Link"],
+      "0100000003540902": ["spinner", "Link"],
+      "0100010003500902": ["spinner", "Link"],
+      "0101000003560902": ["Zelda"],
+      "01000000037c0002": ["spinner", "Link"],
+      "0101000003520902": ["Zelda"],
+      "01000000034d0902": ["spinner", "Link"],
+      "01020100041a0902": ["Ganondorf"],
+      "01000000034b0902": ["spinner", "Link"],
+      "01000000034c0902": ["spinner", "Link"],
+      "0100000003990902": ["spinner", "Link"],
+      "0101000004190902": ["Zelda"],
+      "0100000004180902": ["spinner", "Link"],
+      "0100010000160002": ["spinner", "Link"],
+      "01000000034e0902": ["spinner", "Link"],
+      "0101010000170002": ["Sheik"],
+      "01020100001b0002": ["Ganondorf"],
+      "01010000000e0002": ["Zelda"]
+    },
+    "rewards": {
+      "Zelda": {
+        "name": "Zelda · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "塞尔达 · ★★★+",
+          "zh-Hant": "薩爾達 · ★★★+",
+          "ja": "ゼルダ · ★★★+",
+          "ko": "젤다 · ★★★+"
+        }
+      },
+      "spinner": {
+        "name": "Spinner",
+        "note": "hwSpinner",
+        "names": {
+          "zh-Hans": "旋转陀螺",
+          "zh-Hant": "旋轉陀螺",
+          "ja": "スピナー",
+          "ko": "스피너"
+        }
+      },
+      "Link": {
+        "name": "Link · ★★★+",
+        "note": "hwAfter",
+        "names": {
+          "zh-Hans": "林克 · ★★★+",
+          "zh-Hant": "林克 · ★★★+",
+          "ja": "リンク · ★★★+",
+          "ko": "링크 · ★★★+"
+        }
+      },
+      "Ganondorf": {
+        "name": "Ganondorf · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "加侬多夫 · ★★★+",
+          "zh-Hant": "加儂多夫 · ★★★+",
+          "ja": "ガノンドロフ · ★★★+",
+          "ko": "가논돌프 · ★★★+"
+        }
+      },
+      "Sheik": {
+        "name": "Sheik · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "希克 · ★★★+",
+          "zh-Hant": "希克 · ★★★+",
+          "ja": "シーク · ★★★+",
+          "ko": "시크 · ★★★+"
+        }
+      }
+    }
+  },
+  "Hyrule Warriors Legends": {
+    "url": "https://zeldawiki.wiki/wiki/Amiibo#Hyrule_Warriors",
+    "entries": {
+      "0101030004140902": ["Zelda"],
+      "0100000000040002": ["Link"],
+      "0100000003530902": ["Link"],
+      "01000000034f0902": ["Link"],
+      "0100000003540902": ["Link"],
+      "0100010003500902": ["Toon Link"],
+      "0101000003560902": ["Zelda"],
+      "01000000037c0002": ["Link"],
+      "01030000024f0902": ["shackle", "mirror"],
+      "0101000003520902": ["Zelda"],
+      "01000000034d0902": ["Link"],
+      "01020100041a0902": ["Ganondorf"],
+      "01000000034b0902": ["Link"],
+      "01000000034c0902": ["Link"],
+      "0100000003990902": ["Link"],
+      "0101000004190902": ["Zelda"],
+      "0100000004180902": ["Link"],
+      "0100010000160002": ["Toon Link"],
+      "01000000034e0902": ["Link"],
+      "0101010000170002": ["Sheik"],
+      "01020100001b0002": ["Ganondorf"],
+      "01010000000e0002": ["Zelda"]
+    },
+    "rewards": {
+      "Zelda": {
+        "name": "Zelda · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "塞尔达 · ★★★+",
+          "zh-Hant": "薩爾達 · ★★★+",
+          "ja": "ゼルダ · ★★★+",
+          "ko": "젤다 · ★★★+"
+        }
+      },
+      "Link": {
+        "name": "Link · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "林克 · ★★★+",
+          "zh-Hant": "林克 · ★★★+",
+          "ja": "リンク · ★★★+",
+          "ko": "링크 · ★★★+"
+        }
+      },
+      "Toon Link": {
+        "name": "Toon Link · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "卡通林克 · ★★★+",
+          "zh-Hant": "卡通林克 · ★★★+",
+          "ja": "トゥーンリンク · ★★★+",
+          "ko": "툰링크 · ★★★+"
+        }
+      },
+      "shackle": {
+        "name": "Midna · Shackle",
+        "note": "hwShackle",
+        "names": {
+          "zh-Hans": "米德娜 · 枷锁",
+          "zh-Hant": "米德娜 · 枷鎖",
+          "ja": "ミドナ・呪具",
+          "ko": "미드나 · 족쇄"
+        }
+      },
+      "mirror": {
+        "name": "Twili Midna · Mirror",
+        "note": "hwMirror",
+        "names": {
+          "zh-Hans": "真身米德娜 · 镜子",
+          "zh-Hant": "真身米德娜 · 鏡子",
+          "ja": "真のミドナ・鏡",
+          "ko": "진정한 미드나 · 거울"
+        }
+      },
+      "Ganondorf": {
+        "name": "Ganondorf · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "加侬多夫 · ★★★+",
+          "zh-Hant": "加儂多夫 · ★★★+",
+          "ja": "ガノンドロフ · ★★★+",
+          "ko": "가논돌프 · ★★★+"
+        }
+      },
+      "Sheik": {
+        "name": "Sheik · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "希克 · ★★★+",
+          "zh-Hant": "希克 · ★★★+",
+          "ja": "シーク · ★★★+",
+          "ko": "시크 · ★★★+"
+        }
+      }
+    }
+  },
+  "Hyrule Warriors: Definitive Edition": {
+    "url": "https://amiibo.life/games/switch/hyrule-warriors-definitive-edition",
+    "entries": {
+      "0101030004140902": ["Zelda"],
+      "0100000000040002": ["Link"],
+      "0100000003530902": ["Link"],
+      "01000000034f0902": ["Link"],
+      "0100000003540902": ["Link"],
+      "0100010003500902": ["Toon Link"],
+      "0101000003560902": ["Zelda"],
+      "01000000037c0002": ["Link"],
+      "01030000024f0902": ["midna"],
+      "0101000003520902": ["Zelda"],
+      "01000000034d0902": ["Link"],
+      "01020100041a0902": ["Ganondorf"],
+      "01000000034b0902": ["Link"],
+      "01000000034c0902": ["Link"],
+      "0100000003990902": ["Link"],
+      "0101000004190902": ["Zelda"],
+      "0100000004180902": ["Link"],
+      "0100010000160002": ["Toon Link"],
+      "01000000034e0902": ["Link"],
+      "0101010000170002": ["Sheik"],
+      "01020100001b0002": ["Ganondorf"],
+      "01010000000e0002": ["Zelda"]
+    },
+    "rewards": {
+      "Zelda": {
+        "name": "Zelda · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "塞尔达 · ★★★+",
+          "zh-Hant": "薩爾達 · ★★★+",
+          "ja": "ゼルダ · ★★★+",
+          "ko": "젤다 · ★★★+"
+        }
+      },
+      "Link": {
+        "name": "Link · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "林克 · ★★★+",
+          "zh-Hant": "林克 · ★★★+",
+          "ja": "リンク · ★★★+",
+          "ko": "링크 · ★★★+"
+        }
+      },
+      "Toon Link": {
+        "name": "Toon Link · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "卡通林克 · ★★★+",
+          "zh-Hant": "卡通林克 · ★★★+",
+          "ja": "トゥーンリンク · ★★★+",
+          "ko": "툰링크 · ★★★+"
+        }
+      },
+      "midna": {
+        "name": "Midna · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "米德娜 · ★★★+",
+          "zh-Hant": "米德娜 · ★★★+",
+          "ja": "ミドナ · ★★★+",
+          "ko": "미드나 · ★★★+"
+        }
+      },
+      "Ganondorf": {
+        "name": "Ganondorf · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "加侬多夫 · ★★★+",
+          "zh-Hant": "加儂多夫 · ★★★+",
+          "ja": "ガノンドロフ · ★★★+",
+          "ko": "가논돌프 · ★★★+"
+        }
+      },
+      "Sheik": {
+        "name": "Sheik · ★★★+",
+        "note": "hwDaily",
+        "names": {
+          "zh-Hans": "希克 · ★★★+",
+          "zh-Hant": "希克 · ★★★+",
+          "ja": "シーク · ★★★+",
+          "ko": "시크 · ★★★+"
+        }
+      }
+    }
   }
 }
