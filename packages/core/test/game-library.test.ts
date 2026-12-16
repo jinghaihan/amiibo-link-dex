@@ -5,18 +5,26 @@ import { describe, expect, it } from 'vitest'
 const library = gameLibrary(catalog)
 
 describe('game library', () => {
-  it('covers every edition exactly once and keeps series together', () => {
+  it('covers every edition exactly once', () => {
     expect(library.flatMap(entry => entry.indices).sort((a, b) => a - b)).toEqual(catalog.games.map((_, index) => index))
     expect(new Set(library.map(entry => entry.href)).size).toBe(library.length)
     expect(library.every(entry => entry.cover && entry.count)).toBe(true)
-    const series = library.map(entry => entry.series)
-    expect(series.filter((name, i) => name !== series[i - 1])).toHaveLength(new Set(series).size)
+  })
+
+  it('groups by newest supported platform, then keeps each series together', () => {
+    const platforms = library.map(entry => entry.displayPlatform)
+    expect(platforms.filter((name, i) => name !== platforms[i - 1])).toEqual(['Switch 2', 'Switch', 'Wii U', '3DS'])
+    for (const platform of new Set(platforms)) {
+      const series = library.filter(entry => entry.displayPlatform === platform).map(entry => entry.series)
+      expect(series.filter((name, i) => name !== series[i - 1])).toHaveLength(new Set(series).size)
+    }
   })
 
   it('matches aliases across combined versions and scopes reward searches', () => {
     const games = filterLibrary(catalog, library, '塞尔达')
     const [totk, botw] = games
     expect(totk.platforms).toEqual(['Switch', 'Switch 2'])
+    expect(botw.displayPlatform).toBe('Switch 2')
     expect(botw.platforms).toEqual(['Switch', 'Switch 2', 'Wii U'])
     expect(filterLibrary(catalog, library, 'TOTK')).toEqual([totk])
     expect(filterLibrary(catalog, library, '异度之刃')).toHaveLength(3)

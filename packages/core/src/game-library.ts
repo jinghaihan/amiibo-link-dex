@@ -3,6 +3,7 @@ import { gameCovers as covers } from '@amiibo-link/data'
 import { gameBase, matchGame, normalize } from './catalog'
 import { gameReleaseDate } from './game-order'
 
+const platformOrder: Game['platform'][] = ['Switch 2', 'Switch', 'Wii U', '3DS']
 const featured = ['The Legend of Zelda', 'Animal Crossing', 'Splatoon', 'Xenoblade', 'Fire Emblem', 'Super Mario', 'Kirby', 'Metroid', 'Monster Hunter']
 const families = ['Super Smash Bros.', 'Style Savvy', 'The Elder Scrolls', 'Resident Evil', 'Mega Man', 'Star Fox', 'Shovel Knight', 'Azure Striker Gunvolt']
 
@@ -40,6 +41,7 @@ export function gameLibrary(catalog: Catalog) {
   return Array.from(groups.values(), (indices) => {
     const index = indices[0]!
     const game = catalog.games[index]!
+    const platforms = indices.map(id => catalog.games[id]!.platform)
     const path = artwork[game.name]
     const series = family(game)
     const date = gameReleaseDate(game)
@@ -49,7 +51,8 @@ export function gameLibrary(catalog: Catalog) {
       game,
       index,
       indices,
-      platforms: indices.map(id => catalog.games[id]!.platform),
+      platforms,
+      displayPlatform: platformOrder.find(platform => platforms.includes(platform)) ?? game.platform,
       series,
       date,
       order: catalog.gameSeries?.[series]?.games.indexOf(gameBase(game)) ?? 0,
@@ -58,7 +61,8 @@ export function gameLibrary(catalog: Catalog) {
       href: `#games/${encodeURIComponent(`${game.platform}:${game.name}`)}`,
     }
   }).sort((a, b) =>
-    (priority.get(a.series) ?? featured.length) - (priority.get(b.series) ?? featured.length)
+    platformOrder.indexOf(a.displayPlatform) - platformOrder.indexOf(b.displayPlatform)
+    || (priority.get(a.series) ?? featured.length) - (priority.get(b.series) ?? featured.length)
     || (dates.get(b.series) ?? '').localeCompare(dates.get(a.series) ?? '')
     || a.series.localeCompare(b.series, 'en')
     || a.order - b.order
