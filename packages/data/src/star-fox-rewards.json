@@ -1,0 +1,34 @@
+{
+  "Star Fox Zero": {
+    "url": "https://starfoxwiki.info/wiki/Amiibo",
+    "entries": {
+      "05840000037e0002": ["Black Arwing"],
+      "0580000000050002": ["Retro Arwing"],
+      "05810000001c0002": ["Black Arwing"]
+    },
+    "rewards": {
+      "Black Arwing": {
+        "name": "Black Arwing",
+        "note": "blackArwing"
+      },
+      "Retro Arwing": {
+        "name": "Retro Arwing",
+        "note": "retroArwing"
+      }
+    }
+  },
+  "Star Fox Guard": {
+    "url": "https://starfoxwiki.info/wiki/Amiibo",
+    "entries": {
+      "0580000000050002": [],
+      "05810000001c0002": []
+    },
+    "shared": ["strike"],
+    "rewards": {
+      "strike": {
+        "name": "Arwing Air Strike",
+        "note": "arwingStrike"
+      }
+    }
+  }
+}

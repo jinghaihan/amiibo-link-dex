@@ -65,6 +65,9 @@ export const messages = {
       translations: 'Name source',
     },
     rewardNotes: {
+      arwingStrike: 'Clear all enemies on the field once a day.',
+      blackArwing: 'Locks on to two targets at once but takes triple damage.',
+      retroArwing: 'SNES model. Cannot lock on to targets.',
       copenCode: 'Defeat Shovel Knight as Copen to add this gear to the shop.',
       gunvoltRing: 'Defeat Shovel Knight as Gunvolt to add the ring to the shop.',
       cyberPalette: 'Stand still with the robot companion to match its colors.',
@@ -365,6 +368,9 @@ export const messages = {
       translations: '译名来源',
     },
     rewardNotes: {
+      arwingStrike: '清除场上全部敌人，每天一次。',
+      blackArwing: '可同时锁定两个目标，受到的伤害变为 3 倍。',
+      retroArwing: '超任版造型，无法锁定目标。',
       copenCode: '用 Copen 击败铲子骑士后可在商店购买。',
       gunvoltRing: '用 Gunvolt 击败铲子骑士后可在商店购买戒指。',
       cyberPalette: '召唤机械伙伴后静止片刻，角色会换成同款配色。',
@@ -665,6 +671,9 @@ export const messages = {
       translations: '譯名來源',
     },
     rewardNotes: {
+      arwingStrike: '清除場上全部敵人，每天一次。',
+      blackArwing: '可同時鎖定兩個目標，受到的傷害變為 3 倍。',
+      retroArwing: '超任版造型，無法鎖定目標。',
       copenCode: '用 Copen 擊敗鏟子騎士後可在商店購買。',
       gunvoltRing: '用 Gunvolt 擊敗鏟子騎士後可在商店購買戒指。',
       cyberPalette: '召喚機械夥伴後靜止片刻，角色會換成同款配色。',
@@ -965,6 +974,9 @@ export const messages = {
       translations: '名称の出典',
     },
     rewardNotes: {
+      arwingStrike: '1日1回、場の敵を一掃。',
+      blackArwing: '2体同時にロックオン可能。被ダメージは3倍。',
+      retroArwing: 'スーパーファミコン版の機体。ロックオン不可。',
       copenCode: 'アキュラでショベルナイトに勝つとショップに追加。',
       gunvoltRing: 'ガンヴォルトでショベルナイトに勝つとショップに追加。',
       cyberPalette: 'ロボットを呼んで立ち止まると同じ色に変化。',
@@ -1265,6 +1277,9 @@ export const messages = {
       translations: '이름 출처',
     },
     rewardNotes: {
+      arwingStrike: '하루 한 번 필드의 모든 적 제거.',
+      blackArwing: '동시 록온 2개. 받는 피해 3배.',
+      retroArwing: '슈퍼 패미컴 모델. 록온 불가.',
       copenCode: '아큐라로 쇼벨 나이트에게 승리하면 상점에 추가.',
       gunvoltRing: '건볼트로 쇼벨 나이트에게 승리하면 상점에 추가.',
       cyberPalette: '로봇 소환 후 잠시 멈추면 같은 색으로 변경.',
