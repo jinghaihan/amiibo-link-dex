@@ -128,6 +128,20 @@ try {
       return rows.size > 1 && document.documentElement.scrollWidth <= window.innerWidth
     })
     assert.ok(aligned, `Check game card alignment at ${width}px`)
+
+    const cards = page.locator('.game-card')
+    const lastColumn = await cards.evaluateAll(items => items.findLastIndex(item => item.offsetTop === items[0].offsetTop))
+    for (const index of [0, lastColumn]) {
+      const cover = cards.nth(index).locator('.cartridge')
+      await cover.hover()
+      const visible = await cover.evaluate(async (element) => {
+        await Promise.all(element.getAnimations().map(animation => animation.finished))
+        const { top, left, right } = element.getBoundingClientRect()
+        const header = document.querySelector('.search-shell').getBoundingClientRect()
+        return top >= header.bottom && left >= 0 && right <= window.innerWidth
+      })
+      assert.ok(visible, `Hovered cartridge in column ${index + 1} is clipped at ${width}px`)
+    }
   }
 
   await search.fill('塞尔达')
