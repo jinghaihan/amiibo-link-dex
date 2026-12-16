@@ -65,6 +65,8 @@ export const messages = {
       translations: 'Name source',
     },
     rewardNotes: {
+      mysteryMushroom: 'Mystery Mushroom costume in the Super Mario Bros. style.',
+      bigMario: 'Use in the Super Mario Bros. style to become Big Mario.',
       steamSpecial: 'Special move',
       steamAbility: 'Passive ability',
       steamSub: 'Secondary weapon',
@@ -347,6 +349,8 @@ export const messages = {
       translations: '译名来源',
     },
     rewardNotes: {
+      mysteryMushroom: '初代超级马力欧兄弟风格的神秘蘑菇变身服装。',
+      bigMario: '在初代超级马力欧兄弟风格下变身巨大马力欧。',
       steamSpecial: '必杀技',
       steamAbility: '被动能力',
       steamSub: '副武器',
@@ -629,6 +633,8 @@ export const messages = {
       translations: '譯名來源',
     },
     rewardNotes: {
+      mysteryMushroom: '初代超級瑪利歐兄弟風格的神祕蘑菇變身服裝。',
+      bigMario: '在初代超級瑪利歐兄弟風格下變身巨大瑪利歐。',
       steamSpecial: '必殺技',
       steamAbility: '被動能力',
       steamSub: '副武器',
@@ -911,6 +917,8 @@ export const messages = {
       translations: '名称の出典',
     },
     rewardNotes: {
+      mysteryMushroom: '初代スーパーマリオブラザーズのスキンで使えるキャラマリオ。',
+      bigMario: '初代スーパーマリオブラザーズのスキンでデカマリオに変身。',
       steamSpecial: '必殺技',
       steamAbility: '固有能力',
       steamSub: 'サブ武器',
@@ -1193,6 +1201,8 @@ export const messages = {
       translations: '이름 출처',
     },
     rewardNotes: {
+      mysteryMushroom: '초대 슈퍼 마리오브라더스 배경의 미스터리버섯 의상.',
+      bigMario: '초대 슈퍼 마리오브라더스 배경에서 거대 마리오로 변신.',
       steamSpecial: '필살기',
       steamAbility: '패시브 능력',
       steamSub: '보조 무기',
