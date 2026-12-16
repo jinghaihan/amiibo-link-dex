@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    CatalogImage: typeof import('./../components/catalog-image.vue')['default']
     CatalogSearch: typeof import('./../components/catalog-search.vue')['default']
     DeviceManager: typeof import('./../components/device-manager.vue')['default']
     FieldSelect: typeof import('./../components/field-select.vue')['default']

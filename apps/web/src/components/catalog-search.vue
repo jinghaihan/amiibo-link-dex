@@ -3,6 +3,7 @@ import type { LibraryGame, Suggestion } from '@amiibo-link/core'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import amiiboLogo from '../assets/amiibo-logo.svg'
+import CatalogImage from './catalog-image.vue'
 
 const props = defineProps<{ browsing: boolean, scoped?: LibraryGame, options: Suggestion[], activeGame?: string, count?: number, scrolled?: boolean }>()
 const emit = defineEmits<{ select: [option: Suggestion], submit: [], clearGame: [] }>()
@@ -88,7 +89,7 @@ async function keydown(event: KeyboardEvent) {
   <div class="search-shell" :class="{ 'search-shell-scrolled': scrolled }">
     <a v-if="scoped" href="#games" class="game-back" :aria-label="t('backToGames')" :title="t('backToGames')">
       <span class="i-lucide-arrow-left" aria-hidden="true" />
-      <img v-if="scoped.cover" :src="scoped.cover" alt="" referrerpolicy="no-referrer" @error="($event.target as HTMLImageElement).hidden = true">
+      <CatalogImage v-if="scoped.cover" :src="scoped.cover" eager />
       <span class="game-chip-label">{{ activeGame }}</span>
     </a>
     <div class="search-field" @click="input?.focus()">

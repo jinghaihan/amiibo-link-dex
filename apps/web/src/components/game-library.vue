@@ -5,6 +5,7 @@ import { onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import switch2Logo from '../assets/nintendo-switch-2.svg'
 import switchLogo from '../assets/nintendo-switch.svg'
+import CatalogImage from './catalog-image.vue'
 
 defineProps<{ games: LibraryGame[] }>()
 const { locale, t } = useI18n()
@@ -39,7 +40,7 @@ onUnmounted(() => {
         <span class="cartridge" :data-platform="entry.displayPlatform" aria-hidden="true">
           <span class="game-cover">
             <span class="i-lucide-gamepad-2" aria-hidden="true" />
-            <img v-if="entry.cover" :src="entry.cover" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" @error="($event.target as HTMLImageElement).hidden = true">
+            <CatalogImage v-if="entry.cover" :src="entry.cover" />
           </span>
         </span>
         <span class="game-title" :title="gameName(entry.game, locale as Locale)">{{ gameName(entry.game, locale as Locale) }}</span>

@@ -1,19 +1,16 @@
 <script setup lang="ts">
 import type { Figure } from '@amiibo-link/core'
-import { ref } from 'vue'
+import CatalogImage from './catalog-image.vue'
 
 defineProps<{ figure: Figure, eager?: boolean }>()
-const failed = ref('')
 </script>
 
 <template>
   <span class="figure-display" aria-hidden="true">
     <span class="plinth" />
-    <img
-      v-if="failed !== figure.image" :key="figure.image" :src="figure.image" alt=""
-      :loading="eager ? 'eager' : 'lazy'" decoding="async" referrerpolicy="no-referrer" @error="failed = figure.image"
-    >
-    <span v-else class="i-lucide-box" />
+    <CatalogImage :src="figure.image" :eager="eager">
+      <span class="i-lucide-box" />
+    </CatalogImage>
   </span>
 </template>
 
@@ -36,7 +33,6 @@ const failed = ref('')
   object-fit: contain;
   object-position: center bottom;
   filter: drop-shadow(0 4px 3px #0009);
-  transition: transform 180ms;
   transform-origin: center bottom;
 }
 .figure-display .i-lucide-box { font-size: 32px; color: var(--muted); }
