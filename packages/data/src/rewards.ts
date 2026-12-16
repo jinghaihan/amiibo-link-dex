@@ -2,6 +2,7 @@ import type { Locale } from './languages'
 import bayonettaData from './bayonetta-rewards.json'
 import crossoverData from './crossover-rewards.json'
 import donkeyKongData from './donkey-kong-rewards.json'
+import festivalData from './festival-rewards.json'
 import fireEmblemData from './fire-emblem-rewards.json'
 import kirbyData from './kirby-rewards.json'
 import marioExtrasData from './mario-extras-rewards.json'
@@ -56,6 +57,7 @@ const curatedGames: Record<string, {
   rewards: Record<string, Reward>
 }> = {
   ...fireEmblemData,
+  ...festivalData,
   ...marioPartyData,
   ...starFoxData,
   ...crossoverData,
