@@ -1,5 +1,6 @@
 import type { Locale } from './languages'
 import bayonettaData from './bayonetta-rewards.json'
+import crossoverData from './crossover-rewards.json'
 import donkeyKongData from './donkey-kong-rewards.json'
 import fireEmblemData from './fire-emblem-rewards.json'
 import kirbyData from './kirby-rewards.json'
@@ -53,6 +54,7 @@ const curatedGames: Record<string, {
   rewards: Record<string, Reward>
 }> = {
   ...fireEmblemData,
+  ...crossoverData,
   ...miitopiaData,
   ...styleSavvyData,
   ...kirbyData,
