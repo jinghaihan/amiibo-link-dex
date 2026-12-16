@@ -6,6 +6,7 @@ import fireEmblemData from './fire-emblem-rewards.json'
 import kirbyData from './kirby-rewards.json'
 import marioExtrasData from './mario-extras-rewards.json'
 import marioKartData from './mario-kart-rewards.json'
+import marioPartyData from './mario-party-rewards.json'
 import metroidData from './metroid-rewards.json'
 import miitopiaData from './miitopia-rewards.json'
 import monsterHunterData from './monster-hunter-rewards.json'
@@ -55,6 +56,7 @@ const curatedGames: Record<string, {
   rewards: Record<string, Reward>
 }> = {
   ...fireEmblemData,
+  ...marioPartyData,
   ...starFoxData,
   ...crossoverData,
   ...miitopiaData,

@@ -1,0 +1,262 @@
+{
+  "Mario Party 10": {
+    "url": "https://www.mariowiki.com/Mario_Party_10#amiibo_Party",
+    "entries": {
+      "0004000002620102": ["Rosalina Board"],
+      "0004010004ea0102": ["Rosalina Board"],
+      "0004010000130002": ["Rosalina Board"],
+      "00070000001a0002": ["Wario Board"],
+      "0003000000020002": ["Yoshi Board"],
+      "0001000000350102": ["Luigi Board"],
+      "0005ff00023a0702": ["Bowser Board"],
+      "00030102023e0302": ["Yoshi Board"],
+      "00010000000c0002": ["Luigi Board"],
+      "0001000404401c02": ["Luigi Board"],
+      "0003000000370102": ["Yoshi Board"],
+      "0003000404421c02": ["Yoshi Board"],
+      "0005000003730102": ["Bowser Board"],
+      "0000000000340102": ["Mario Board"],
+      "00000004043f1c02": ["Mario Board"],
+      "0002000003720102": ["Peach Board"],
+      "0008ff00023b0702": ["Donkey Kong Board"],
+      "0000000002390602": ["Mario Board"],
+      "0000010000190002": ["Mario Board"],
+      "0005000000140002": ["Bowser Board"],
+      "0000030003a60102": ["Mario Board"],
+      "0000000003710102": ["Mario Board"],
+      "0003010200430302": ["Yoshi Board"],
+      "0002010003a70102": ["Peach Board"],
+      "0007000002630102": ["Wario Board"],
+      "0008000000030002": ["Donkey Kong Board"],
+      "0000040004c10102": ["Mario Board"],
+      "000a010004c20102": ["Toad Board"],
+      "0000000000000002": ["Mario Board"],
+      "0002000000360102": ["Peach Board"],
+      "0002000000010002": ["Peach Board"],
+      "0002000404411c02": ["Peach Board"],
+      "00000000003c0102": ["Mario Board"],
+      "0003010200420302": ["Yoshi Board"],
+      "0003010200410302": ["Yoshi Board"],
+      "0005000000390102": ["Bowser Board"],
+      "00000000003d0102": ["Mario Board"],
+      "0000000002380602": ["Mario Board"],
+      "0000050004e90102": ["Mario Board"],
+      "0008000002640102": ["Donkey Kong Board"],
+      "00080100042f1a02": ["Donkey Kong Board"],
+      "000a000000380102": ["Toad Board"]
+    },
+    "shared": ["Scratch Bonus"],
+    "rewards": {
+      "Rosalina Board": {
+        "name": "Rosalina Board",
+        "note": "partyBoard"
+      },
+      "Scratch Bonus": {
+        "name": "Scratch Bonus",
+        "note": "partyScratch"
+      },
+      "Wario Board": {
+        "name": "Wario Board",
+        "note": "partyBoard"
+      },
+      "Yoshi Board": {
+        "name": "Yoshi Board",
+        "note": "partyBoard"
+      },
+      "Luigi Board": {
+        "name": "Luigi Board",
+        "note": "partyBoard"
+      },
+      "Bowser Board": {
+        "name": "Bowser Board",
+        "note": "partyBoard"
+      },
+      "Mario Board": {
+        "name": "Mario Board",
+        "note": "partyBoard"
+      },
+      "Peach Board": {
+        "name": "Peach Board",
+        "note": "partyBoard"
+      },
+      "Donkey Kong Board": {
+        "name": "Donkey Kong Board",
+        "note": "partyBoard"
+      },
+      "Toad Board": {
+        "name": "Toad Board",
+        "note": "partyBoard"
+      }
+    }
+  },
+  "Mario Party: Star Rush": {
+    "url": "https://www.mariowiki.com/Mario_Party:_Star_Rush#amiibo",
+    "entries": {
+      "0017000002680102": ["Mario Shuffle", "Boo’s Block Party"],
+      "0004000002620102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0004010004ea0102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0004010000130002": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "00070000001a0002": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "00090000000d0002": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0003000000020002": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0001000000350102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0005ff00023a0702": ["Mario Shuffle"],
+      "00130000037a0002": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "00030102023e0302": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "00010000000c0002": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0001000404401c02": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0003000000370102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0003000404421c02": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0005000003730102": ["Mario Shuffle"],
+      "0000000000340102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "00000004043f1c02": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0002000003720102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0008ff00023b0702": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0000000002390602": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0000010000190002": ["Special Dice Block", "Double Dice Block", "Coinathlon", "CHILL", "Challenge Tower"],
+      "0005000000140002": ["Mario Shuffle"],
+      "0000030003a60102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0000000003710102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0003010200430302": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0002010003a70102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0007000002630102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0006000000150002": ["Mario Shuffle"],
+      "0013000002660102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0008000000030002": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0000040004c10102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "000a010004c20102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0000000000000002": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0002000000360102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0002000000010002": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0002000404411c02": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0014000002670102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "00000000003c0102": ["Gold Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0003010200420302": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0009000002650102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0003010200410302": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0005000000390102": ["Mario Shuffle"],
+      "00000000003d0102": ["Silver Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0000000002380602": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0000050004e90102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "0008000002640102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "00080100042f1a02": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"],
+      "000a000000380102": ["Special Dice Block", "Double Dice Block", "Coinathlon", "Challenge Tower"]
+    },
+    "rewards": {
+      "Mario Shuffle": {
+        "name": "Mario Shuffle",
+        "note": "shuffleTeam"
+      },
+      "Boo’s Block Party": {
+        "name": "Boo’s Block Party",
+        "note": "booBackground"
+      },
+      "Special Dice Block": {
+        "name": "Special Dice Block",
+        "note": "shuffleDice"
+      },
+      "Double Dice Block": {
+        "name": "Double Dice Block",
+        "note": "scrambleDice"
+      },
+      "Coinathlon": {
+        "name": "Coinathlon",
+        "note": "coinRace"
+      },
+      "Challenge Tower": {
+        "name": "Challenge Tower",
+        "note": "tower"
+      },
+      "CHILL": {
+        "name": "CHILL",
+        "note": "chill"
+      },
+      "Gold Dice Block": {
+        "name": "Gold Dice Block",
+        "note": "fixedDice"
+      },
+      "Silver Dice Block": {
+        "name": "Silver Dice Block",
+        "note": "fixedDice"
+      }
+    }
+  },
+  "Mario Party: The Top 100": {
+    "url": "https://www.mariowiki.com/Mario_Party:_The_Top_100#amiibo",
+    "entries": {
+      "0017000002680102": ["10 Coins", "1-Up"],
+      "0004000002620102": ["10 Coins", "1-Up"],
+      "0004010004ea0102": ["10 Coins", "1-Up"],
+      "0004010000130002": ["10 Coins", "1-Up"],
+      "00070000001a0002": ["10 Coins", "1-Up"],
+      "00090000000d0002": ["10 Coins", "1-Up"],
+      "0003000000020002": ["10 Coins", "1-Up"],
+      "0001000000350102": ["10 Coins", "1-Up"],
+      "0005ff00023a0702": ["10 Coins", "1-Up"],
+      "00130000037a0002": ["10 Coins", "1-Up"],
+      "00030102023e0302": ["10 Coins", "1-Up"],
+      "00010000000c0002": ["10 Coins", "1-Up"],
+      "0001000404401c02": ["10 Coins", "1-Up"],
+      "0003000000370102": ["10 Coins", "1-Up"],
+      "0003000404421c02": ["10 Coins", "1-Up"],
+      "0005000003730102": ["10 Coins", "1-Up"],
+      "0000000000340102": ["10 Coins", "1-Up"],
+      "00000004043f1c02": ["10 Coins", "1-Up"],
+      "0002000003720102": ["10 Coins", "1-Up"],
+      "0008ff00023b0702": ["10 Coins", "1-Up"],
+      "0000000002390602": ["10 Coins", "1-Up"],
+      "0000010000190002": ["10 Coins", "1-Up"],
+      "0005000000140002": ["10 Coins", "1-Up"],
+      "0000030003a60102": ["10 Coins", "1-Up"],
+      "0000000003710102": ["10 Coins", "1-Up"],
+      "0003010200430302": ["10 Coins", "1-Up"],
+      "0002010003a70102": ["10 Coins", "1-Up"],
+      "0007000002630102": ["10 Coins", "1-Up"],
+      "0006000000150002": ["10 Coins", "1-Up"],
+      "0013000002660102": ["10 Coins", "1-Up"],
+      "0008000000030002": ["10 Coins", "1-Up"],
+      "0000040004c10102": ["10 Coins", "1-Up"],
+      "000a010004c20102": ["10 Coins", "1-Up"],
+      "0000000000000002": ["10 Coins", "1-Up"],
+      "0002000000360102": ["10 Coins", "1-Up"],
+      "0002000000010002": ["10 Coins", "1-Up"],
+      "0002000404411c02": ["10 Coins", "1-Up"],
+      "0014000002670102": ["10 Coins", "1-Up"],
+      "0023000003680102": ["10 Coins", "1-Up", "50 Coins", "Koopa Troopa Pack"],
+      "0015000003670102": ["10 Coins", "1-Up", "50 Coins", "Goomba Pack"],
+      "00000000003c0102": ["10 Coins", "1-Up"],
+      "0003010200420302": ["10 Coins", "1-Up"],
+      "0009000002650102": ["10 Coins", "1-Up"],
+      "0003010200410302": ["10 Coins", "1-Up"],
+      "0005000000390102": ["10 Coins", "1-Up"],
+      "00000000003d0102": ["10 Coins", "1-Up"],
+      "0000000002380602": ["10 Coins", "1-Up"],
+      "0000050004e90102": ["10 Coins", "1-Up"],
+      "0008000002640102": ["10 Coins", "1-Up"],
+      "00080100042f1a02": ["10 Coins", "1-Up"],
+      "000a000000380102": ["10 Coins", "1-Up"]
+    },
+    "rewards": {
+      "10 Coins": {
+        "name": "10 Coins",
+        "note": "islandCoins"
+      },
+      "1-Up": {
+        "name": "1-Up",
+        "note": "islandLife"
+      },
+      "50 Coins": {
+        "name": "50 Coins",
+        "note": "islandBonus"
+      },
+      "Koopa Troopa Pack": {
+        "name": "Koopa Troopa Pack",
+        "note": "islandPack"
+      },
+      "Goomba Pack": {
+        "name": "Goomba Pack",
+        "note": "islandPack"
+      }
+    }
+  }
+}
