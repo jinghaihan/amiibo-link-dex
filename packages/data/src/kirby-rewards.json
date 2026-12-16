@@ -1314,5 +1314,136 @@
         "note": "kirbyHat"
       }
     }
+  },
+  "Super Kirby Clash": {
+    "url": "https://wikirby.com/wiki/Amiibo#Team_Kirby_Clash_Deluxe_/_Super_Kirby_Clash",
+    "entries": {
+      "1f400000035e1002": ["20"],
+      "1f01000000270002": ["10"],
+      "1f000000000a0002": ["10"],
+      "1f00000002540c02": ["20"],
+      "1f02000000280002": ["10"],
+      "1f01000002550c02": ["20"],
+      "1f03000002570c02": ["20"],
+      "1f02000002560c02": ["20"]
+    },
+    "shared": ["rare"],
+    "rewards": {
+      "20": {
+        "name": "Elemental Fragments ×20",
+        "note": "clashElement",
+        "names": {
+          "zh-Hans": "属性碎片 ×20",
+          "zh-Hant": "屬性碎片 ×20",
+          "ja": "カケラ ×20",
+          "ko": "조각 ×20"
+        }
+      },
+      "rare": {
+        "name": "Rare Fragment",
+        "note": "clashRare",
+        "names": {
+          "zh-Hans": "稀有碎片",
+          "zh-Hant": "稀有碎片",
+          "ja": "レアなカケラ",
+          "ko": "레어 조각"
+        }
+      },
+      "10": {
+        "name": "Elemental Fragments ×10",
+        "note": "clashElement",
+        "names": {
+          "zh-Hans": "属性碎片 ×10",
+          "zh-Hant": "屬性碎片 ×10",
+          "ja": "カケラ ×10",
+          "ko": "조각 ×10"
+        }
+      }
+    }
+  },
+  "Team Kirby Clash Deluxe": {
+    "url": "https://wikirby.com/wiki/Amiibo#Team_Kirby_Clash_Deluxe_/_Super_Kirby_Clash",
+    "entries": {
+      "1f400000035e1002": ["20"],
+      "1f01000000270002": ["10"],
+      "1f000000000a0002": ["10"],
+      "1f00000002540c02": ["20"],
+      "1f02000000280002": ["10"],
+      "1f01000002550c02": ["20"],
+      "1f03000002570c02": ["20"],
+      "1f02000002560c02": ["20"]
+    },
+    "shared": ["rare"],
+    "rewards": {
+      "20": {
+        "name": "Elemental Fragments ×20",
+        "note": "clashElement",
+        "names": {
+          "zh-Hans": "属性碎片 ×20",
+          "zh-Hant": "屬性碎片 ×20",
+          "ja": "カケラ ×20",
+          "ko": "조각 ×20"
+        }
+      },
+      "rare": {
+        "name": "Rare Fragment",
+        "note": "clashRare",
+        "names": {
+          "zh-Hans": "稀有碎片",
+          "zh-Hant": "稀有碎片",
+          "ja": "レアなカケラ",
+          "ko": "레어 조각"
+        }
+      },
+      "10": {
+        "name": "Elemental Fragments ×10",
+        "note": "clashElement",
+        "names": {
+          "zh-Hans": "属性碎片 ×10",
+          "zh-Hant": "屬性碎片 ×10",
+          "ja": "カケラ ×10",
+          "ko": "조각 ×10"
+        }
+      }
+    }
+  },
+  "BYE-BYE BOXBOY!": {
+    "url": "https://amiipedia.com/amiibo-games/bye-bye-boxboy",
+    "entries": {
+      "1f400000035e1002": ["Qucy Costume", "Game Boy Filter"],
+      "1f01000000270002": ["Meta Knight Costume"],
+      "1f000000000a0002": ["Kirby Costume"],
+      "1f00000002540c02": ["Kirby Costume"],
+      "1f02000000280002": ["King Dedede Costume"],
+      "1f01000002550c02": ["Meta Knight Costume"],
+      "1f03000002570c02": ["Waddle Dee Costume"],
+      "1f02000002560c02": ["King Dedede Costume"]
+    },
+    "rewards": {
+      "Qucy Costume": {
+        "name": "Qucy Costume",
+        "note": "boxWear"
+      },
+      "Game Boy Filter": {
+        "name": "Game Boy Filter",
+        "note": "boxFilter"
+      },
+      "Meta Knight Costume": {
+        "name": "Meta Knight Costume",
+        "note": "boxWear"
+      },
+      "Kirby Costume": {
+        "name": "Kirby Costume",
+        "note": "boxWear"
+      },
+      "King Dedede Costume": {
+        "name": "King Dedede Costume",
+        "note": "boxWear"
+      },
+      "Waddle Dee Costume": {
+        "name": "Waddle Dee Costume",
+        "note": "boxWear"
+      }
+    }
   }
 }
