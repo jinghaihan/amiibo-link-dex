@@ -2,6 +2,7 @@
 import type { Catalog, Figure, Locale, Suggestion } from '@amiibo-link/core'
 import { figureKey, figureName, filterLibrary, gameLibrary, gameName, gameSuggestions, searchFigures } from '@amiibo-link/core'
 import { languages } from '@amiibo-link/data'
+import { useColorMode } from '@vueuse/core'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CatalogSearch from './components/catalog-search.vue'
@@ -13,6 +14,16 @@ import GameLibrary from './components/game-library.vue'
 import { loadCatalog } from './domain/catalog'
 
 const { locale, t } = useI18n()
+const theme = useColorMode({
+  storageKey: 'dex.theme',
+  initialValue: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+  onChanged(mode, apply) {
+    apply(mode)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#0a0a0a' : '#ffffff')
+  },
+})
+const nextTheme = computed(() => theme.value === 'dark' ? 'light' : 'dark')
+const themeLabel = computed(() => t(`theme.${nextTheme.value}`))
 const language = computed(() => locale.value as Locale)
 const catalog = shallowRef<Catalog>()
 const failed = ref(false)
@@ -182,6 +193,12 @@ async function closeDetail() {
       </FigureDetail>
     </div>
     <div class="footer-tools">
+      <button
+        type="button" class="button theme-button" :title="themeLabel" :aria-label="themeLabel"
+        @click="theme = nextTheme"
+      >
+        <span :class="theme === 'dark' ? 'i-lucide-moon' : 'i-lucide-sun'" aria-hidden="true" />
+      </button>
       <label class="locale-button">
         <span class="i-lucide-languages" aria-hidden="true" />
         <select v-model="locale" :aria-label="t('language')">

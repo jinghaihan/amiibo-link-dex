@@ -1,5 +1,4 @@
 :root {
-  color-scheme: dark;
   font-family: "Geist Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   color: var(--geist-gray-1000);
   background: var(--geist-background-100);
@@ -30,6 +29,47 @@
   --muted: var(--geist-gray-900);
   --focus: var(--geist-blue-900);
   --gutter: 24px;
+  --display: #131313;
+  --spotlight: #fff2d615;
+  --hairline: #ffffff10;
+  --match: #ffffff0e;
+  --highlight: #fafafa;
+  --shadow: #0009;
+  --overlay-shadow: #0008;
+  --dialog-shadow: #000a;
+  --drawer-shadow: #000c;
+  --scrim: #000b;
+  --track: #111;
+  --active: #303030;
+}
+:root.light {
+  --geist-background-100: #fff;
+  --geist-gray-100: #f2f2f2;
+  --geist-gray-200: #ebebeb;
+  --geist-gray-300: #e6e6e6;
+  --geist-gray-400: #e0e0e0;
+  --geist-gray-500: #c9c9c9;
+  --geist-gray-600: #a8a8a8;
+  --geist-gray-900: #666;
+  --geist-gray-1000: #171717;
+  --geist-blue-100: #ebf5ff;
+  --geist-blue-900: #0068d6;
+  --geist-red-900: #c62834;
+  --geist-green-900: #137a38;
+  --surface: #fff;
+  --display: #fff;
+  --spotlight: transparent;
+  --hairline: rgb(0 0 0 / 6%);
+  --match: #0000000a;
+  --highlight: var(--geist-gray-1000);
+  --shadow: #00000018;
+  --overlay-shadow: var(--shadow);
+  --dialog-shadow: var(--shadow);
+  --drawer-shadow: var(--shadow);
+  --scrim: #0005;
+  --track: var(--geist-gray-100);
+  --active: #fff;
+  --catalog-background: none;
 }
 * { box-sizing: border-box; }
 :root:lang(zh-Hant) { font-family: "Geist Variable", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif; }
@@ -44,7 +84,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .muted { color: var(--muted); }
 /* Leave the last 4px outside the sticky background for card hover and focus rings. */
 .search-shell { display: flex; gap: 12px; position: sticky; top: 0; z-index: 4; margin: 0 calc(-1 * var(--gutter)) 4px; padding: var(--gutter) var(--gutter) 12px; background: var(--catalog-background) center top / 100% 420px no-repeat, var(--geist-background-100); border-bottom: 1px solid transparent; transition: border-color 150ms, box-shadow 150ms; }
-.search-shell-scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 24px #0008; }
+.search-shell-scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 24px var(--overlay-shadow); }
 .search-field { flex: 1; min-width: 0; min-height: 42px; display: flex; gap: 10px; align-items: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); transition: border-color 150ms; }
 .search-field:focus-within { border-color: color-mix(in srgb, var(--focus) 70%, var(--line)); }
 .search-brand { display: flex; flex: none; align-items: center; padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
@@ -58,7 +98,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .game-chip-label { overflow: hidden; text-overflow: ellipsis; }
 .game-chip > .i-lucide-x { flex: none; }
 .game-chip:hover { background: var(--geist-gray-400); }
-.suggestions { position: absolute; top: calc(var(--gutter) + 46px); inset-inline: var(--gutter); list-style: none; margin: 0; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px #0009; overflow: auto; max-height: min(410px, 58vh); }
+.suggestions { position: absolute; top: calc(var(--gutter) + 46px); inset-inline: var(--gutter); list-style: none; margin: 0; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px var(--shadow); overflow: auto; max-height: min(410px, 58vh); }
 .suggestion { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto 16px; align-items: center; gap: 10px; min-height: 35px; padding: 6px 9px; border-radius: 4px; cursor: pointer; }
 .suggestion-selected { background: var(--hover); }
 @media (hover: hover) {
@@ -158,6 +198,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .cartridge[data-platform="Wii U"] .game-cover { border-radius: 1%; box-shadow: 0 1px 1px #005473, 0 -1px 0 #fff8; }
 
 .game-title { margin-top: 10px; font-size: 14px; font-weight: 550; line-height: 1.4; overflow-wrap: anywhere; }
+:root.light :is(.game-system, .game-platform) img { filter: brightness(.58); }
 .game-meta { padding-top: 5px; display: flex; gap: 5px; align-items: center; color: var(--muted); margin-top: auto; font-size: 12px; line-height: 16px; }
 .game-meta > :first-child { margin-right: auto; }
 .game-system { display: flex; font-size: 11px; }
@@ -192,31 +233,43 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #131313;
+  background: var(--display);
   overflow: hidden;
   box-shadow: inset 0 1px #ffffff09;
-  transition: border-color 140ms;
+  transition: border-color 140ms, background-color 140ms;
+}
+:root.light .figure-card:not(.figure-selected) {
+  border-color: transparent;
+  background: #f5f5f7;
+  box-shadow: none;
 }
 @media (hover: hover) {
   .figure-card:hover { border-color: var(--geist-gray-600); }
+  :root.light .figure-card:hover:not(.figure-selected) { background: #efeff2; }
   .figure-card:hover img { transform: translateY(-2px) scale(1.045); }
 }
 .figure-card.figure-selected { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); background: var(--geist-blue-100); }
 .figure-selected .plinth::after { box-shadow: inset 0 0 0 1px var(--focus), 0 0 14px #2688ff54; }
-.figure-caption { display: grid; place-items: center; height: 52px; margin: 0 1px 1px; padding: 0 8px; border-radius: 0 0 8px 8px; border-top: 1px solid #ffffff10; background: linear-gradient(#ffffff08, #ffffff03); }
+.figure-caption { display: grid; place-items: center; height: 52px; margin: 0 1px 1px; padding: 0 8px; border-radius: 0 0 8px 8px; border-top: 1px solid var(--hairline); background: linear-gradient(#ffffff08, #ffffff03); }
+:root.light .figure-caption { border-top-color: transparent; background: none; }
 .figure-name { text-wrap: balance; font-weight: 540; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
 .figure-name, .game-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .detail-backdrop { display: none; }
+:root.light .detail {
+  --line: var(--hairline);
+  border-color: rgb(0 0 0 / 8%);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 4%);
+}
 .detail { position: fixed; z-index: 3; inset: calc(var(--gutter) + 58px) var(--gutter) max(12px, env(safe-area-inset-bottom)) auto; width: var(--detail-width); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--geist-background-100); }
 .detail:focus { outline: none; }
-.detail-header { position: relative; flex: none; background: #131313; border-bottom: 1px solid var(--line); }
+.detail-header { position: relative; flex: none; background: var(--display); border-bottom: 1px solid var(--line); }
 .detail-heading { display: flex; align-items: center; gap: 10px; padding: 0 38px 0 6px; }
 .detail-heading .figure-display { width: 114px; flex: none; }
 .detail-scoped .detail-heading { flex-direction: column; padding: 0 16px 16px; gap: 4px; text-align: center; }
 .detail-scoped .figure-display { width: clamp(110px, 23dvh, 206px); }
 .detail-heading .figure-display { background: none; }
-.detail-heading { background: radial-gradient(ellipse 90px 130px at 63px top, #fff2d615, transparent); }
-.detail-scoped .detail-heading { background: radial-gradient(ellipse 45% 100% at center top, #fff2d615, transparent); }
+.detail-heading { background: radial-gradient(ellipse 90px 130px at 63px top, var(--spotlight), transparent); }
+.detail-scoped .detail-heading { background: radial-gradient(ellipse 45% 100% at center top, var(--spotlight), transparent); }
 .detail-scoped .reward-list li:first-child { border-top: none; }
 .detail-scoped .game-detail { border-bottom: none; }
 .detail-scoped .reward-list li { padding: 12px 0; }
@@ -233,7 +286,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .game-chevron { transition: transform 150ms; }
 .game-platform { font-family: "Geist Variable", sans-serif; font-size: 11px; font-weight: 400; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
 .game-platform img { display: block; width: auto; height: 16px; }
-.game-match:not([open]) > summary { margin-inline: -14px; padding-inline: 14px; background: #ffffff0b; color: #fafafa; }
+.game-match:not([open]) > summary { margin-inline: -14px; padding-inline: 14px; background: var(--match); color: var(--highlight); }
 .game-match:not([open]) > summary .game-chevron { color: var(--focus); }
 .game-detail > summary { align-items: center; overflow-wrap: anywhere; }
 .game-detail[open] > summary { position: sticky; top: 0; z-index: 1; background: var(--geist-background-100); box-shadow: 0 1px var(--line); }
@@ -258,8 +311,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .empty-state { padding: 24px 0; color: var(--muted); }
 .show-more { margin: 18px auto; display: flex; }
 .footer-tools { position: fixed; left: var(--gutter); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; display: flex; align-items: center; gap: 8px; }
-.footer-tools :is(.locale-button, .device-manager-trigger, .global-write > .button) { box-shadow: 0 4px 16px #0009; }
-.write-popover { position: absolute; bottom: calc(100% + 8px); left: 0; width: min(360px, calc(100vw - 2 * var(--gutter))); padding: 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 8px 24px #0009; }
+.footer-tools :is(.theme-button, .locale-button, .device-manager-trigger, .global-write > .button) { box-shadow: 0 4px 16px var(--shadow); }
+.write-popover { position: absolute; bottom: calc(100% + 8px); left: 0; width: min(360px, calc(100vw - 2 * var(--gutter))); padding: 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 8px 24px var(--shadow); }
 .write-popover:has(.write-popover-close) { padding-inline-end: 36px; }
 .write-popover-close { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; }
 .write-popover p { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
@@ -269,9 +322,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .locale-button:has(select:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 .locale-button select { appearance: none; padding: 0 18px 0 0; border: 0; background: transparent; cursor: pointer; }
 .locale-button select:focus-visible { outline: none; }
+.theme-button { width: 33px; justify-content: center; padding: 0; font-size: 16px; }
 .locale-chevron { position: absolute; right: 8px; font-size: 13px; color: var(--muted); pointer-events: none; }
-@media (min-width: 781px) and (max-width: 960px) {
-  .with-detail ~ .footer-tools :is(.locale-button, .device-manager-trigger, .global-write > .button) { width: 36px; height: 36px; justify-content: center; padding: 0; font-size: 16px; }
+@media (min-width: 781px) and (max-width: 1024px) {
+  .with-detail ~ .footer-tools :is(.theme-button, .locale-button, .device-manager-trigger, .global-write > .button) { width: 36px; height: 36px; justify-content: center; padding: 0; font-size: 16px; }
   .with-detail ~ .footer-tools :is(.footer-tool-label, .locale-chevron) { display: none; }
   .with-detail ~ .footer-tools .locale-button select { position: absolute; inset: 0; width: 100%; padding: 0; opacity: 0; }
   .with-detail ~ .footer-tools .write-popover { max-width: calc(100vw - 390px - 2 * var(--gutter) - 12px); }
@@ -280,15 +334,15 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
   :root { --gutter: 12px; }
   .search-brand { display: none; }
   .with-detail { grid-template-columns: minmax(0, 1fr); }
-  .detail { inset-inline-start: var(--gutter); width: auto; box-shadow: 0 10px 40px #000c; }
+  .detail { inset-inline-start: var(--gutter); width: auto; box-shadow: 0 10px 40px var(--drawer-shadow); }
   .catalog-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 9px; }
   .figure-caption { padding-inline: 4px; height: 46px; }
   .detail-scoped { top: auto; max-height: calc(100dvh - 84px); }
-  .detail-backdrop { display: block; position: fixed; z-index: 2; inset: 0; border: 0; background: #000b; cursor: default; }
+  .detail-backdrop { display: block; position: fixed; z-index: 2; inset: 0; border: 0; background: var(--scrim); cursor: default; }
   .with-detail:has(.detail-scoped) ~ .footer-tools { visibility: hidden; }
   .detail-scoped .detail-main { flex: 0 1 auto; }
   .figure-name { font-size: 12px; }
-  .footer-tools :is(.locale-button, .device-manager-trigger, .global-write > .button) { width: 40px; height: 40px; justify-content: center; padding: 0; font-size: 16px; }
+  .footer-tools :is(.theme-button, .locale-button, .device-manager-trigger, .global-write > .button) { width: 40px; height: 40px; justify-content: center; padding: 0; font-size: 16px; }
   .footer-tools :is(.footer-tool-label, .locale-chevron) { display: none; }
   .footer-tools .locale-button select { position: absolute; inset: 0; width: 100%; padding: 0; opacity: 0; }
 }
@@ -314,7 +368,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .action-error { color: var(--geist-red-900); }
 .success { color: var(--geist-green-900); }
 
-.device-manager { color: var(--geist-gray-1000); position: fixed; inset: auto auto calc(max(12px, env(safe-area-inset-bottom)) + 48px) var(--gutter); margin: 0; padding: 0; width: min(366px, calc(100vw - 2 * var(--gutter))); max-height: min(520px, 75dvh); border: 1px solid var(--geist-gray-500); border-radius: 9px; background: var(--surface); box-shadow: 0 16px 40px #0009; }
+.device-manager { color: var(--geist-gray-1000); position: fixed; inset: auto auto calc(max(12px, env(safe-area-inset-bottom)) + 48px) var(--gutter); margin: 0; padding: 0; width: min(366px, calc(100vw - 2 * var(--gutter))); max-height: min(520px, 75dvh); border: 1px solid var(--geist-gray-500); border-radius: 9px; background: var(--surface); box-shadow: 0 16px 40px var(--shadow); }
 .device-manager:popover-open { display: flex; flex-direction: column; overflow: hidden; }
 .device-manager-header { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 9px 12px 9px 15px; border-bottom: 1px solid var(--line); }
 .device-manager-header h2 { margin: 0; font-size: 15px; font-weight: 600; }
@@ -341,8 +395,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .device-settings .device-manager-error { grid-column: 1 / -1; margin-block: 4px 0; }
 .device-reset-trigger { grid-column: 1 / -1; justify-self: end; min-height: 28px; padding: 3px 7px; border-color: transparent; background: transparent; color: var(--muted); font-size: 12px; }
 .device-reset-trigger:hover:not(:disabled) { color: var(--geist-red-900); }
-.device-reset-dialog { width: min(408px, calc(100% - 2 * var(--gutter))); max-width: none; padding: 0; border: 1px solid var(--geist-gray-500); border-radius: 10px; color: inherit; background: var(--surface); box-shadow: 0 16px 48px #000a; }
-.device-reset-dialog::backdrop { background: #0009; }
+.device-reset-dialog { width: min(408px, calc(100% - 2 * var(--gutter))); max-width: none; padding: 0; border: 1px solid var(--geist-gray-500); border-radius: 10px; color: inherit; background: var(--surface); box-shadow: 0 16px 48px var(--dialog-shadow); }
+.device-reset-dialog::backdrop { background: var(--shadow); }
 .device-reset-body { padding: 20px; }
 .device-reset-body h2 { margin: 0 0 10px; font-size: 18px; font-weight: 600; }
 .device-reset-body p { margin: 0; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }

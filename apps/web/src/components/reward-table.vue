@@ -98,11 +98,11 @@ const hasHit = computed(() => groups.value.some(group => group.hit) || props.tab
 </template>
 
 <style>
-.progress-options { display: flex; padding: 3px; gap: 2px; border-radius: 8px; border: 1px solid var(--line); background: #111; margin: 12px 0; }
+.progress-options { display: flex; padding: 3px; gap: 2px; border-radius: 8px; border: 1px solid var(--line); background: var(--track); margin: 12px 0; }
 .detail-scoped .progress-options { margin-top: 14px; }
 .progress-options button { flex: 1; padding: 5px 2px; min-width: 0; line-height: 1.3; font-size: 12px; min-height: 29px; border-radius: 5px; color: var(--muted); border: none; background: none; text-wrap: balance; }
 .progress-options button:hover { color: inherit; }
-.progress-options button[aria-pressed="true"] { background: #303030; color: #fafafa; font-weight: 550; box-shadow: inset 0 1px #ffffff14, 0 1px 3px #0008; }
+.progress-options button[aria-pressed="true"] { background: var(--active); color: var(--highlight); font-weight: 550; box-shadow: inset 0 1px #ffffff14, 0 1px 3px var(--overlay-shadow); }
 .drop-group { border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .drop-group summary { display: flex; align-items: center; gap: 7px; min-height: 42px; font-weight: 550; cursor: pointer; }
 .drop-group summary::-webkit-details-marker { display: none; }
@@ -113,11 +113,11 @@ const hasHit = computed(() => groups.value.some(group => group.hit) || props.tab
 .drop-columns { padding: 0 0 6px; }
 .drop-columns > :first-child, .drop-name { flex: 1; overflow-wrap: anywhere; }
 .drop-columns > :not(:first-child), .drop-rate { width: max(17%, 50px); text-align: right; overflow-wrap: anywhere; }
-.reward-table .reward-list .drop-item { min-height: 38px; padding: 5px 0; font-size: 13px; border-top: 1px solid #ffffff10; }
+.reward-table .reward-list .drop-item { min-height: 38px; padding: 5px 0; font-size: 13px; border-top: 1px solid var(--hairline); }
 .drop-icon, .drop-icon .reward-thumbnail { width: 28px; height: 28px; flex: none; }
-.drop-match { background: #ffffff0e; border-radius: 5px; }
+.drop-match { background: var(--match); border-radius: 5px; }
 .drop-notes, .drop-note { margin: 0 0 12px; line-height: 1.6; text-wrap: pretty; }
-.drop-notes { padding-top: 7px; border-top: 1px solid #ffffff10; }
+.drop-notes { padding-top: 7px; border-top: 1px solid var(--hairline); }
 .drop-notes p { margin: 0; }
 .reward-table { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
 @media (max-width: 780px) {

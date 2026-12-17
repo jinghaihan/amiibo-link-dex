@@ -19,7 +19,7 @@ await mkdir(destination, { recursive: true })
 
 const browser = await chromium.launch({ executablePath, headless: true, timeout: 10_000 })
 try {
-  const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1512, height: 982 }, deviceScaleFactor: 1 })
+  const context = await browser.newContext({ locale: 'en-US', colorScheme: 'dark', viewport: { width: 1512, height: 982 }, deviceScaleFactor: 1 })
   const page = await context.newPage()
   const errors = []
   page.on('pageerror', error => errors.push(error.message))

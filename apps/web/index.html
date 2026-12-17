@@ -3,7 +3,21 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#0a0a0a">
+    <script>
+      // Seed the preference once, before the first paint.
+      let theme = localStorage.getItem('dex.theme')
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        localStorage.setItem('dex.theme', theme)
+      }
+      document.documentElement.classList.add(theme)
+    </script>
+    <style>
+      html.light { color-scheme: light; background: #fff; }
+      html.dark { color-scheme: dark; background: #0a0a0a; }
+    </style>
     <link rel="icon" type="image/svg+xml" href="/src/assets/amiibo-favicon.svg">
     <title>AmiiboLink Dex</title>
   </head>

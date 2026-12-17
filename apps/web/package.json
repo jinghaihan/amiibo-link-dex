@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "catalog:frontend",
+    "@vueuse/core": "catalog:frontend",
     "vue": "catalog:frontend",
     "vue-i18n": "catalog:frontend",
     "@amiibo-link/bluetooth": "workspace:*",

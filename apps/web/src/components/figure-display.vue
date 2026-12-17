@@ -22,8 +22,10 @@ defineProps<{ figure: Figure, eager?: boolean }>()
   aspect-ratio: 1;
   position: relative;
   isolation: isolate;
-  background: radial-gradient(ellipse 52% 110% at 50% 0%, #fff2d615, transparent 96%),
-    radial-gradient(ellipse 65% 21% at 50% 89%, #ffffff10, transparent);
+}
+:where(:root.dark) .figure-display {
+  background: radial-gradient(ellipse 52% 110% at 50% 0%, var(--spotlight), transparent 96%),
+    radial-gradient(ellipse 65% 21% at 50% 89%, var(--hairline), transparent);
 }
 .figure-display img {
   position: absolute;
@@ -32,7 +34,7 @@ defineProps<{ figure: Figure, eager?: boolean }>()
   bottom: 12%;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 4px 3px #0009);
+  filter: drop-shadow(0 4px 3px var(--shadow));
   transform-origin: center bottom;
 }
 .figure-display .i-lucide-box { font-size: 32px; color: var(--muted); }
@@ -52,5 +54,13 @@ defineProps<{ figure: Figure, eager?: boolean }>()
   border-radius: inherit;
   background: radial-gradient(ellipse, #181818 6%, #3a3a3a 78%);
   box-shadow: inset 0 0 0 1px #ffffff24;
+}
+:root.light .plinth {
+  background: linear-gradient(90deg, #b4b6bb, #f7f7f8 20%, #d5d6da 50%, #babcc1 86%, #a1a3aa);
+  box-shadow: 0 4px 6px #0002, inset 0 -1px #0002;
+}
+:where(:root.light) .plinth::after {
+  background: radial-gradient(ellipse, #c4c5c9, #eeeeef 78%);
+  box-shadow: inset 0 0 0 1px #ffffffad;
 }
 </style>
