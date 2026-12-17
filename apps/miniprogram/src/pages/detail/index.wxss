@@ -1,0 +1,22 @@
+.hero { position: relative; display: flex; flex-direction: column; align-items: center; margin: 2px 20px 22px; }
+.portrait { width: 190px; height: 170px; position: relative; }
+.base { position: absolute; top: 151px; width: 146px; height: 26px; border-radius: 50%; background: #f3f3f5; }
+.dark .base { background: #1b1b1d; }
+.name { font-size: 19px; font-weight: 600; margin-top: 20px; text-align: center; }
+.badge { font-size: 12px; margin: 0 8px; font-weight: 500; }
+.body { padding: 0 14px 12px; }
+.stages { display: flex; flex-direction: row; margin-bottom: 6px; }
+.step { flex: 1; font-size: 12px; text-align: center; border-radius: 8px; padding: 9px 2px; color: #818188; }
+.active { background: #fff; color: #131314; font-weight: 600; }
+.dark .active { background: #323236; color: #fafafa; }
+.group, .reward { padding: 12px 0; border-top: 1px solid #e7e7eb; line-height: 21px; }
+.group { font-weight: 600; margin-top: 10px; }
+.dark .group, .dark .reward { border-color: #242428; }
+.drop { font-size: 13px; padding: 7px 0; }
+.body .row { display: flex; }
+.rate { width: 65px; font-size: 12px; text-align: right; }
+.hit { color: #0066c7; font-weight: 600; }
+.dark .hit { color: #69b9ff; }
+.icon { width: 44px; height: 44px; margin-left: 12px; }
+.thumb { width: 26px; height: 26px; margin-right: 8px; }
+.source { font-size: 12px; padding: 12px 0 2px; }

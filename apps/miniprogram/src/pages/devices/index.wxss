@@ -1,0 +1,10 @@
+.mark { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #88888e; margin-right: 12px; }
+.checked { background: #18181a; border-color: #18181a; }
+.dark .checked { background: #f4f4f6; border-color: #f4f4f6; }
+.remove { font-size: 13px; line-height: 44px; padding-left: 10px; }
+.apply { margin-left: 18px; height: 36px; }
+.disabled { opacity: 0.46; }
+.danger { color: #d12d35; }
+.dark .danger { color: #ff757b; }
+.hint { padding: 16px 24px; line-height: 22px; text-align: center; }
+.note { font-weight: 400; }

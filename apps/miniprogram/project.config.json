@@ -1,0 +1,11 @@
+{
+  "projectname": "amiibo-link-dex",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "dist/",
+  "setting": {
+    "es6": false,
+    "minified": false,
+    "skylineRenderEnable": true
+  }
+}

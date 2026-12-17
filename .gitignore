@@ -4,3 +4,4 @@ dist/
 .DS_Store
 *.local
 apps/web/public/catalogs/
+apps/miniprogram/project.private.config.json

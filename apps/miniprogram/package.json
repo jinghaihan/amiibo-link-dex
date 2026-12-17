@@ -1,0 +1,20 @@
+{
+  "name": "@amiibo-link/miniprogram",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@noble/hashes": "catalog:mini",
+    "@amiibo-link/bluetooth": "workspace:*",
+    "@amiibo-link/core": "workspace:*",
+    "@amiibo-link/data": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:dev",
+    "esbuild": "catalog:mini",
+    "miniprogram-api-typings": "catalog:mini"
+  }
+}

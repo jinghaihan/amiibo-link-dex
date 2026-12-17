@@ -9,13 +9,16 @@
     "dev": "pnpm --filter @amiibo-link/web run dev",
     "build": "pnpm --filter @amiibo-link/web run build",
     "preview": "pnpm --filter @amiibo-link/web run preview",
-    "typecheck": "tsc -p packages && tsc && pnpm --filter @amiibo-link/web run typecheck",
+    "typecheck": "tsc -p packages && tsc && pnpm --filter @amiibo-link/web run typecheck && pnpm --filter @amiibo-link/miniprogram run typecheck",
     "test": "vitest run",
     "test:writing": "pnpm --filter @amiibo-link/web run test:writing",
     "test:game-order": "pnpm --filter @amiibo-link/web run test:game-order",
     "lint": "eslint .",
     "catalog": "node scripts/build-catalogs.mjs",
-    "screenshots": "pnpm --filter @amiibo-link/web run screenshots"
+    "screenshots": "pnpm --filter @amiibo-link/web run screenshots",
+    "mini:build": "pnpm --filter @amiibo-link/miniprogram run build",
+    "mini:skyline": "pnpm --filter @amiibo-link/miniprogram run build skyline",
+    "mini:webview": "pnpm --filter @amiibo-link/miniprogram run build webview"
   },
   "devDependencies": {
     "@octohash/eslint-config": "catalog:dev",

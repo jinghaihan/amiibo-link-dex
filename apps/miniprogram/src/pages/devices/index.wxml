@@ -1,0 +1,58 @@
+<view class="screen {{theme}}">
+  <view class="nav" style="padding-top:{{top}}px;height:{{nav}}px;padding-right:{{inset}}px">
+    <view class="back" bindtap="back" aria-label="{{text.closeManager}}"><view class="arrow left"/></view>
+    <text class="nav-title truncate">{{importing ? text.importFile : text.manageDevices}}</text>
+  </view>
+  <scroll-view class="scroll" scroll-y>
+    <view wx:if="{{importing}}" class="panel">
+      <view class="line" bindtap="chooseFile" hover-class="pressed">
+        <view class="grow">
+          <text wx:if="{{title}}" class="note muted">{{title}}</text>
+          <view class="truncate">{{filename || text.chooseFile}}</view>
+        </view>
+        <view class="arrow"/>
+      </view>
+    </view>
+    <view wx:if="{{devices.length}}" class="panel">
+      <view class="line" wx:for="{{devices}}" wx:key="id" data-index="{{index}}" bindtap="choose">
+        <view class="mark {{index === selected ? 'checked' : ''}}"/>
+        <view class="grow">
+          <view class="truncate">{{item.name}}</view>
+          <text class="note muted">{{item.shortId}} · {{index === selected ? text.deviceSelected : text.deviceSaved}}</text>
+        </view>
+        <view wx:if="{{!importing}}" class="remove muted" catchtap="remove" data-index="{{index}}">{{text.removeDevice}}</view>
+      </view>
+    </view>
+    <view class="hint muted" wx:elif="{{!scanning && !found.length && !status}}">{{text.noDevices}}</view>
+    <view class="panel" wx:if="{{found.length}}">
+      <view class="line" wx:for="{{found}}" wx:key="id" bindtap="add" data-index="{{index}}">
+        <view class="grow"><view class="truncate">{{item.name}}</view><text class="note muted">{{item.shortId}}</text></view>
+        <text>＋</text>
+      </view>
+    </view>
+    <view class="panel" wx:if="{{importing || devices.length}}" bindtap="discover" hover-class="pressed">
+      <view class="line {{busy ? 'muted' : ''}}">＋ {{text.addDevice}}</view>
+    </view>
+    <block wx:if="{{!importing && devices.length}}">
+      <view class="panel">
+        <view class="line">
+          <picker class="grow" mode="selector" range="{{modes}}" value="{{mode === -1 ? 0 : mode}}" disabled="{{busy}}" bindchange="pickMode">
+            <view class="row">
+              <view class="grow"><text>{{text.deviceMode}}</text><text class="note muted">{{mode === -1 ? text.chooseMode : modes[mode]}}</text></view>
+              <view class="arrow down"/>
+            </view>
+          </picker>
+          <view class="apply primary {{busy || mode === -1 ? 'disabled' : ''}}" bindtap="apply" data-action="mode">{{text.applyMode}}</view>
+        </view>
+      </view>
+      <view wx:if="{{reset}}" class="panel" bindtap="apply" data-action="reset" hover-class="pressed">
+        <view class="line danger">{{text.factoryReset}}</view>
+      </view>
+    </block>
+    <view class="hint" wx:if="{{status}}" aria-live="polite">{{status}}</view>
+  </scroll-view>
+  <view class="dock" style="padding-bottom:{{bottom}}px" wx:if="{{importing || !devices.length}}">
+    <view wx:if="{{importing}}" class="primary grow {{busy || !devices.length || !filename ? 'disabled' : ''}}" data-action="write" bindtap="apply">{{text.write}}</view>
+    <view wx:else class="primary grow {{busy ? 'disabled' : ''}}" bindtap="discover">＋ {{text.addDevice}}</view>
+  </view>
+</view>

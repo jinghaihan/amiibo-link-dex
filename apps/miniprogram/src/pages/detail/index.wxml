@@ -1,0 +1,50 @@
+<view class="screen {{theme}}">
+  <view class="nav" style="padding-top:{{top}}px;height:{{nav}}px;padding-right:{{inset}}px">
+    <view class="back" bindtap="back" aria-label="{{text.close}}"><view class="arrow left"/></view>
+    <text class="nav-title truncate">amiibo</text>
+  </view>
+  <scroll-view class="scroll" scroll-y>
+    <view class="hero">
+      <view class="base"/>
+      <image class="portrait" src="{{image}}" mode="aspectFit" webp/>
+      <text class="name">{{title}}</text>
+    </view>
+    <view wx:if="{{!games.length}}" class="empty">{{text.noEffects}}</view>
+    <view class="panel" wx:for="{{games}}" wx:for-item="game" wx:for-index="i" wx:key="index">
+      <view class="line" data-index="{{i}}" bindtap="toggle" hover-class="pressed">
+        <text class="grow">{{game.title}}</text>
+        <text class="badge muted">{{game.platforms}}</text>
+        <view class="arrow {{game.open ? 'down' : ''}}"/>
+      </view>
+      <view wx:if="{{game.open}}" class="body">
+        <view class="stages" wx:if="{{game.body.stages.length}}">
+          <text wx:for="{{game.body.stages}}" wx:key="*this" class="step {{index === game.body.stage ? 'active' : ''}}" data-index="{{i}}" data-stage="{{index}}" bindtap="stage">{{item}}</text>
+        </view>
+        <text wx:if="{{game.body.intro}}" class="note muted">{{game.body.intro}}</text>
+        <view class="row reward" wx:for="{{game.body.rows}}" wx:key="index">
+          <view class="grow">
+            <text class="{{item.hit ? 'hit' : ''}}">{{item.name}}</text>
+            <text class="note muted" wx:if="{{item.note}}">{{item.note}}</text>
+          </view>
+          <image class="icon" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFit" lazy-load/>
+        </view>
+        <view wx:for="{{game.body.groups}}" wx:for-item="group" wx:for-index="j" wx:key="title">
+          <view class="row group" data-index="{{i}}" data-group="{{j}}" bindtap="group">
+            <text class="grow">{{group.title}}</text><text class="badge">{{group.rate}}</text>
+            <view class="arrow {{group.open ? 'down' : ''}}"/>
+          </view>
+          <block wx:if="{{group.open}}">
+            <view class="row note muted" wx:if="{{group.column}}"><text class="grow">{{text.item}}</text><text class="rate">{{group.column}}</text><text wx:if="{{group.baseColumn}}" class="rate">{{group.baseColumn}}</text></view>
+            <view class="row drop {{item.hit ? 'hit' : ''}}" wx:for="{{group.items}}" wx:key="index">
+              <image class="thumb" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFit" lazy-load/>
+              <text class="grow">{{item.name}}</text><text class="rate">{{item.value}}</text><text wx:if="{{group.baseColumn}}" class="rate">{{item.base}}</text>
+            </view>
+            <text class="note muted" wx:for="{{group.hints}}" wx:key="*this">{{item}}</text>
+          </block>
+        </view>
+        <view wx:if="{{game.body.source}}" class="source muted" data-url="{{game.body.source}}" bindtap="source">{{text.source}} ⧉</view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="dock" style="padding-bottom:{{bottom}}px"><view class="primary grow" bindtap="importFile" hover-class="pressed">{{text.importFile}}</view></view>
+</view>
