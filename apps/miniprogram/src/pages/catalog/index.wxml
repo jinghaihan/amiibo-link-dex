@@ -5,47 +5,53 @@
       <text class="nav-title truncate">{{title}}</text>
     </block>
     <view wx:else class="tabs">
-      <view class="tab {{view === 'figures' ? 'selected' : ''}}" data-view="figures" bindtap="switchView">amiibo</view>
-      <view class="tab {{view === 'games' ? 'selected' : ''}}" data-view="games" bindtap="switchView">{{text.games}}</view>
+      <view class="indicator {{dragging ? '' : 'settle'}}" style="transform: translateX({{progress}}%);"/>
+      <view class="tab {{active === 0 ? 'selected' : ''}}" data-index="{{0}}" bindtap="switchView">amiibo</view>
+      <view class="tab {{active === 1 ? 'selected' : ''}}" data-index="{{1}}" bindtap="switchView">{{text.games}}</view>
     </view>
   </view>
   <view class="search">
     <image class="leading subdued" src="/icons/{{theme}}/search.svg"/>
-    <input class="entry" maxlength="80" value="{{query}}" placeholder="{{title ? text.searchInGame : view === 'games' ? text.searchGames : text.search}}" placeholder-class="muted" bindinput="search" bindconfirm="refresh" confirm-type="search"/>
-    <view wx:if="{{query}}" class="clear" aria-label="{{text.clearSearch}}" bindtap="clear"><image class="glyph subdued" src="/icons/{{theme}}/x.svg"/></view>
-    <text wx:else class="muted count">{{total}}</text>
+    <input class="entry" maxlength="80" value="{{panels[active].query}}" placeholder="{{title ? text.searchInGame : active === 1 ? text.searchGames : text.search}}" placeholder-class="muted" bindinput="search" bindconfirm="refresh" confirm-type="search"/>
+    <view wx:if="{{panels[active].query}}" class="clear" aria-label="{{text.clearSearch}}" bindtap="clear"><image class="glyph subdued" src="/icons/{{theme}}/x.svg"/></view>
+    <text wx:else class="muted count">{{panels[active].total}}</text>
   </view>
-  <scroll-view class="scroll" type="custom" scroll-y scroll-top="{{scroll}}" lower-threshold="400" bindscrolltolower="more"
-    bindtouchstart="swipeStart" bindtouchmove="swipeMove" bindtouchend="swipeEnd" bindtouchcancel="swipeCancel">
-    <grid-view wx:if="{{total}}" type="aligned" cross-axis-count="{{2}}" main-axis-gap="{{12}}" cross-axis-gap="{{12}}" padding="{{[0,16,16,16]}}">
-      <view class="{{item.shell ? 'game' : 'card'}}" wx:for="{{items}}" wx:key="key" data-key="{{item.key}}" bindtap="open" hover-class="pressed" aria-label="{{item.title}}">
-        <view wx:if="{{item.shell}}" class="cart {{item.shell}}">
-          <image class="shell" src="/shells/{{item.shell}}.png" mode="scaleToFill"/>
-          <view class="label {{item.white ? 'white' : ''}}">
-            <dex-art class="cover {{item.zoom ? 'zoom' : ''}}" src="{{item.image}}" mode="{{item.zoom ? 'aspectFill' : 'aspectFit'}}">
-              <image class="fallback" src="/icons/dark/gamepad-2.svg"/>
-            </dex-art>
+  <view class="viewport" bindtouchstart="swipeStart" bindtouchmove="swipeMove" bindtouchend="swipeEnd" bindtouchcancel="swipeCancel">
+    <view class="track {{dragging ? '' : 'settle'}}" style="transform: translateX(-{{progress}}%);">
+      <scroll-view wx:for="{{panels}}" wx:for-item="panel" wx:for-index="panelIndex" wx:key="view"
+        class="pane" type="custom" scroll-y scroll-top="{{panel.scroll}}" lower-threshold="400" data-index="{{panelIndex}}"
+        aria-hidden="{{panelIndex !== active}}" bindscrolltolower="more">
+        <grid-view wx:if="{{panel.total}}" type="aligned" cross-axis-count="{{2}}" main-axis-gap="{{12}}" cross-axis-gap="{{12}}" padding="{{[0,16,16,16]}}">
+          <view class="{{item.shell ? 'game' : 'card'}}" wx:for="{{panel.items}}" wx:key="key" data-index="{{panelIndex}}" data-key="{{item.key}}" bindtap="open" hover-class="pressed" aria-label="{{item.title}}">
+            <view wx:if="{{item.shell}}" class="cart {{item.shell}}">
+              <image class="shell" src="/shells/{{item.shell}}.png" mode="scaleToFill"/>
+              <view class="label {{item.white ? 'white' : ''}}">
+                <dex-art class="cover {{item.zoom ? 'zoom' : ''}}" src="{{item.image}}" mode="{{item.zoom ? 'aspectFill' : 'aspectFit'}}">
+                  <image class="fallback" src="/icons/dark/gamepad-2.svg"/>
+                </dex-art>
+              </view>
+            </view>
+            <view wx:else class="stage">
+              <view class="stand"/>
+              <dex-art class="figure" src="{{item.image}}"><image class="fallback" src="/icons/{{theme}}/box.svg"/></dex-art>
+            </view>
+            <view class="caption">
+              <text class="title" max-lines="{{2}}" overflow="ellipsis">{{item.title}}</text>
+              <view class="meta">
+                <text class="muted truncate grow">{{item.subtitle}}</text>
+                <block wx:for="{{item.platforms}}" wx:for-item="platform" wx:key="*this">
+                  <image wx:if="{{platform === 'Switch 2'}}" class="system next-logo" src="/icons/{{theme}}/nintendo-switch-2.svg" mode="aspectFit"/>
+                  <image wx:elif="{{platform === 'Switch'}}" class="system" src="/icons/{{theme}}/nintendo-switch.svg" mode="aspectFit"/>
+                  <text wx:else class="platform muted">{{platform}}</text>
+                </block>
+              </view>
+            </view>
           </view>
-        </view>
-        <view wx:else class="stage">
-          <view class="stand"/>
-          <dex-art class="figure" src="{{item.image}}"><image class="fallback" src="/icons/{{theme}}/box.svg"/></dex-art>
-        </view>
-        <view class="caption">
-          <text class="title" max-lines="{{2}}" overflow="ellipsis">{{item.title}}</text>
-          <view class="meta">
-            <text class="muted truncate grow">{{item.subtitle}}</text>
-            <block wx:for="{{item.platforms}}" wx:for-item="platform" wx:key="*this">
-              <image wx:if="{{platform === 'Switch 2'}}" class="system next-logo" src="/icons/{{theme}}/nintendo-switch-2.svg" mode="aspectFit"/>
-              <image wx:elif="{{platform === 'Switch'}}" class="system" src="/icons/{{theme}}/nintendo-switch.svg" mode="aspectFit"/>
-              <text wx:else class="platform muted">{{platform}}</text>
-            </block>
-          </view>
-        </view>
-      </view>
-    </grid-view>
-    <view wx:else class="empty">{{view === 'games' ? text.noGames : text.noResults}}</view>
-  </scroll-view>
+        </grid-view>
+        <view wx:else class="empty">{{panel.view === 'games' ? text.noGames : text.noResults}}</view>
+      </scroll-view>
+    </view>
+  </view>
   <view class="dock" style="padding-bottom:{{bottom}}px">
     <view class="tool" bindtap="changeTheme" aria-label="{{theme === 'dark' ? text.theme.light : text.theme.dark}}">
       <image class="glyph" src="/icons/{{theme}}/{{theme === 'dark' ? 'moon' : 'sun'}}.svg"/>

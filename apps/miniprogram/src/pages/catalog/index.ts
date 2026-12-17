@@ -9,7 +9,11 @@ const batch = 32
 const edge = 24
 const slop = 16
 type Tab = 'figures' | 'games'
-interface Swipe { x: number, y: number, id: number, threshold: number }
+interface Swipe { x: number, y: number, id: number, width: number }
+
+function panel(view: Tab) {
+  return { view, query: '', items: [] as Card[], total: 0, scroll: 0 }
+}
 
 export function catalog() {
   Page({
@@ -17,68 +21,89 @@ export function catalog() {
       ...preferences(),
       game: null as number | null,
       title: '',
-      view: 'figures',
-      query: '',
-      items: [] as Card[],
-      total: 0,
-      scroll: 0,
+      active: 0,
+      progress: 0,
+      dragging: false,
+      panels: [panel('figures'), panel('games')],
       languageNames: Object.values(languages),
       currentLanguage: 0,
     },
-    results: [] as Card[],
-    queries: { games: '', figures: '' } as Record<string, string>,
+    results: [] as Card[][],
     pending: 0,
     swipe: null as Swipe | null,
     dragged: false,
     onLoad(options) {
       const game = Number(options.game)
       if (Number.isInteger(game) && dex.games[game])
-        this.setData({ game })
-      this.refresh()
+        this.setData({ game, panels: [panel('figures')] })
+      this.reload()
     },
     onShow() {
       const prefs = preferences()
       updateBar(prefs.theme)
-      if (prefs.locale !== this.data.locale || prefs.theme !== this.data.theme)
-        this.refresh()
+      if (prefs.locale !== this.data.locale)
+        this.reload()
+      else if (prefs.theme !== this.data.theme)
+        this.setData(prefs)
     },
     onHide() {
-      this.swipe = null
+      this.swipeCancel()
     },
     onUnload() {
       clearTimeout(this.pending)
     },
-    refresh() {
+    reload() {
       clearTimeout(this.pending)
+      this.pending = 0
       const prefs = preferences()
-      const { game, view, query } = this.data
-      this.results = cards(prefs.locale, view, query, game)
+      const { game, panels } = this.data
+      this.results = panels.map(({ view, query }) => cards(prefs.locale, view, query, game))
       this.setData({
         ...prefs,
         currentLanguage: locales.indexOf(prefs.locale),
         title: game === null ? '' : gameName(dex.games[game], prefs.locale),
-        total: this.results.length,
-        items: this.results.slice(0, batch),
-        scroll: this.data.scroll === 0 ? 1 : 0,
+        panels: panels.map((page, i) => ({
+          ...page,
+          total: this.results[i].length,
+          items: this.results[i].slice(0, batch),
+          scroll: page.scroll === 0 ? 1 : 0,
+        })),
       })
     },
-    more() {
-      const start = this.data.items.length
-      const next = this.results.slice(start, start + batch)
+    refresh() {
+      clearTimeout(this.pending)
+      this.pending = 0
+      const { active, panels, locale, game } = this.data
+      const page = panels[active]
+      const results = cards(locale, page.view, page.query, game)
+      this.results[active] = results
+      this.setData({
+        [`panels[${active}].total`]: results.length,
+        [`panels[${active}].items`]: results.slice(0, batch),
+        [`panels[${active}].scroll`]: page.scroll === 0 ? 1 : 0,
+      })
+    },
+    more(e: WechatMiniprogram.BaseEvent) {
+      const { index } = e.currentTarget.dataset
+      const start = this.data.panels[index].items.length
+      const next = this.results[index].slice(start, start + batch)
       if (next.length)
-        this.setData(Object.fromEntries(next.map((item, i) => [`items[${start + i}]`, item])))
+        this.setData(Object.fromEntries(next.map((item, i) => [`panels[${index}].items[${start + i}]`, item])))
     },
     switchView(e: Tap) {
-      this.selectTab(e.currentTarget.dataset.view)
+      this.swipe = null
+      this.selectTab(e.currentTarget.dataset.index)
     },
-    selectTab(view: Tab) {
-      if (view === this.data.view)
+    selectTab(active: number) {
+      if (active === this.data.active && !this.data.dragging)
         return
-      this.queries[this.data.view] = this.data.query
-      this.setData({ view, query: this.queries[view] })
-      this.refresh()
+      if (this.pending)
+        this.refresh()
+      this.setData({ active, progress: active * 100, dragging: false })
     },
     swipeStart(e: WechatMiniprogram.TouchEvent) {
+      if (this.data.dragging)
+        this.swipeCancel()
       this.swipe = null
       this.dragged = e.touches.length !== 1
       if (this.dragged || this.data.game !== null)
@@ -87,7 +112,7 @@ export function catalog() {
       const { windowWidth } = wx.getWindowInfo()
       if (x < edge || x > windowWidth - edge)
         return
-      this.swipe = { x, y, id, threshold: Math.min(120, Math.max(72, windowWidth * 0.24)) }
+      this.swipe = { x, y, id, width: windowWidth }
     },
     swipeMove(e: WechatMiniprogram.TouchEvent) {
       const start = this.swipe
@@ -96,46 +121,57 @@ export function catalog() {
       const point = e.touches[0]
       if (e.touches.length !== 1 || point.identifier !== start.id)
         return this.swipeCancel()
-      const dx = Math.abs(point.clientX - start.x)
+      const dx = point.clientX - start.x
       const dy = Math.abs(point.clientY - start.y)
-      if (Math.max(dx, dy) < slop)
-        return
-      this.dragged = true
-      // Once a vertical scroll has started it cannot turn into a tab change.
-      if (dy >= dx)
-        this.swipe = null
+      if (!this.data.dragging) {
+        if (Math.max(Math.abs(dx), dy) < slop)
+          return
+        this.dragged = true
+        if (Math.abs(dx) < 2 * dy)
+          return this.swipeCancel()
+      }
+      // Only move the track and indicator during a drag. Both grids stay mounted.
+      const distance = Math.sign(dx) * Math.max(0, Math.abs(dx) - slop)
+      const position = this.data.active - distance / (start.width - slop)
+      const progress = Math.round(Math.max(0, Math.min(1, position)) * 1000) / 10
+      if (progress !== this.data.progress)
+        this.setData({ dragging: true, progress })
     },
     swipeCancel() {
       this.swipe = null
       this.dragged = true
+      if (this.data.dragging)
+        this.selectTab(this.data.active)
     },
     swipeEnd(e: WechatMiniprogram.TouchEvent) {
       const start = this.swipe
       this.swipe = null
       const point = e.changedTouches[0]
       if (!start || e.touches.length || point?.identifier !== start.id)
-        return
+        return this.selectTab(this.data.active)
       const dx = point.clientX - start.x
       const dy = point.clientY - start.y
-      if (Math.abs(dx) < start.threshold || Math.abs(dx) < 2 * Math.abs(dy))
-        return
+      const threshold = Math.min(120, Math.max(72, start.width * 0.24))
+      if (Math.abs(dx) < threshold || Math.abs(dx) < 2 * Math.abs(dy))
+        return this.selectTab(this.data.active)
       this.dragged = true
-      this.selectTab(dx < 0 ? 'games' : 'figures')
+      this.selectTab(dx < 0 ? 1 : 0)
     },
     search(e: WechatMiniprogram.Input) {
       clearTimeout(this.pending)
-      this.setData({ query: e.detail.value })
+      this.setData({ [`panels[${this.data.active}].query`]: e.detail.value })
       this.pending = setTimeout(() => this.refresh(), 130)
     },
     clear() {
-      this.setData({ query: '' })
+      this.setData({ [`panels[${this.data.active}].query`]: '' })
       this.refresh()
     },
     open(e: Tap) {
-      if (this.dragged)
+      const { key, index } = e.currentTarget.dataset
+      const { game, active, panels } = this.data
+      if (this.dragged || index !== active)
         return
-      const { key } = e.currentTarget.dataset
-      const { game, view, query } = this.data
+      const { view, query } = panels[active]
       if (view === 'games')
         wx.navigateTo({ url: `/pages/catalog/index?game=${key}` })
       else
@@ -148,7 +184,7 @@ export function catalog() {
     },
     changeLanguage(e: WechatMiniprogram.PickerChange) {
       wx.setStorageSync('dex.language', locales[Number(e.detail.value)])
-      this.refresh()
+      this.reload()
     },
     devices() { openDevices() },
     importFile() { openDevices('') },

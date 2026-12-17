@@ -39,14 +39,14 @@ it('pages through the catalog, toggles themes and opens native game cards', () =
   const { data } = instance
   expect(data.theme).toBe('dark')
   expect(data.locale).toBe('zh-Hans')
-  expect(data.items).toHaveLength(32)
-  instance.more()
-  expect(data.items).toHaveLength(64)
+  expect(data.panels[0].items).toHaveLength(32)
+  instance.more({ currentTarget: { dataset: { index: 0 } } })
+  expect(data.panels[0].items).toHaveLength(64)
   instance.changeTheme()
   expect(api.getStorageSync('dex.theme')).toBe('light')
-  instance.switchView({ currentTarget: { dataset: { view: 'games' } } })
-  const key = data.items[0].key
-  instance.open({ currentTarget: { dataset: { key } } })
+  instance.switchView({ currentTarget: { dataset: { index: 1 } } })
+  const key = data.panels[1].items[0].key
+  instance.open({ currentTarget: { dataset: { key, index: 1 } } })
   expect(api.navigateTo).toHaveBeenCalledWith({ url: `/pages/catalog/index?game=${key}` })
 })
 
@@ -90,14 +90,20 @@ function end(clientX: number, clientY = 320) {
 it('switches tabs on release, remembers each query and suppresses the trailing tap', () => {
   const { api, instance } = mockPage(catalog)
   instance.onLoad({})
-  instance.data.query = 'Link'
+  instance.search({ detail: { value: 'Link' } })
   instance.swipeStart({ touches: [touch(270)] })
   instance.swipeMove({ touches: [touch(150, 330)] })
-  expect(instance.data.view).toBe('figures')
+  expect(instance.data.active).toBe(0)
+  expect(instance.data.dragging).toBe(true)
+  expect(instance.data.progress).toBeGreaterThan(0)
+  expect(instance.data.progress).toBeLessThan(50)
   instance.swipeEnd(end(150, 330))
-  expect(instance.data.view).toBe('games')
-  expect(instance.data.query).toBe('')
-  const tap = { currentTarget: { dataset: { key: '3' } } }
+  expect(instance.data.progress).toBe(100)
+  expect(instance.data.dragging).toBe(false)
+  expect(instance.pending).toBe(0)
+  expect(instance.data.active).toBe(1)
+  expect(instance.data.panels[1].query).toBe('')
+  const tap = { currentTarget: { dataset: { key: '3', index: 1 } } }
   instance.open(tap)
   expect(api.navigateTo).not.toHaveBeenCalled()
   instance.swipeStart({ touches: [touch(100)] })
@@ -106,8 +112,8 @@ it('switches tabs on release, remembers each query and suppresses the trailing t
   expect(api.navigateTo).toHaveBeenCalledOnce()
   instance.swipeStart({ touches: [touch(100)] })
   instance.swipeEnd(end(220))
-  expect(instance.data.view).toBe('figures')
-  expect(instance.data.query).toBe('Link')
+  expect(instance.data.active).toBe(0)
+  expect(instance.data.panels[0].query).toBe('Link')
 })
 
 it('ignores small, diagonal, edge, vertical-first, cancelled and multi-touch gestures', () => {
@@ -116,18 +122,18 @@ it('ignores small, diagonal, edge, vertical-first, cancelled and multi-touch ges
   for (const [start, finish] of [[touch(270), end(181)], [touch(270), end(150, 390)], [touch(362), end(150)]]) {
     instance.swipeStart({ touches: [start] })
     instance.swipeEnd(finish)
-    expect(instance.data.view).toBe('figures')
+    expect(instance.data.active).toBe(0)
   }
   for (const points of [[touch(266, 284)], [touch(150), touch(160, 340, 2)]]) {
     instance.swipeStart({ touches: [touch(270)] })
     instance.swipeMove({ touches: points })
     instance.swipeEnd(end(140))
-    expect(instance.data.view).toBe('figures')
+    expect(instance.data.active).toBe(0)
   }
   instance.swipeStart({ touches: [touch(270)] })
   instance.swipeCancel()
   instance.swipeEnd(end(140))
-  expect(instance.data.view).toBe('figures')
+  expect(instance.data.active).toBe(0)
 })
 
 it('keeps swipes inside a game from switching the catalog', () => {
@@ -135,6 +141,52 @@ it('keeps swipes inside a game from switching the catalog', () => {
   instance.onLoad({ game: '0' })
   instance.swipeStart({ touches: [touch(270)] })
   instance.swipeEnd(end(105))
-  expect(instance.data.view).toBe('figures')
+  expect(instance.data.active).toBe(0)
   expect(instance.data.game).toBe(0)
+  expect(instance.data.panels).toHaveLength(1)
+})
+
+it('keeps both grids mounted and paginated independently when tapping tabs', () => {
+  const { api, instance } = mockPage(catalog)
+  instance.onLoad({})
+  const [figures, games] = instance.data.panels
+  const event = (index: number) => ({ currentTarget: { dataset: { index } } })
+  instance.more(event(0))
+  instance.switchView(event(1))
+  expect(instance.data.progress).toBe(100)
+  expect(games.items).toHaveLength(32)
+  instance.more(event(1))
+  instance.open(event(0))
+  expect(api.navigateTo).not.toHaveBeenCalled()
+  instance.switchView(event(0))
+  expect(instance.data.progress).toBe(0)
+  expect(instance.data.panels[0].items).toBe(figures.items)
+  expect(instance.data.panels[1].items).toBe(games.items)
+  expect(figures.items).toHaveLength(64)
+  expect(games.items).toHaveLength(Math.min(64, games.total))
+})
+
+it('snaps back after a short drag, cancellation or change of direction', () => {
+  const { instance } = mockPage(catalog)
+  instance.onLoad({})
+  for (const active of [0, 1]) {
+    instance.selectTab(active)
+    const direction = active ? 1 : -1
+    for (const gesture of ['short', 'cancel', 'diagonal', 'multi']) {
+      instance.swipeStart({ touches: [touch(190)] })
+      instance.swipeMove({ touches: [touch(190 + direction * 66)] })
+      expect(instance.data.dragging).toBe(true)
+      expect(instance.data.progress).toBeGreaterThan(0)
+      expect(instance.data.progress).toBeLessThan(100)
+      if (gesture === 'cancel')
+        instance.swipeCancel()
+      else if (gesture === 'multi')
+        instance.swipeMove({ touches: [touch(120), touch(130, 320, 2)] })
+      else
+        instance.swipeEnd(gesture === 'short' ? end(190 + direction * 89) : end(190 + direction * 120, 410))
+      expect(instance.data.active).toBe(active)
+      expect(instance.data.progress).toBe(active * 100)
+      expect(instance.data.dragging).toBe(false)
+    }
+  }
 })
