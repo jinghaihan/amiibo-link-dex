@@ -15,7 +15,8 @@
     <view wx:if="{{query}}" class="clear" aria-label="{{text.clearSearch}}" bindtap="clear"><image class="glyph subdued" src="/icons/{{theme}}/x.svg"/></view>
     <text wx:else class="muted count">{{total}}</text>
   </view>
-  <scroll-view class="scroll" type="custom" scroll-y scroll-top="{{scroll}}" lower-threshold="400" bindscrolltolower="more">
+  <scroll-view class="scroll" type="custom" scroll-y scroll-top="{{scroll}}" lower-threshold="400" bindscrolltolower="more"
+    bindtouchstart="swipeStart" bindtouchmove="swipeMove" bindtouchend="swipeEnd" bindtouchcancel="swipeCancel">
     <grid-view wx:if="{{total}}" type="aligned" cross-axis-count="{{2}}" main-axis-gap="{{12}}" cross-axis-gap="{{12}}" padding="{{[0,16,16,16]}}">
       <view class="{{item.shell ? 'game' : 'card'}}" wx:for="{{items}}" wx:key="key" data-key="{{item.key}}" bindtap="open" hover-class="pressed" aria-label="{{item.title}}">
         <view wx:if="{{item.shell}}" class="cart {{item.shell}}">

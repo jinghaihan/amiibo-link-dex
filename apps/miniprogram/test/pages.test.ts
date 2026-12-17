@@ -78,3 +78,63 @@ it('stores device records without connecting and rejects invalid or mismatched f
   await instance.apply({ currentTarget: { dataset: { action: 'write' } } })
   expect(api.openBluetoothAdapter).not.toHaveBeenCalled()
 })
+
+function touch(clientX: number, clientY = 320, identifier = 1) {
+  return { clientX, clientY, identifier }
+}
+
+function end(clientX: number, clientY = 320) {
+  return { touches: [], changedTouches: [touch(clientX, clientY)] }
+}
+
+it('switches tabs on release, remembers each query and suppresses the trailing tap', () => {
+  const { api, instance } = mockPage(catalog)
+  instance.onLoad({})
+  instance.data.query = 'Link'
+  instance.swipeStart({ touches: [touch(270)] })
+  instance.swipeMove({ touches: [touch(150, 330)] })
+  expect(instance.data.view).toBe('figures')
+  instance.swipeEnd(end(150, 330))
+  expect(instance.data.view).toBe('games')
+  expect(instance.data.query).toBe('')
+  const tap = { currentTarget: { dataset: { key: '3' } } }
+  instance.open(tap)
+  expect(api.navigateTo).not.toHaveBeenCalled()
+  instance.swipeStart({ touches: [touch(100)] })
+  instance.swipeEnd(end(101))
+  instance.open(tap)
+  expect(api.navigateTo).toHaveBeenCalledOnce()
+  instance.swipeStart({ touches: [touch(100)] })
+  instance.swipeEnd(end(220))
+  expect(instance.data.view).toBe('figures')
+  expect(instance.data.query).toBe('Link')
+})
+
+it('ignores small, diagonal, edge, vertical-first, cancelled and multi-touch gestures', () => {
+  const { instance } = mockPage(catalog)
+  instance.onLoad({})
+  for (const [start, finish] of [[touch(270), end(181)], [touch(270), end(150, 390)], [touch(362), end(150)]]) {
+    instance.swipeStart({ touches: [start] })
+    instance.swipeEnd(finish)
+    expect(instance.data.view).toBe('figures')
+  }
+  for (const points of [[touch(266, 284)], [touch(150), touch(160, 340, 2)]]) {
+    instance.swipeStart({ touches: [touch(270)] })
+    instance.swipeMove({ touches: points })
+    instance.swipeEnd(end(140))
+    expect(instance.data.view).toBe('figures')
+  }
+  instance.swipeStart({ touches: [touch(270)] })
+  instance.swipeCancel()
+  instance.swipeEnd(end(140))
+  expect(instance.data.view).toBe('figures')
+})
+
+it('keeps swipes inside a game from switching the catalog', () => {
+  const { instance } = mockPage(catalog)
+  instance.onLoad({ game: '0' })
+  instance.swipeStart({ touches: [touch(270)] })
+  instance.swipeEnd(end(105))
+  expect(instance.data.view).toBe('figures')
+  expect(instance.data.game).toBe(0)
+})
