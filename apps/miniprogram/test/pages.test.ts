@@ -50,14 +50,30 @@ it('pages through the catalog, toggles themes and opens native game cards', () =
   expect(api.navigateTo).toHaveBeenCalledWith({ url: `/pages/catalog/index?game=${key}` })
 })
 
-it('opens reward details and passes the selected figure to the import page', () => {
-  const { api, instance } = mockPage(detail)
+it('opens reward details for the selected Link figure', () => {
+  const { instance } = mockPage(detail)
   const key = '0100000000040002'
   instance.onLoad({ key, q: 'Epona' })
   expect(instance.data.games[0].open).toBe(true)
   expect(instance.data.games[0].body.rows.length).toBeGreaterThan(0)
+})
+
+it('accepts a matching 2 KiB file from the selected figure without connecting', async () => {
+  const { api, instance } = mockPage(detail)
+  const key = '1f02010004c81e03'
+  instance.onLoad({ key })
   instance.importFile()
   expect(api.navigateTo).toHaveBeenCalledWith({ url: `/pages/devices/index?import=1&key=${key}` })
+
+  const target = mockPage(devices)
+  target.instance.onLoad({ import: '1', key })
+  const bytes = new Uint8Array(2048)
+  bytes.set([0x1F, 0x02, 0x01, 0x00, 0x04, 0xC8, 0x1E, 0x03], 0x54)
+  target.api.chooseMessageFile.mockResolvedValue({ tempFiles: [{ size: bytes.length, path: 'mock', name: 'input.bin' }] })
+  target.api.getFileSystemManager = () => ({ readFileSync: () => bytes.buffer })
+  await target.instance.chooseFile()
+  expect(target.instance.data.filename).toBe('input.bin')
+  expect(target.api.openBluetoothAdapter).not.toHaveBeenCalled()
 })
 
 it('stores device records without connecting and rejects invalid or mismatched files', async () => {
