@@ -46,5 +46,15 @@
       </view>
     </view>
   </scroll-view>
-  <view class="dock" style="padding-bottom:{{bottom}}px"><view class="primary grow" bindtap="importFile" hover-class="pressed"><image class="leading" src="/icons/{{contrast}}/upload.svg"/>{{text.importFile}}</view></view>
+  <view wx:if="{{generates && (target || status)}}" class="status">
+    <text wx:if="{{target}}" class="target muted truncate">{{target}}</text>
+    <text wx:if="{{status}}" class="message {{statusTone}}" aria-live="polite">{{status}}</text>
+  </view>
+  <view class="dock" style="padding-bottom:{{bottom}}px">
+    <block wx:if="{{generates}}">
+      <view class="tool {{busy ? 'disabled' : ''}}" bindtap="manageDevices" aria-label="{{text.manageDevices}}"><image class="glyph" src="/icons/{{theme}}/bluetooth.svg"/></view>
+      <view class="primary grow {{busy ? 'disabled' : ''}}" bindtap="write" hover-class="pressed"><image class="leading" src="/icons/{{contrast}}/send.svg"/>{{text.write}}</view>
+    </block>
+    <view wx:else class="primary grow" bindtap="importFile" hover-class="pressed"><image class="leading" src="/icons/{{contrast}}/upload.svg"/>{{text.importFile}}</view>
+  </view>
 </view>

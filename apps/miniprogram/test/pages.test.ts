@@ -1,12 +1,12 @@
+import { NOTIFY, SERVICE, WRITE } from '@amiibo-link/bluetooth'
 import { afterEach, expect, it, vi } from 'vitest'
 import { catalog, detail, devices } from '../src/runtime'
 
-function mockPage(register: () => void) {
-  const preferences = new Map<string, unknown>()
+function mockPage(register: () => void, storage = new Map<string, unknown>()) {
   const api = {
     getAppBaseInfo: () => ({ theme: 'dark', language: 'zh_CN' }),
-    getStorageSync: (key: string) => preferences.get(key),
-    setStorageSync: (key: string, value: unknown) => preferences.set(key, value),
+    getStorageSync: (key: string) => storage.get(key) ?? '',
+    setStorageSync: (key: string, value: unknown) => storage.set(key, value),
     getWindowInfo: () => ({ windowWidth: 375, screenHeight: 812, safeArea: { bottom: 778 } }),
     getMenuButtonBoundingClientRect: () => ({ top: 48, left: 280, height: 32 }),
     setNavigationBarColor: vi.fn(),
@@ -28,7 +28,45 @@ function mockPage(register: () => void) {
       target[last] = value
     }
   }
-  return { api, instance }
+  return { api, instance, storage }
+}
+
+function attachBleMock(api: Record<string, unknown>, deviceId: string) {
+  let receive: (event: object) => void
+  const replies = new Map<number, Uint8Array>([
+    [0xA2B2, Uint8Array.of(0xA2, 0xB2, 0, 1, 3)],
+    [0xA0B0, Uint8Array.of(0xB0, 0xA0)],
+    [0xACAC, Uint8Array.of(0xCA, 0xCA)],
+    [0xABAB, Uint8Array.of(0xBA, 0xBA)],
+    [0xDDAA, Uint8Array.of(0xAA, 0xDD)],
+    [0xBCBC, Uint8Array.of(0xCB, 0xCB)],
+    [0xCCDD, Uint8Array.of(0xDD, 0xCC)],
+  ])
+  const writtenChunks: Uint8Array[] = []
+  Object.assign(api, {
+    openBluetoothAdapter: vi.fn().mockResolvedValue({}),
+    closeBluetoothAdapter: vi.fn().mockResolvedValue({}),
+    createBLEConnection: vi.fn().mockResolvedValue({}),
+    closeBLEConnection: vi.fn().mockResolvedValue({}),
+    getBLEDeviceServices: async () => ({ services: [{ uuid: SERVICE.toUpperCase() }] }),
+    getBLEDeviceCharacteristics: async () => ({ characteristics: [{ uuid: WRITE, properties: { write: true } }, { uuid: NOTIFY }] }),
+    getDeviceInfo: () => ({ platform: 'ios' }),
+    getBLEMTU: async () => ({ mtu: 185 }),
+    getRandomValues: async ({ length }: { length: number }) => ({ randomValues: Uint8Array.from({ length }, (_, i) => (i + 1) & 0xFF).buffer }),
+    notifyBLECharacteristicValueChange: vi.fn().mockResolvedValue({}),
+    onBLECharacteristicValueChange(callback: typeof receive) { receive = callback },
+    offBLECharacteristicValueChange: vi.fn(),
+    writeBLECharacteristicValue: vi.fn(async ({ value }: { value: ArrayBuffer }) => {
+      const bytes = new Uint8Array(value)
+      const header = (bytes[0] << 8) | bytes[1]
+      if (header === 0xDDAA)
+        writtenChunks.push(bytes.slice(4, 4 + bytes[3]))
+      const reply = replies.get(header)
+      if (reply)
+        receive({ deviceId, serviceId: SERVICE, characteristicId: NOTIFY, value: reply.buffer })
+    }),
+  })
+  return writtenChunks
 }
 
 afterEach(() => vi.unstubAllGlobals())
@@ -50,18 +88,48 @@ it('pages through the catalog, toggles themes and opens native game cards', () =
   expect(api.navigateTo).toHaveBeenCalledWith({ url: `/pages/catalog/index?game=${key}` })
 })
 
-it('opens reward details for the selected Link figure', () => {
-  const { instance } = mockPage(detail)
+it('opens reward details for the selected Link figure and writes generated data', async () => {
+  const storage = new Map<string, unknown>()
   const key = '0100000000040002'
+  const { api, instance } = mockPage(detail, storage)
   instance.onLoad({ key, q: 'Epona' })
+  expect(instance.data.generates).toBe(true)
   expect(instance.data.games[0].open).toBe(true)
   expect(instance.data.games[0].body.rows.length).toBeGreaterThan(0)
+
+  await instance.write()
+  expect(api.navigateTo).toHaveBeenCalledWith({ url: `/pages/devices/index?write=1&key=${key}` })
+
+  const target = mockPage(devices, storage)
+  target.instance.onLoad({ write: '1', key })
+  expect(target.instance.data.writing).toBe(true)
+  target.instance.data.found = [{ id: 'device-1', name: 'amiibolink' }, { id: 'device-2', name: 'amiibobox' }]
+  target.instance.add({ currentTarget: { dataset: { index: 0 } } })
+  target.instance.data.found = [{ id: 'device-2', name: 'amiibobox' }]
+  target.instance.add({ currentTarget: { dataset: { index: 0 } } })
+  target.instance.choose({ currentTarget: { dataset: { index: 1 } } })
+  expect(storage.get('dex.selected')).toBe('device-1')
+
+  const chunksFromDevices = attachBleMock(target.api, 'device-1')
+  await target.instance.apply({ currentTarget: { dataset: { action: 'write' } } })
+  expect(target.instance.data.status).toBe(target.instance.data.text.written)
+  expect(chunksFromDevices.reduce((sum, chunk) => sum + chunk.length, 0)).toBe(540)
+
+  const direct = mockPage(detail, storage)
+  direct.instance.onLoad({ key })
+  expect(direct.instance.data.target).toContain('amiibolink')
+  const chunksDirect = attachBleMock(direct.api, 'device-1')
+  await direct.instance.write()
+  expect(direct.instance.data.statusTone).toBe('ok')
+  expect(direct.instance.data.status).toBe(direct.instance.data.text.written)
+  expect(chunksDirect.reduce((sum, chunk) => sum + chunk.length, 0)).toBe(540)
 })
 
 it('accepts a matching 2 KiB file from the selected figure without connecting', async () => {
   const { api, instance } = mockPage(detail)
   const key = '1f02010004c81e03'
   instance.onLoad({ key })
+  expect(instance.data.generates).toBe(false)
   instance.importFile()
   expect(api.navigateTo).toHaveBeenCalledWith({ url: `/pages/devices/index?import=1&key=${key}` })
 

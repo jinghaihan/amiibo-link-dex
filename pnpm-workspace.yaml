@@ -28,6 +28,7 @@ catalogs:
     vue: ^3.5.39
     vue-i18n: ^11.4.6
   mini:
+    '@noble/ciphers': 2.4.0
     '@noble/hashes': ^2.5.0
     esbuild: ^0.28.2
     miniprogram-api-typings: ^5.3.2

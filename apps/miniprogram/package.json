@@ -7,6 +7,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@noble/ciphers": "catalog:mini",
     "@noble/hashes": "catalog:mini",
     "@amiibo-link/bluetooth": "workspace:*",
     "@amiibo-link/core": "workspace:*",

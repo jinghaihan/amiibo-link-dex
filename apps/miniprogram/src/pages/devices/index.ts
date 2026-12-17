@@ -1,13 +1,13 @@
 import type { DeviceMode, SavedKeychain } from '@amiibo-link/bluetooth'
 import type { Tap } from '../../ui'
 import { supportsFactoryReset } from '@amiibo-link/bluetooth'
-import { dumpIdentity, figureName, matchesFigure, TAG_2K_BYTES } from '@amiibo-link/core'
+import { canGenerate, dumpIdentity, figureName, matchesFigure, TAG_2K_BYTES } from '@amiibo-link/core'
 import { connect, scan } from '../../ble'
+import { generateDump } from '../../generate-dump'
 import { byKey } from '../../model'
-import { back, preferences, updateBar } from '../../ui'
+import { back, preferences, savedDevices, saveDevices, selectDeviceId, updateBar } from '../../ui'
 
 const modes: DeviceMode[] = ['readWrite', 'sequential', 'infiniteManual', 'infiniteAuto']
-const storage = 'dex.devices'
 
 function displayDevice(device: SavedKeychain) {
   return { ...device, shortId: device.id.replace(/[:-]/g, '').slice(-6) }
@@ -29,6 +29,7 @@ export function devices() {
       mode: -1,
       modes: [] as string[],
       importing: false,
+      writing: false,
     },
     key: '',
     stop: false,
@@ -42,28 +43,37 @@ export function devices() {
       const figure = byKey(this.key)
       if (this.key && !figure)
         return back()
+      const importing = options.import === '1'
+      const writing = options.write === '1' && Boolean(figure && canGenerate(figure))
+      if (options.write === '1' && !writing)
+        return back()
       this.setData({
         ...prefs,
-        importing: options.import === '1',
+        importing,
+        writing,
         title: figure ? figureName(figure, locale) : '',
         modes: [text.modeReadWrite, text.modeSequential, text.modeInfiniteManual, text.modeInfiniteAuto],
       })
-      this.saveList(wx.getStorageSync(storage) || [])
+      this.saveList(savedDevices())
     },
     onUnload() {
       this.unloaded = true
       this.stop = true
       this.file = null
     },
-    saveList(devices: SavedKeychain[]) {
-      wx.setStorageSync(storage, devices.map(({ id, name }) => ({ id, name })))
-      this.setData({ devices: devices.map(displayDevice), reset: Boolean(devices[0] && supportsFactoryReset(devices[0])), mode: -1, selected: 0 })
+    saveList(devices: SavedKeychain[], preferredId?: string) {
+      const { devices: list, selected } = saveDevices(devices, preferredId)
+      this.setData({ devices: list.map(displayDevice), reset: Boolean(list[selected] && supportsFactoryReset(list[selected])), mode: -1, selected })
     },
     choose(e: Tap) {
       if (this.data.busy)
         return
       const selected = e.currentTarget.dataset.index
-      this.setData({ selected, reset: supportsFactoryReset(this.data.devices[selected]), mode: -1, status: '' })
+      const device = this.data.devices[selected]
+      if (!device)
+        return
+      selectDeviceId(device.id)
+      this.setData({ selected, reset: supportsFactoryReset(device), mode: -1, status: '' })
     },
     remove(e: Tap) {
       if (!this.data.busy) {
@@ -97,7 +107,7 @@ export function devices() {
       this.stop = true
       const entry = this.data.found[e.currentTarget.dataset.index]
       if (entry) {
-        this.saveList([entry, ...this.data.devices])
+        this.saveList([entry, ...this.data.devices], entry.id)
         this.setData({ found: [], status: '' })
       }
     },
@@ -134,24 +144,46 @@ export function devices() {
       }
     },
     async apply(e: Tap) {
-      const { selected, devices, busy, text, mode } = this.data
+      const { selected, devices, busy, text, mode, writing } = this.data
       const device = devices[selected]
       const kind = e.currentTarget.dataset.action
-      const file = this.file
-      if (busy || !device || (kind === 'write' && !file) || (kind === 'mode' && !modes[mode]))
+      const figure = writing ? byKey(this.key) : undefined
+      let file = this.file
+      if (busy || !device || (kind === 'write' && !file && !figure) || (kind === 'mode' && !modes[mode]))
         return
       if (kind === 'reset') {
         const { confirm } = await wx.showModal({ title: text.factoryReset, content: text.resetWarning, confirmColor: '#dc2626' })
         if (!confirm || this.unloaded)
           return
       }
-      this.setData({ busy: true, found: [], status: text.detectingKeychain })
+      this.setData({ busy: true, found: [], status: kind === 'write' && !file ? text.preparingTag : text.detectingKeychain })
+      if (kind === 'write' && !file && figure) {
+        try {
+          file = await generateDump(figure)
+        }
+        catch {
+          if (!this.unloaded)
+            this.setData({ busy: false, status: text.generationFailed })
+          return
+        }
+        if (this.unloaded)
+          return
+        this.setData({ status: text.detectingKeychain })
+      }
+      const state = { stage: 'connect' as 'connect' | 'detecting' | 'action' }
       try {
         const result = await connect(device, kind === 'write', async (chain) => {
-          const progress = (done: number, total: number) => this.setData({ status: text.progress.replace('{done}', String(done)).replace('{total}', String(total)) })
-          if (kind === 'write' && file?.length === TAG_2K_BYTES)
+          const progress = (done: number, total: number) => {
+            if (!this.unloaded)
+              this.setData({ status: text.progress.replace('{done}', String(done)).replace('{total}', String(total)) })
+          }
+          if (kind === 'write' && file?.length === TAG_2K_BYTES) {
+            state.stage = 'action'
             return text.fileWritten.replace('{name}', await chain.writeFile(file, progress))
+          }
+          state.stage = 'detecting'
           const { protocol } = await chain.identify()
+          state.stage = 'action'
           if (kind === 'write' && file) {
             await chain.write(file, protocol, progress)
             return text.written
@@ -166,13 +198,28 @@ export function devices() {
           }
           throw new Error('Unknown action')
         })
-        this.setData({ status: result })
+        if (!this.unloaded)
+          this.setData({ status: result })
       }
       catch {
-        this.setData({ status: kind === 'mode' ? text.modeFailed : kind === 'reset' ? text.resetUnconfirmed : file?.length === TAG_2K_BYTES ? text.fileTransferFailed : text.deviceFailed })
+        if (!this.unloaded) {
+          const status = kind === 'mode'
+            ? text.modeFailed
+            : kind === 'reset'
+              ? text.resetUnconfirmed
+              : state.stage === 'detecting'
+                ? text.keychainUnidentified
+                : state.stage === 'connect'
+                  ? text.connectionFailed
+                  : file?.length === TAG_2K_BYTES
+                    ? text.fileTransferFailed
+                    : text.deviceFailed
+          this.setData({ status })
+        }
       }
       finally {
-        this.setData({ busy: false })
+        if (!this.unloaded)
+          this.setData({ busy: false })
       }
     },
     back,

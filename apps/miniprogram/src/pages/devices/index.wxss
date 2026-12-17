@@ -1,6 +1,5 @@
 .remove { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -8px; }
 .apply { margin-left: 18px; height: 36px; }
-.disabled { opacity: 0.46; }
 .danger { color: #d12d35; }
 .dark .danger { color: #ff757b; }
 .hint { padding: 16px 24px; line-height: 22px; text-align: center; }

@@ -56,6 +56,9 @@ catalogs:
       specifier: ^11.4.6
       version: 11.4.24
   mini:
+    '@noble/ciphers':
+      specifier: 2.4.0
+      version: 2.4.0
     '@noble/hashes':
       specifier: ^2.5.0
       version: 2.5.0
@@ -97,6 +100,9 @@ importers:
       '@amiibo-link/data':
         specifier: workspace:*
         version: link:../../packages/data
+      '@noble/ciphers':
+        specifier: catalog:mini
+        version: 2.4.0
       '@noble/hashes':
         specifier: catalog:mini
         version: 2.5.0

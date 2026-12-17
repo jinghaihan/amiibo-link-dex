@@ -1,15 +1,28 @@
 import { Buffer } from 'node:buffer'
+import { createHash } from 'node:crypto'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import process from 'node:process'
 import { icons } from '@iconify-json/lucide'
 import { build } from 'esbuild'
 
+const keyHash = '7f9283654ec1097fbdff31de946651ae60c2854afb544abe8963d389639c710e'
+
+async function loadRetailKey() {
+  const key = await readFile(new URL('../web/public/key_retail.bin', import.meta.url)).catch(() => {
+    throw new Error('Missing apps/web/public/key_retail.bin: amiibo generation would fail in the Mini Program')
+  })
+  if (key.length !== 160 || createHash('sha256').update(key).digest('hex') !== keyHash)
+    throw new Error('Invalid apps/web/public/key_retail.bin: refusing to bundle broken amiibo generation')
+  return key.toString('hex')
+}
+
 async function main() {
   const mode = process.argv[2] ?? 'mixed'
   if (!['mixed', 'skyline', 'webview'].includes(mode))
     throw new Error('Choose mixed, skyline or webview.')
 
+  const retailKeyHex = await loadRetailKey()
   const pages = ['catalog', 'detail', 'devices']
   const files = new Map()
   const addJSON = (name, value) => files.set(name, JSON.stringify(value, null, 2))
@@ -22,6 +35,7 @@ async function main() {
     target: 'es2019',
     minify: true,
     charset: 'utf8',
+    define: { __KEY_RETAIL_HEX__: JSON.stringify(retailKeyHex) },
     write: false,
   })
   files.set('runtime.js', result.outputFiles[0].contents)
