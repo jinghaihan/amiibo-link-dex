@@ -1,7 +1,7 @@
 import type { DeviceMode, SavedKeychain } from '@amiibo-link/bluetooth'
 import type { Tap } from '../../ui'
 import { supportsFactoryReset } from '@amiibo-link/bluetooth'
-import { canGenerate, dumpIdentity, figureName, matchesFigure, TAG_2K_BYTES } from '@amiibo-link/core'
+import { canGenerate, figureName, TAG_2K_BYTES } from '@amiibo-link/core'
 import { connect, scan } from '../../ble'
 import { generateDump } from '../../generate-dump'
 import { byKey } from '../../model'
@@ -24,37 +24,39 @@ export function devices() {
       reset: false,
       busy: false,
       status: '',
-      filename: '',
       title: '',
       mode: -1,
       modes: [] as string[],
-      importing: false,
       writing: false,
     },
     key: '',
+    adding: false,
     stop: false,
     unloaded: false,
     file: null as Uint8Array | null,
     onShow() { updateBar(this.data.theme) },
     onLoad(options) {
+      this.adding = options.add === '1'
       const prefs = preferences()
       const { text, locale } = prefs
       this.key = decodeURIComponent(options.key ?? '')
       const figure = byKey(this.key)
       if (this.key && !figure)
         return back()
-      const importing = options.import === '1'
       const writing = options.write === '1' && Boolean(figure && canGenerate(figure))
       if (options.write === '1' && !writing)
         return back()
       this.setData({
         ...prefs,
-        importing,
         writing,
         title: figure ? figureName(figure, locale) : '',
         modes: [text.modeReadWrite, text.modeSequential, text.modeInfiniteManual, text.modeInfiniteAuto],
       })
       this.saveList(savedDevices())
+    },
+    onReady() {
+      if (this.adding)
+        void this.discover()
     },
     onUnload() {
       this.unloaded = true
@@ -109,39 +111,12 @@ export function devices() {
       if (entry) {
         this.saveList([entry, ...this.data.devices], entry.id)
         this.setData({ found: [], status: '' })
+        if (this.adding)
+          back()
       }
     },
     pickMode(e: WechatMiniprogram.PickerChange) {
       this.setData({ mode: Number(e.detail.value), status: '' })
-    },
-    async chooseFile() {
-      if (this.data.busy)
-        return
-      this.file = null
-      this.setData({ filename: '', status: '' })
-      const { text } = this.data
-      try {
-        const choice = await wx.chooseMessageFile({ count: 1, type: 'file', extension: ['bin'] })
-        const file = choice.tempFiles[0]
-        if (![540, 572, TAG_2K_BYTES].includes(file.size))
-          return this.setData({ status: text.invalidFile })
-        const data = wx.getFileSystemManager().readFileSync(file.path)
-        if (typeof data === 'string')
-          throw new Error('Expected binary data')
-        const bytes = new Uint8Array(data)
-        const tag = dumpIdentity(bytes)
-        const figure = byKey(this.key)
-        if (!tag)
-          return this.setData({ status: text.invalidFile })
-        if (figure && !matchesFigure(tag, figure))
-          return this.setData({ status: text.unsupportedFile })
-        this.file = bytes
-        this.setData({ filename: file.name })
-      }
-      catch (error) {
-        if (!String((error as { errMsg?: string }).errMsg).includes('cancel'))
-          this.setData({ status: text.importFailed })
-      }
     },
     async apply(e: Tap) {
       const { selected, devices, busy, text, mode, writing } = this.data

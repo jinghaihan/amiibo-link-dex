@@ -61,7 +61,7 @@
     </picker>
     <view class="tool" bindtap="devices" aria-label="{{text.manageDevices}}"><image class="glyph" src="/icons/{{theme}}/bluetooth.svg"/></view>
     <view class="primary grow" bindtap="importFile" hover-class="pressed">
-      <image class="leading" src="/icons/{{contrast}}/upload.svg"/><text class="truncate">{{text.importFile}}</text>
+      <image class="leading" src="/icons/{{contrast}}/folder-open.svg"/><text class="truncate">{{text.files}}</text>
     </view>
   </view>
 </view>

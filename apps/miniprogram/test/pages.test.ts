@@ -1,6 +1,6 @@
 import { NOTIFY, SERVICE, WRITE } from '@amiibo-link/bluetooth'
 import { afterEach, expect, it, vi } from 'vitest'
-import { catalog, detail, devices } from '../src/runtime'
+import { catalog, detail, devices, files } from '../src/runtime'
 
 function mockPage(register: () => void, storage = new Map<string, unknown>()) {
   const api = {
@@ -12,6 +12,7 @@ function mockPage(register: () => void, storage = new Map<string, unknown>()) {
     setNavigationBarColor: vi.fn(),
     navigateTo: vi.fn(),
     chooseMessageFile: vi.fn(),
+    showToast: vi.fn(),
     getFileSystemManager: () => ({ readFileSync: () => new ArrayBuffer(540) }),
     openBluetoothAdapter: vi.fn(),
   }
@@ -131,36 +132,71 @@ it('accepts a matching 2 KiB file from the selected figure without connecting', 
   instance.onLoad({ key })
   expect(instance.data.generates).toBe(false)
   instance.importFile()
-  expect(api.navigateTo).toHaveBeenCalledWith({ url: `/pages/devices/index?import=1&key=${key}` })
+  expect(api.navigateTo).toHaveBeenCalledWith({ url: `/pages/files/index?key=${key}` })
 
-  const target = mockPage(devices)
-  target.instance.onLoad({ import: '1', key })
+  const target = mockPage(files)
+  target.instance.onLoad({ key })
   const bytes = new Uint8Array(2048)
   bytes.set([0x1F, 0x02, 0x01, 0x00, 0x04, 0xC8, 0x1E, 0x03], 0x54)
   target.api.chooseMessageFile.mockResolvedValue({ tempFiles: [{ size: bytes.length, path: 'mock', name: 'input.bin' }] })
   target.api.getFileSystemManager = () => ({ readFileSync: () => bytes.buffer })
   await target.instance.chooseFile()
-  expect(target.instance.data.filename).toBe('input.bin')
+  expect(target.instance.data.groups[0].rows[0].name).toBe('input.bin')
   expect(target.api.openBluetoothAdapter).not.toHaveBeenCalled()
+  target.instance.onUnload()
 })
 
-it('stores device records without connecting and rejects invalid or mismatched files', async () => {
+it('stores device records without connecting', () => {
   const { api, instance } = mockPage(devices)
-  instance.onLoad({ import: '1', key: '0100000000040002' })
+  instance.onLoad({})
   const device = { id: 'device-id', name: 'amiibolink' }
   instance.data.found = [device]
   instance.add({ currentTarget: { dataset: { index: 0 } } })
   expect(api.getStorageSync('dex.devices')).toEqual([device])
+  expect(api.openBluetoothAdapter).not.toHaveBeenCalled()
+})
+
+it('rejects invalid and mismatched files before saving', async () => {
+  const { api, instance } = mockPage(files)
+  instance.onLoad({ key: '0100000000040002' })
   api.chooseMessageFile.mockResolvedValue({ tempFiles: [{ size: 540, path: 'mock', name: 'input.bin' }] })
   await instance.chooseFile()
-  expect(instance.data.status).toBe(instance.data.text.invalidFile)
+  expect(api.showToast).toHaveBeenCalledWith(expect.objectContaining({ title: instance.data.text.invalidFile }))
   const bytes = new Uint8Array(540)
   bytes[0x5B] = 2
   api.getFileSystemManager = () => ({ readFileSync: () => bytes.buffer })
   await instance.chooseFile()
-  expect(instance.data.status).toBe(instance.data.text.unsupportedFile)
-  await instance.apply({ currentTarget: { dataset: { action: 'write' } } })
+  expect(api.showToast).toHaveBeenCalledWith(expect.objectContaining({ title: instance.data.text.unsupportedFile }))
+  expect(instance.data.groups).toEqual([])
   expect(api.openBluetoothAdapter).not.toHaveBeenCalled()
+})
+
+it('reuses imported files without writing on import, file selection or return from device setup', async () => {
+  const { api, instance } = mockPage(files)
+  instance.onLoad({})
+  const file = { size: 540, path: 'mock', name: 'one.bin' }
+  const bytes = new Uint8Array(540)
+  bytes[0x5B] = 2
+  api.getFileSystemManager = () => ({ readFileSync: () => bytes.buffer })
+  api.chooseMessageFile.mockResolvedValue({ tempFiles: [file, file] })
+  await instance.chooseFile()
+  expect(instance.data.groups[0].rows).toHaveLength(1)
+  bytes[0] = 1
+  await instance.chooseFile()
+  instance.refresh('ONE')
+  const [first, second] = instance.data.groups[0].rows
+  expect(first.name).toBe('one (2).bin')
+  expect(second.name).toBe('one.bin')
+  instance.open({ currentTarget: { dataset: { hash: first.hash } } })
+  expect(instance.data.selected).toBe(-1)
+  instance.addDevice()
+  expect(api.navigateTo).toHaveBeenCalledWith({ url: '/pages/devices/index?add=1' })
+  api.setStorageSync('dex.devices', [{ id: 'AA:BB:CC', name: 'AmiiboLink' }])
+  instance.onShow()
+  expect(instance.data.current.hash).toBe(first.hash)
+  expect(instance.data.selected).toBe(0)
+  expect(api.openBluetoothAdapter).not.toHaveBeenCalled()
+  instance.onUnload()
 })
 
 function touch(clientX: number, clientY = 320, identifier = 1) {

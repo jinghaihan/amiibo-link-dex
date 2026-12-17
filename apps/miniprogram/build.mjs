@@ -23,7 +23,7 @@ async function main() {
     throw new Error('Choose mixed, skyline or webview.')
 
   const retailKeyHex = await loadRetailKey()
-  const pages = ['catalog', 'detail', 'devices']
+  const pages = ['catalog', 'detail', 'devices', 'files']
   const files = new Map()
   const addJSON = (name, value) => files.set(name, JSON.stringify(value, null, 2))
   const result = await build({
@@ -70,7 +70,7 @@ async function main() {
   })
   for (const theme of ['dark', 'light']) {
     const color = theme === 'dark' ? '#eeeef0' : '#171717'
-    for (const name of ['moon', 'sun', 'languages', 'bluetooth', 'search', 'arrow-left', 'x', 'chevron-down', 'chevron-right', 'upload', 'copy', 'check', 'plus', 'trash-2', 'plug', 'send', 'gamepad-2', 'box']) {
+    for (const name of ['folder-open', 'ellipsis', 'chevron-left', 'moon', 'sun', 'languages', 'bluetooth', 'search', 'arrow-left', 'x', 'chevron-down', 'chevron-right', 'upload', 'copy', 'check', 'plus', 'trash-2', 'plug', 'send', 'gamepad-2', 'box']) {
       const body = icons.icons[icons.aliases[name]?.parent ?? name].body.replaceAll('currentColor', color)
       files.set(`icons/${theme}/${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">${body}</svg>`)
     }

@@ -1,0 +1,61 @@
+<template name="file">
+  <view class="paper"><view class="fold"/>BIN</view>
+</template>
+<view class="screen {{theme}}">
+  <view class="nav" style="padding-top:{{top}}px;height:{{nav}}px;padding-right:{{inset}}px">
+    <view class="back" bindtap="back" aria-label="{{text.close}}"><image class="glyph" src="/icons/{{theme}}/chevron-left.svg"/></view>
+    <text class="nav-title truncate">{{text.files}}</text>
+  </view>
+  <view class="filter row">
+    <view class="search row grow">
+      <image class="leading subdued" src="/icons/{{theme}}/search.svg"/>
+      <input wx:if="{{!current}}" class="grow" placeholder="{{text.searchFiles}}" value="{{query}}" bindinput="search" confirm-type="search" maxlength="120"/>
+      <text wx:else class="grow truncate muted">{{query || text.searchFiles}}</text>
+      <view wx:if="{{query}}" class="tool" bindtap="clear" aria-label="{{text.clearSearch}}"><image class="glyph" src="/icons/{{theme}}/x.svg"/></view>
+    </view>
+    <view class="primary" bindtap="chooseFile" hover-class="pressed"><image class="leading" src="/icons/{{contrast}}/plus.svg"/>{{text.importLabel}}</view>
+  </view>
+  <scroll-view class="scroll" scroll-y="{{!current}}" scroll-into-view="{{highlight ? 'f' + highlight : ''}}">
+    <view class="empty" wx:if="{{!groups.length}}">{{query ? text.noResults : text.noFiles}}</view>
+    <block wx:for="{{groups}}" wx:key="day" wx:for-item="group">
+      <view class="day muted">{{group.day}}</view>
+      <view class="panel">
+        <view wx:for="{{group.rows}}" wx:key="hash" id="f{{item.hash}}" class="doc row {{item.hash === highlight ? 'highlight' : ''}}" data-hash="{{item.hash}}" bindtap="open" hover-class="pressed">
+          <template is="file"/>
+          <view class="grow">
+            <view class="filename">{{item.name}}</view>
+            <view class="note muted">{{item.time}}　·　{{item.size}}</view>
+          </view>
+          <image class="chevron subdued" src="/icons/{{theme}}/chevron-right.svg"/>
+        </view>
+      </view>
+    </block>
+    <view style="height:{{bottom}}px"/>
+  </scroll-view>
+  <view class="shade" wx:if="{{current}}" bindtap="close"/>
+  <view class="sheet" wx:if="{{current}}" style="padding-bottom:{{bottom + 12}}px">
+    <view class="grip" bindtouchstart="touchStart" bindtouchend="touchEnd" bindtap="close"><view class="handle"/></view>
+    <view class="hero row" bindtouchstart="touchStart" bindtouchend="touchEnd">
+      <template is="file"/>
+      <view class="grow">
+        <view class="filename">{{current.name}}</view>
+        <view class="note muted">{{current.size}} · {{current.day}} {{current.time}}</view>
+      </view>
+      <view class="more" bindtap="more" aria-label="{{text.more}}"><image class="glyph" src="/icons/{{theme}}/ellipsis.svg"/></view>
+    </view>
+    <view class="day muted">{{text.writeTo}}</view>
+    <scroll-view class="targets" scroll-y>
+      <view wx:for="{{targets}}" wx:key="id" class="target row" bindtap="select" data-index="{{index}}">
+        <image class="glyph subdued" src="/icons/{{theme}}/bluetooth.svg"/>
+        <text class="truncate">{{item.name}}</text>
+        <text class="grow muted suffix">{{item.suffix}}</text>
+        <view class="radio {{index === selected ? 'checked' : ''}}"><image wx:if="{{index === selected}}" class="tick" src="/icons/{{contrast}}/check.svg"/></view>
+      </view>
+      <view class="target row" wx:if="{{!targets.length}}" bindtap="addDevice"><image class="glyph" src="/icons/{{theme}}/plus.svg"/>{{text.addDevice}}</view>
+    </scroll-view>
+    <view class="status" wx:if="{{status}}" aria-live="polite">{{status}}</view>
+    <view wx:if="{{targets.length}}" class="primary send {{busy || selected < 0 ? 'disabled' : ''}}" bindtap="write" hover-class="pressed">
+      <image class="leading" src="/icons/{{contrast}}/send.svg"/>{{text.write}}
+    </view>
+  </view>
+</view>

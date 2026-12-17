@@ -3,7 +3,7 @@ import { canGenerate, figureName, gameName } from '@amiibo-link/core'
 import { connect } from '../../ble'
 import { generateDump } from '../../generate-dump'
 import { byKey, dex, records, rewards } from '../../model'
-import { back, openDevices, preferences, selectedDevice, updateBar } from '../../ui'
+import { back, openDevices, openFiles, preferences, selectedDevice, updateBar } from '../../ui'
 
 export function detail() {
   Page({
@@ -152,7 +152,7 @@ export function detail() {
           this.setData({ busy: false })
       }
     },
-    importFile() { openDevices(this.data.key) },
+    importFile() { openFiles(this.data.key) },
     back,
   })
 }

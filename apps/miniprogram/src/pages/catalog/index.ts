@@ -3,7 +3,7 @@ import type { Tap } from '../../ui'
 import { gameName } from '@amiibo-link/core'
 import { languages } from '@amiibo-link/data'
 import { cards, dex } from '../../model'
-import { back, locales, openDevices, preferences, updateBar } from '../../ui'
+import { back, locales, openDevices, openFiles, preferences, updateBar } from '../../ui'
 
 const batch = 32
 const edge = 24
@@ -187,7 +187,7 @@ export function catalog() {
       this.reload()
     },
     devices() { openDevices() },
-    importFile() { openDevices('') },
+    importFile() { openFiles() },
     back,
   })
 }
