@@ -27,15 +27,31 @@ async function main() {
   files.set('runtime.js', result.outputFiles[0].contents)
   files.set('app.js', 'App({})')
   files.set('app.wxss', await readFile('src/app.wxss'))
+  const themeLocation = 'theme.json'
+  addJSON(themeLocation, {
+    light: { background: '#ffffff', navText: 'black', loadingText: 'dark' },
+    dark: { background: '#000000', navText: 'white', loadingText: 'light' },
+  })
   addJSON('app.json', {
     usingComponents: { 'dex-art': '/components/artwork/index' },
     pages: pages.map(name => `pages/${name}/index`),
-    window: { navigationStyle: 'custom', disableScroll: true, navigationBarTitleText: 'AmiiboLink Dex' },
+    window: {
+      navigationStyle: 'custom',
+      disableScroll: true,
+      navigationBarTitleText: 'AmiiboLink Dex',
+      navigationBarBackgroundColor: '@background',
+      navigationBarTextStyle: '@navText',
+      backgroundColor: '@background',
+      backgroundColorTop: '@background',
+      backgroundColorBottom: '@background',
+      backgroundTextStyle: '@loadingText',
+    },
     lazyCodeLoading: 'requiredComponents',
     componentFramework: 'glass-easel',
     renderer: mode === 'skyline' ? 'skyline' : 'webview',
     rendererOptions: { skyline: { defaultDisplayBlock: true, defaultContentBox: true, disableABTest: true } },
     darkmode: true,
+    themeLocation,
     style: 'v2',
   })
   for (const theme of ['dark', 'light']) {
