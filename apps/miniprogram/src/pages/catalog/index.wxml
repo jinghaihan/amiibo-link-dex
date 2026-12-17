@@ -1,7 +1,7 @@
 <view class="screen {{theme}}">
   <view class="nav" style="padding-top:{{top}}px;height:{{nav}}px;padding-right:{{inset}}px">
     <block wx:if="{{title}}">
-      <view class="back" bindtap="back" aria-label="{{text.backToGames}}"><view class="arrow left"/></view>
+      <view class="back" bindtap="back" aria-label="{{text.backToGames}}"><image class="glyph" src="/icons/{{theme}}/arrow-left.svg"/></view>
       <text class="nav-title truncate">{{title}}</text>
     </block>
     <view wx:else class="tabs">
@@ -10,41 +10,51 @@
     </view>
   </view>
   <view class="search">
-    <view class="glass"><view class="handle"/></view>
+    <image class="leading subdued" src="/icons/{{theme}}/search.svg"/>
     <input class="entry" maxlength="80" value="{{query}}" placeholder="{{title ? text.searchInGame : view === 'games' ? text.searchGames : text.search}}" placeholder-class="muted" bindinput="search" bindconfirm="refresh" confirm-type="search"/>
-    <view wx:if="{{query}}" class="clear" aria-label="{{text.clearSearch}}" bindtap="clear">×</view>
+    <view wx:if="{{query}}" class="clear" aria-label="{{text.clearSearch}}" bindtap="clear"><image class="glyph subdued" src="/icons/{{theme}}/x.svg"/></view>
     <text wx:else class="muted count">{{total}}</text>
   </view>
   <scroll-view class="scroll" type="custom" scroll-y scroll-top="{{scroll}}" lower-threshold="400" bindscrolltolower="more">
     <grid-view wx:if="{{total}}" type="aligned" cross-axis-count="{{2}}" main-axis-gap="{{12}}" cross-axis-gap="{{12}}" padding="{{[0,16,16,16]}}">
-      <view class="card" wx:for="{{items}}" wx:key="key" data-key="{{item.key}}" bindtap="open" hover-class="pressed" aria-label="{{item.title}}">
-        <view wx:if="{{item.shell}}" class="stage">
-          <view class="cart {{item.shell}}">
-            <view class="notch"/>
-            <view class="label">
-              <image wx:if="{{item.image}}" data-index="{{index}}" data-key="{{item.key}}" binderror="imageError" class="cover" src="{{item.image}}" mode="aspectFill" lazy-load webp/>
-              <text wx:else class="fallback">{{item.platform}}</text>
-            </view>
-            <view class="contacts"><view wx:for="{{[0,1,2,3,4,5,6,7,8]}}" wx:for-item="pin" wx:key="*this" class="pin"/></view>
+      <view class="{{item.shell ? 'game' : 'card'}}" wx:for="{{items}}" wx:key="key" data-key="{{item.key}}" bindtap="open" hover-class="pressed" aria-label="{{item.title}}">
+        <view wx:if="{{item.shell}}" class="cart {{item.shell}}">
+          <image class="shell" src="/shells/{{item.shell}}.png" mode="scaleToFill"/>
+          <view class="label {{item.white ? 'white' : ''}}">
+            <dex-art class="cover {{item.zoom ? 'zoom' : ''}}" src="{{item.image}}" mode="{{item.zoom ? 'aspectFill' : 'aspectFit'}}">
+              <image class="fallback" src="/icons/dark/gamepad-2.svg"/>
+            </dex-art>
           </view>
         </view>
         <view wx:else class="stage">
           <view class="stand"/>
-          <image wx:if="{{item.image}}" data-index="{{index}}" data-key="{{item.key}}" binderror="imageError" class="figure" src="{{item.image}}" mode="aspectFit" lazy-load webp/>
-          <text wx:else class="fallback">amiibo</text>
+          <dex-art class="figure" src="{{item.image}}"><image class="fallback" src="/icons/{{theme}}/box.svg"/></dex-art>
         </view>
         <view class="caption">
           <text class="title" max-lines="{{2}}" overflow="ellipsis">{{item.title}}</text>
-          <view class="meta"><text class="muted truncate grow">{{item.subtitle}}</text><text wx:if="{{item.platform}}" class="platform">{{item.platform}}</text></view>
+          <view class="meta">
+            <text class="muted truncate grow">{{item.subtitle}}</text>
+            <block wx:for="{{item.platforms}}" wx:for-item="platform" wx:key="*this">
+              <image wx:if="{{platform === 'Switch 2'}}" class="system next-logo" src="/icons/{{theme}}/nintendo-switch-2.svg" mode="aspectFit"/>
+              <image wx:elif="{{platform === 'Switch'}}" class="system" src="/icons/{{theme}}/nintendo-switch.svg" mode="aspectFit"/>
+              <text wx:else class="platform muted">{{platform}}</text>
+            </block>
+          </view>
         </view>
       </view>
     </grid-view>
     <view wx:else class="empty">{{view === 'games' ? text.noGames : text.noResults}}</view>
   </scroll-view>
   <view class="dock" style="padding-bottom:{{bottom}}px">
-    <picker mode="selector" range="{{languageNames}}" value="{{currentLanguage}}" bindchange="changeLanguage"><view class="tool" aria-label="{{text.language}}">文ᴬ</view></picker>
-    <view class="tool" bindtap="changeTheme" aria-label="{{theme === 'dark' ? text.theme.light : text.theme.dark}}"><view class="theme-dot"><view class="half"/></view></view>
-    <view class="tool" bindtap="devices" aria-label="{{text.manageDevices}}"><view class="bluetooth"><view class="bt-line"/><view class="bt-wing"/><view class="bt-wing lower"/></view></view>
-    <view class="primary grow" bindtap="importFile" hover-class="pressed"><text class="truncate">{{text.importFile}}</text></view>
+    <view class="tool" bindtap="changeTheme" aria-label="{{theme === 'dark' ? text.theme.light : text.theme.dark}}">
+      <image class="glyph" src="/icons/{{theme}}/{{theme === 'dark' ? 'moon' : 'sun'}}.svg"/>
+    </view>
+    <picker mode="selector" range="{{languageNames}}" value="{{currentLanguage}}" bindchange="changeLanguage">
+      <view class="tool" aria-label="{{text.language}}"><image class="glyph" src="/icons/{{theme}}/languages.svg"/></view>
+    </picker>
+    <view class="tool" bindtap="devices" aria-label="{{text.manageDevices}}"><image class="glyph" src="/icons/{{theme}}/bluetooth.svg"/></view>
+    <view class="primary grow" bindtap="importFile" hover-class="pressed">
+      <image class="leading" src="/icons/{{contrast}}/upload.svg"/><text class="truncate">{{text.importFile}}</text>
+    </view>
   </view>
 </view>

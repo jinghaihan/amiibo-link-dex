@@ -1,6 +1,8 @@
 import { Buffer } from 'node:buffer'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
 import process from 'node:process'
+import { icons } from '@iconify-json/lucide'
 import { build } from 'esbuild'
 
 async function main() {
@@ -26,6 +28,7 @@ async function main() {
   files.set('app.js', 'App({})')
   files.set('app.wxss', await readFile('src/app.wxss'))
   addJSON('app.json', {
+    usingComponents: { 'dex-art': '/components/artwork/index' },
     pages: pages.map(name => `pages/${name}/index`),
     window: { navigationStyle: 'custom', disableScroll: true, navigationBarTitleText: 'AmiiboLink Dex' },
     lazyCodeLoading: 'requiredComponents',
@@ -35,23 +38,41 @@ async function main() {
     darkmode: true,
     style: 'v2',
   })
-  for (const name of pages) {
-    const path = `pages/${name}/index`
-    const renderer = mode === 'mixed' ? (name === 'catalog' ? 'skyline' : 'webview') : mode
+  for (const theme of ['dark', 'light']) {
+    const color = theme === 'dark' ? '#eeeef0' : '#171717'
+    for (const name of ['moon', 'sun', 'languages', 'bluetooth', 'search', 'arrow-left', 'x', 'chevron-down', 'chevron-right', 'upload', 'copy', 'check', 'plus', 'trash-2', 'plug', 'send', 'gamepad-2', 'box']) {
+      const body = icons.icons[icons.aliases[name]?.parent ?? name].body.replaceAll('currentColor', color)
+      files.set(`icons/${theme}/${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">${body}</svg>`)
+    }
+    for (const name of ['nintendo-switch', 'nintendo-switch-2']) {
+      const svg = await readFile(`../web/src/assets/${name}.svg`, 'utf8')
+      files.set(`icons/${theme}/${name}.svg`, svg.replaceAll('#a1a1a1', theme === 'light' ? '#606060' : '#a1a1a1'))
+    }
+  }
+  for (const shell of ['switch', 'next', 'ds', 'wii'])
+    files.set(`shells/${shell}.png`, await readFile(`src/shells/${shell}.png`))
+  const component = 'components/artwork/index'
+  addJSON(`${component}.json`, { component: true })
+  files.set(`${component}.js`, 'require(\'../../runtime.js\').artwork()\n')
+  for (const path of [...pages.map(name => `pages/${name}/index`), component]) {
     const markup = await readFile(`src/${path}.wxml`, 'utf8')
     if (/<web-view\b/i.test(markup))
       throw new Error('Use native Mini Program components only.')
-    addJSON(`${path}.json`, { renderer, navigationStyle: 'custom', disableScroll: true })
-    files.set(`${path}.js`, `require('../../runtime.js').${name}()\n`)
     files.set(`${path}.wxml`, markup)
     files.set(`${path}.wxss`, await readFile(`src/${path}.wxss`))
+  }
+  for (const name of pages) {
+    const path = `pages/${name}/index`
+    const renderer = mode === 'mixed' ? (name === 'catalog' ? 'skyline' : 'webview') : mode
+    addJSON(`${path}.json`, { renderer, navigationStyle: 'custom', disableScroll: true })
+    files.set(`${path}.js`, `require('../../runtime.js').${name}()\n`)
   }
   const bytes = Array.from(files.values()).reduce((sum, value) => sum + Buffer.byteLength(value), 0)
   if (bytes >= 2 * 1024 * 1024)
     throw new Error(`Mini Program exceeds the main package budget (${bytes} bytes).`)
   await rm('dist', { recursive: true, force: true })
-  for (const name of pages)
-    await mkdir(`dist/pages/${name}`, { recursive: true })
+  for (const directory of new Set(Array.from(files.keys(), dirname)))
+    await mkdir(`dist/${directory}`, { recursive: true })
   for (const [file, contents] of files)
     await writeFile(`dist/${file}`, contents)
   process.stdout.write(`Mini Program (${mode}): ${bytes} bytes\n`)

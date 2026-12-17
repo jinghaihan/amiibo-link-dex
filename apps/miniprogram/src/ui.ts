@@ -27,6 +27,7 @@ export function preferences() {
   return {
     locale,
     theme,
+    contrast: theme === 'dark' ? 'light' : 'dark',
     text: { ...text, ...prompts[locale], item: drops.item },
     top: capsule.top || info.statusBarHeight + 4,
     nav: capsule.height || 32,

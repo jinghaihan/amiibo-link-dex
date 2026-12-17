@@ -1,0 +1,5 @@
+<block wx:if="{{src && failed !== src}}">
+  <image wx:for="{{[src]}}" wx:key="*this" data-src="{{item}}" src="{{item}}" mode="{{mode}}" lazy-load="{{lazy}}" webp
+    class="art {{loaded === item ? 'visible' : ''}}" bindload="reveal" binderror="fail"/>
+</block>
+<slot wx:else/>

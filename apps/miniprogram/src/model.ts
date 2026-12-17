@@ -19,7 +19,9 @@ export function cards(locale: Locale, view: string, query: string, game: number 
       title: gameName(entry.game, locale),
       subtitle: `${entry.count} amiibo`,
       image: entry.cover || '',
-      platform: entry.displayPlatform,
+      platforms: entry.platforms,
+      white: entry.cover?.includes('/jp/') ?? false,
+      zoom: entry.cover?.endsWith('/niconico.jpg') ?? false,
       shell: { 'Switch 2': 'next', 'Switch': 'switch', 'Wii U': 'wii', '3DS': 'ds' }[entry.displayPlatform],
     }))
   }
@@ -28,7 +30,7 @@ export function cards(locale: Locale, view: string, query: string, game: number 
     title: figureName(item, locale),
     image: item.image,
     subtitle: dex.seriesNames?.[item.series]?.[locale] ?? item.series,
-    platform: '',
+    platforms: [],
     shell: '',
   }))
 }

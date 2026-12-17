@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "typescript": "catalog:dev",
+    "@iconify-json/lucide": "catalog:frontend",
     "esbuild": "catalog:mini",
     "miniprogram-api-typings": "catalog:mini"
   }

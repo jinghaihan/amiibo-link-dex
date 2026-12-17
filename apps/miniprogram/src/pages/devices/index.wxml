@@ -1,6 +1,6 @@
 <view class="screen {{theme}}">
   <view class="nav" style="padding-top:{{top}}px;height:{{nav}}px;padding-right:{{inset}}px">
-    <view class="back" bindtap="back" aria-label="{{text.closeManager}}"><view class="arrow left"/></view>
+    <view class="back" bindtap="back" aria-label="{{text.closeManager}}"><image class="glyph" src="/icons/{{theme}}/arrow-left.svg"/></view>
     <text class="nav-title truncate">{{importing ? text.importFile : text.manageDevices}}</text>
   </view>
   <scroll-view class="scroll" scroll-y>
@@ -10,28 +10,28 @@
           <text wx:if="{{title}}" class="note muted">{{title}}</text>
           <view class="truncate">{{filename || text.chooseFile}}</view>
         </view>
-        <view class="arrow"/>
+        <image class="chevron" src="/icons/{{theme}}/chevron-right.svg"/>
       </view>
     </view>
     <view wx:if="{{devices.length}}" class="panel">
       <view class="line" wx:for="{{devices}}" wx:key="id" data-index="{{index}}" bindtap="choose">
-        <view class="mark {{index === selected ? 'checked' : ''}}"/>
+        <image class="leading" src="/icons/{{theme}}/{{index === selected ? 'check' : 'plug'}}.svg"/>
         <view class="grow">
           <view class="truncate">{{item.name}}</view>
           <text class="note muted">{{item.shortId}} · {{index === selected ? text.deviceSelected : text.deviceSaved}}</text>
         </view>
-        <view wx:if="{{!importing}}" class="remove muted" catchtap="remove" data-index="{{index}}">{{text.removeDevice}}</view>
+        <view wx:if="{{!importing}}" class="remove" aria-label="{{text.removeDevice}}" catchtap="remove" data-index="{{index}}"><image class="glyph subdued" src="/icons/{{theme}}/trash-2.svg"/></view>
       </view>
     </view>
     <view class="hint muted" wx:elif="{{!scanning && !found.length && !status}}">{{text.noDevices}}</view>
     <view class="panel" wx:if="{{found.length}}">
       <view class="line" wx:for="{{found}}" wx:key="id" bindtap="add" data-index="{{index}}">
         <view class="grow"><view class="truncate">{{item.name}}</view><text class="note muted">{{item.shortId}}</text></view>
-        <text>＋</text>
+        <image class="glyph" src="/icons/{{theme}}/plus.svg"/>
       </view>
     </view>
     <view class="panel" wx:if="{{importing || devices.length}}" bindtap="discover" hover-class="pressed">
-      <view class="line {{busy ? 'muted' : ''}}">＋ {{text.addDevice}}</view>
+      <view class="line {{busy ? 'muted' : ''}}"><image class="leading" src="/icons/{{theme}}/plus.svg"/>{{text.addDevice}}</view>
     </view>
     <block wx:if="{{!importing && devices.length}}">
       <view class="panel">
@@ -39,10 +39,10 @@
           <picker class="grow" mode="selector" range="{{modes}}" value="{{mode === -1 ? 0 : mode}}" disabled="{{busy}}" bindchange="pickMode">
             <view class="row">
               <view class="grow"><text>{{text.deviceMode}}</text><text class="note muted">{{mode === -1 ? text.chooseMode : modes[mode]}}</text></view>
-              <view class="arrow down"/>
+              <image class="chevron" src="/icons/{{theme}}/chevron-down.svg"/>
             </view>
           </picker>
-          <view class="apply primary {{busy || mode === -1 ? 'disabled' : ''}}" bindtap="apply" data-action="mode">{{text.applyMode}}</view>
+          <view class="apply primary {{busy || mode === -1 ? 'disabled' : ''}}" bindtap="apply" data-action="mode" aria-label="{{text.applyMode}}"><image class="glyph" src="/icons/{{contrast}}/check.svg"/></view>
         </view>
       </view>
       <view wx:if="{{reset}}" class="panel" bindtap="apply" data-action="reset" hover-class="pressed">
@@ -52,7 +52,7 @@
     <view class="hint" wx:if="{{status}}" aria-live="polite">{{status}}</view>
   </scroll-view>
   <view class="dock" style="padding-bottom:{{bottom}}px" wx:if="{{importing || !devices.length}}">
-    <view wx:if="{{importing}}" class="primary grow {{busy || !devices.length || !filename ? 'disabled' : ''}}" data-action="write" bindtap="apply">{{text.write}}</view>
-    <view wx:else class="primary grow {{busy ? 'disabled' : ''}}" bindtap="discover">＋ {{text.addDevice}}</view>
+    <view wx:if="{{importing}}" class="primary grow {{busy || !devices.length || !filename ? 'disabled' : ''}}" data-action="write" bindtap="apply"><image class="leading" src="/icons/{{contrast}}/send.svg"/>{{text.write}}</view>
+    <view wx:else class="primary grow {{busy ? 'disabled' : ''}}" bindtap="discover"><image class="leading" src="/icons/{{contrast}}/plus.svg"/>{{text.addDevice}}</view>
   </view>
 </view>

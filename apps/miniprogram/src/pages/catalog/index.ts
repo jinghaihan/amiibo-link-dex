@@ -84,11 +84,6 @@ export function catalog() {
       else
         wx.navigateTo({ url: `/pages/detail/index?key=${encodeURIComponent(key)}&q=${encodeURIComponent(query)}${game === null ? '' : `&game=${game}`}` })
     },
-    imageError(e: WechatMiniprogram.BaseEvent) {
-      const { index, key } = e.currentTarget.dataset
-      if (this.data.items[index]?.key === key)
-        this.setData({ [`items[${index}].image`]: '' })
-    },
     changeTheme() {
       wx.setStorageSync('dex.theme', this.data.theme === 'dark' ? 'light' : 'dark')
       this.setData(preferences())

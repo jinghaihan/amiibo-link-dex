@@ -5,9 +5,11 @@ page { height: 100%; }
 .nav { flex-shrink: 0; padding: 0 16px 14px; }
 .nav-title { font-size: 16px; font-weight: 600; }
 .back { width: 32px; height: 40px; flex-shrink: 0; }
-.arrow { width: 7px; height: 7px; border-right: 2px solid #89898e; border-bottom: 2px solid #89898e; transform: rotate(-45deg); margin: 0 4px; }
-.left { transform: rotate(135deg); }
-.down { transform: rotate(45deg); }
+.glyph, .leading, .chevron { width: 19px; height: 19px; flex-shrink: 0; }
+.leading { width: 17px; height: 17px; margin-right: 8px; }
+.chevron { width: 16px; height: 16px; opacity: 0.6; transition: transform 160ms ease-out; }
+.expanded { transform: rotate(90deg); }
+.subdued { opacity: 0.6; }
 .grow { flex: 1; min-width: 0; }
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .muted { color: #68686e; }

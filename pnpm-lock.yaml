@@ -101,6 +101,9 @@ importers:
         specifier: catalog:mini
         version: 2.5.0
     devDependencies:
+      '@iconify-json/lucide':
+        specifier: catalog:frontend
+        version: 1.2.161
       esbuild:
         specifier: catalog:mini
         version: 0.28.2
