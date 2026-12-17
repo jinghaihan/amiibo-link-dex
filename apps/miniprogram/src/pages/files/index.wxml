@@ -13,7 +13,7 @@
       <text wx:else class="grow truncate muted">{{query || text.searchFiles}}</text>
       <view wx:if="{{query}}" class="tool" bindtap="clear" aria-label="{{text.clearSearch}}"><image class="glyph" src="/icons/{{theme}}/x.svg"/></view>
     </view>
-    <view class="primary" bindtap="chooseFile" hover-class="pressed"><image class="leading" src="/icons/{{contrast}}/plus.svg"/>{{text.importLabel}}</view>
+    <view class="primary" bindtap="chooseFile" hover-class="pressed">{{text.importLabel}}</view>
   </view>
   <scroll-view class="scroll" scroll-y="{{!current}}" scroll-into-view="{{highlight ? 'f' + highlight : ''}}">
     <view class="empty" wx:if="{{!groups.length}}">{{query ? text.noResults : text.noFiles}}</view>

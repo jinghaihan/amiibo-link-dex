@@ -4,6 +4,7 @@
 .search { padding: 0 12px; margin-right: 10px; background: #eaeaee; border-radius: 11px; font-size: 14px; }
 .dark .search { background: #1c1c1f; }
 .filter .primary, .search, .tool { height: 40px; }
+.filter .primary { padding: 0 24px; }
 .tool { background: transparent; width: 32px; margin: 0 -6px 0 0; }
 .day { padding: 20px 19px 9px; font-size: 13px; }
 .panel, .sheet { background: #fff; }
